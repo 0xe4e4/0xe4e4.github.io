@@ -23,22 +23,6 @@
 		"independentWashbasin": false,
 		"bikeStrict": true
 	},
-	"yahoo:000001234903c8e7b06e33a9672004ad2fbf586552d7": {
-		"listedAt": "2026-12-02",
-		"sourceUpdatedAt": null,
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"yahoo:_000003167299b8fc4d569bfd1a5791a8173403f31edd": {
-		"listedAt": "2026-12-02",
-		"sourceUpdatedAt": null,
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
 	"yahoo:000000880341402572bb0c00f9bd020742b73a7b0ef8": {
 		"listedAt": "2026-12-03",
 		"sourceUpdatedAt": null,
@@ -188,14 +172,6 @@
 		"sourceUpdatedAt": "2026-12-05",
 		"parking": false,
 		"bikeParking": true,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100537387030": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-05",
-		"parking": false,
-		"bikeParking": false,
 		"independentWashbasin": false,
 		"bikeStrict": true
 	},
@@ -367,14 +343,6 @@
 		"independentWashbasin": false,
 		"bikeStrict": true
 	},
-	"suumo:100501020501": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-05",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
 	"suumo:100531700269": {
 		"listedAt": null,
 		"sourceUpdatedAt": "2026-12-05",
@@ -471,14 +439,6 @@
 		"independentWashbasin": true,
 		"bikeStrict": true
 	},
-	"suumo:100534565234": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-05",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
 	"suumo:100532467081": {
 		"listedAt": null,
 		"sourceUpdatedAt": "2026-12-05",
@@ -515,14 +475,6 @@
 		"listedAt": null,
 		"sourceUpdatedAt": "2026-12-05",
 		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100536800950": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-05",
-		"parking": false,
 		"bikeParking": false,
 		"independentWashbasin": true,
 		"bikeStrict": true
@@ -1047,14 +999,6 @@
 		"independentWashbasin": true,
 		"bikeStrict": true
 	},
-	"suumo:100541650306": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-12",
-		"parking": false,
-		"bikeParking": true,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
 	"suumo:100514312451": {
 		"listedAt": null,
 		"sourceUpdatedAt": "2026-12-11",
@@ -1095,14 +1039,6 @@
 		"independentWashbasin": true,
 		"bikeStrict": true
 	},
-	"yahoo:0000050623692aeb95c36cca1386f1e48468baf82d93": {
-		"listedAt": "2026-12-13",
-		"sourceUpdatedAt": null,
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
 	"yahoo:000000866611e7bc5abf67fa86498d2f973262fba13f": {
 		"listedAt": "2026-12-13",
 		"sourceUpdatedAt": null,
@@ -1111,25 +1047,9 @@
 		"independentWashbasin": true,
 		"bikeStrict": true
 	},
-	"suumo:100540554360": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-12",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
 	"suumo:100538026476": {
 		"listedAt": null,
 		"sourceUpdatedAt": "2026-12-13",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"yahoo:000003098604af4f0e1a3ee665afe19f9183373007c5": {
-		"listedAt": "2026-12-13",
-		"sourceUpdatedAt": null,
 		"parking": false,
 		"bikeParking": false,
 		"independentWashbasin": false,
@@ -1151,14 +1071,6 @@
 		"independentWashbasin": false,
 		"bikeStrict": true
 	},
-	"yahoo:000002455844f51456d902ce37757fd473033140c023": {
-		"listedAt": "2026-12-13",
-		"sourceUpdatedAt": null,
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
 	"suumo:100531386109": {
 		"listedAt": null,
 		"sourceUpdatedAt": "2026-12-12",
@@ -1172,14 +1084,6 @@
 		"sourceUpdatedAt": null,
 		"parking": true,
 		"bikeParking": true,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"yahoo:_0000047422319a53d3f5ac8c69f3274e2c806d39dac8": {
-		"listedAt": "2026-12-13",
-		"sourceUpdatedAt": null,
-		"parking": true,
-		"bikeParking": false,
 		"independentWashbasin": true,
 		"bikeStrict": true
 	},
@@ -1223,22 +1127,6 @@
 		"independentWashbasin": true,
 		"bikeStrict": true
 	},
-	"yahoo:000002149914bd488d51e9334926381c7b64af49e4df": {
-		"listedAt": "2026-12-13",
-		"sourceUpdatedAt": null,
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100532571293": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-14",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
 	"yahoo:0000040199763d490b2780a8ac3f7acac665f0610db0": {
 		"listedAt": "2026-12-14",
 		"sourceUpdatedAt": null,
@@ -1255,49 +1143,9 @@
 		"independentWashbasin": false,
 		"bikeStrict": true
 	},
-	"yahoo:_0000024959383fb7fad719d3e43c7598f96558aee2c2": {
-		"listedAt": "2026-12-14",
-		"sourceUpdatedAt": null,
-		"parking": true,
-		"bikeParking": true,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
 	"suumo:100542069533": {
 		"listedAt": null,
 		"sourceUpdatedAt": "2026-12-14",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"yahoo:000001236426640feebbeb015592e271ccb07dbd3576": {
-		"listedAt": "2026-12-14",
-		"sourceUpdatedAt": null,
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"yahoo:000001236426d3be2ef99bfb27d4cd9c8785f233c142": {
-		"listedAt": "2026-12-14",
-		"sourceUpdatedAt": null,
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"yahoo:000003418192107fdfb2bfe1f25fbfb5906d9debf099": {
-		"listedAt": "2026-12-14",
-		"sourceUpdatedAt": null,
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"yahoo:000002734757819bfa3a88135bca3a5da5c6da226e11": {
-		"listedAt": "2026-12-14",
-		"sourceUpdatedAt": null,
 		"parking": false,
 		"bikeParking": false,
 		"independentWashbasin": false,
@@ -1357,14 +1205,6 @@
 		"parking": false,
 		"bikeParking": false,
 		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"yahoo:0000033066384b20af14302e03b0cbc818a31709364a": {
-		"listedAt": "2026-12-14",
-		"sourceUpdatedAt": null,
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
 		"bikeStrict": true
 	},
 	"suumo:100539259199": {
@@ -1429,14 +1269,6 @@
 		"parking": false,
 		"bikeParking": false,
 		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100515515436": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-14",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
 		"bikeStrict": true
 	},
 	"suumo:100538835921": {
@@ -1519,47 +1351,7 @@
 		"independentWashbasin": true,
 		"bikeStrict": true
 	},
-	"suumo:100498894696": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-14",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100508732802": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-14",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
 	"suumo:100540328453": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-14",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100539187641": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-14",
-		"parking": true,
-		"bikeParking": true,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100518564814": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-14",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100541381293": {
 		"listedAt": null,
 		"sourceUpdatedAt": "2026-12-14",
 		"parking": true,
@@ -1623,14 +1415,6 @@
 		"independentWashbasin": true,
 		"bikeStrict": true
 	},
-	"suumo:100534668798": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-15",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
 	"suumo:100540841239": {
 		"listedAt": null,
 		"sourceUpdatedAt": "2026-12-15",
@@ -1687,52 +1471,12 @@
 		"independentWashbasin": true,
 		"bikeStrict": true
 	},
-	"suumo:100540758920": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-15",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100541767717": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-15",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
 	"suumo:100541914315": {
 		"listedAt": null,
 		"sourceUpdatedAt": "2026-12-15",
 		"parking": true,
 		"bikeParking": false,
 		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100528276991": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-15",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100530265303": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100540687311": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
 		"bikeStrict": true
 	},
 	"suumo:100540759748": {
@@ -1751,44 +1495,12 @@
 		"independentWashbasin": true,
 		"bikeStrict": true
 	},
-	"suumo:100518506834": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
 	"suumo:100541989344": {
 		"listedAt": null,
 		"sourceUpdatedAt": "2026-12-16",
 		"parking": false,
 		"bikeParking": false,
 		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100518506831": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100539812894": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100538650474": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
 		"bikeStrict": true
 	},
 	"yahoo:000001398553f26deb9c21dc9c1114c19edf1d996161": {
@@ -1807,100 +1519,12 @@
 		"independentWashbasin": true,
 		"bikeStrict": true
 	},
-	"suumo:100541442173": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100540899746": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100541470226": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100536725569": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100538588708": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100541860768": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100540901962": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100518506832": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100538222282": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100534748108": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
 	"suumo:100531852605": {
 		"listedAt": null,
 		"sourceUpdatedAt": "2026-12-16",
 		"parking": false,
 		"bikeParking": true,
 		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100538295018": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": false,
 		"bikeStrict": true
 	},
 	"suumo:100518506847": {
@@ -1911,92 +1535,12 @@
 		"independentWashbasin": true,
 		"bikeStrict": true
 	},
-	"suumo:100540684861": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100532099400": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100526718478": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100540684878": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100526296512": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": true,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
 	"suumo:100540040077": {
 		"listedAt": null,
 		"sourceUpdatedAt": "2026-12-17",
 		"parking": false,
 		"bikeParking": false,
 		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100539829274": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100539316694": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100542066765": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100539872700": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100537984796": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
 		"bikeStrict": true
 	},
 	"suumo:100510223956": {
@@ -2015,185 +1559,9 @@
 		"independentWashbasin": false,
 		"bikeStrict": true
 	},
-	"suumo:100533703238": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100535621112": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100216070531": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100508863315": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100528980538": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100539344917": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100540081226": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100542416169": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-17",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100540615797": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100537332003": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100540908114": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100540749986": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100532530329": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": true,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100542416196": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-17",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100541187617": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100540811373": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100540338098": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100541797065": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100526046642": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": true,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100530278980": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
 	"suumo:100542415391": {
 		"listedAt": null,
 		"sourceUpdatedAt": "2026-12-17",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100539810272": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100540462291": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
 		"parking": true,
 		"bikeParking": false,
 		"independentWashbasin": true,
@@ -2207,30 +1575,6 @@
 		"independentWashbasin": false,
 		"bikeStrict": true
 	},
-	"suumo:100542106483": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100514922804": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100522121191": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
 	"suumo:100518506843": {
 		"listedAt": null,
 		"sourceUpdatedAt": "2026-12-16",
@@ -2239,156 +1583,12 @@
 		"independentWashbasin": true,
 		"bikeStrict": true
 	},
-	"suumo:100515273348": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100540404740": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100538378090": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-17",
-		"parking": true,
-		"bikeParking": true,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100538856053": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100514923777": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100526753462": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100540332500": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-17",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100541608410": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100540277517": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100541555372": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100537769040": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": true,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100539383766": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
 	"suumo:100540407342": {
 		"listedAt": null,
 		"sourceUpdatedAt": "2026-12-16",
 		"parking": false,
 		"bikeParking": false,
 		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100523128400": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100535887004": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-17",
-		"parking": true,
-		"bikeParking": true,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100498137294": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100516252088": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100541334245": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100514923760": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
 		"bikeStrict": true
 	},
 	"suumo:100518506820": {
@@ -2407,58 +1607,10 @@
 		"independentWashbasin": true,
 		"bikeStrict": true
 	},
-	"suumo:100531436408": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
 	"suumo:100518506816": {
 		"listedAt": null,
 		"sourceUpdatedAt": "2026-12-16",
 		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100541608395": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100539464888": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100535652858": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-17",
-		"parking": true,
-		"bikeParking": true,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100535883017": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-17",
-		"parking": true,
-		"bikeParking": true,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100540698878": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
 		"bikeParking": false,
 		"independentWashbasin": true,
 		"bikeStrict": true
@@ -2471,38 +1623,6 @@
 		"independentWashbasin": true,
 		"bikeStrict": true
 	},
-	"suumo:100531436416": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100515559906": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100514830876": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-17",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100514922848": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
 	"suumo:100518506850": {
 		"listedAt": null,
 		"sourceUpdatedAt": "2026-12-16",
@@ -2511,79 +1631,7 @@
 		"independentWashbasin": true,
 		"bikeStrict": true
 	},
-	"suumo:100514830884": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100505592593": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100540085077": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100539753366": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": true,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100538650469": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100542474468": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-17",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100541470327": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": true,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
 	"suumo:100541936870": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100542220844": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": true,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100542249450": {
 		"listedAt": null,
 		"sourceUpdatedAt": "2026-12-16",
 		"parking": true,
@@ -2607,95 +1655,39 @@
 		"independentWashbasin": false,
 		"bikeStrict": true
 	},
-	"suumo:100393409545": {
+	"suumo:100530265307": {
 		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
+		"sourceUpdatedAt": "2026-12-17",
 		"parking": false,
 		"bikeParking": false,
 		"independentWashbasin": false,
 		"bikeStrict": true
 	},
-	"suumo:100539180670": {
+	"suumo:100539884279": {
 		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100528155752": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": true,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100537077396": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": false,
-		"bikeStrict": true
-	},
-	"suumo:100530385933": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100540989599": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
+		"sourceUpdatedAt": "2026-12-17",
 		"parking": true,
 		"bikeParking": false,
 		"independentWashbasin": false,
 		"bikeStrict": true
 	},
-	"suumo:100539311297": {
+	"suumo:100514440016": {
 		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
+		"sourceUpdatedAt": "2026-12-17",
 		"parking": true,
 		"bikeParking": false,
 		"independentWashbasin": false,
 		"bikeStrict": true
 	},
-	"suumo:100540724397": {
+	"suumo:100534035362": {
 		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
 		"bikeParking": false,
-		"independentWashbasin": true,
+		"independentWashbasin": false,
 		"bikeStrict": true
 	},
-	"suumo:100505512121": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": true,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100541470501": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100536714635": {
-		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
-		"parking": false,
-		"bikeParking": false,
-		"independentWashbasin": true,
-		"bikeStrict": true
-	},
-	"suumo:100542408607": {
+	"suumo:100507696762": {
 		"listedAt": null,
 		"sourceUpdatedAt": "2026-12-17",
 		"parking": true,
@@ -2703,20 +1695,916 @@
 		"independentWashbasin": true,
 		"bikeStrict": true
 	},
-	"suumo:100538621355": {
+	"suumo:100540739906": {
 		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100541430592": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
 		"parking": true,
 		"bikeParking": false,
 		"independentWashbasin": false,
 		"bikeStrict": true
 	},
-	"suumo:100540320066": {
+	"suumo:100533664257": {
 		"listedAt": null,
-		"sourceUpdatedAt": "2026-12-16",
+		"sourceUpdatedAt": "2026-12-17",
 		"parking": false,
 		"bikeParking": false,
 		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100533544116": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100382850663": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100535621900": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100508869765": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"yahoo:0000024597162d11977f45118083188309bcb5ef42bb": {
+		"listedAt": "2026-12-18",
+		"sourceUpdatedAt": null,
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100536458873": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100528986181": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100542562523": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-18",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100538588482": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100540024383": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100506006459": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100488952153": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100539909773": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-18",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100539994938": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100541861194": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100541858154": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100536779562": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100541141935": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100540859130": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100505146334": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100541044899": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": true,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100540900802": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100534165096": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100541182415": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100540422943": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100541220313": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100526043318": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": true,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100542527935": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-18",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100538184243": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100534782221": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100539809104": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100540139097": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100542011927": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"yahoo:000002617404f22db2a52b417c77538fa34d73391ad9": {
+		"listedAt": "2026-12-18",
+		"sourceUpdatedAt": null,
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"yahoo:0000010980754a406c44804e8e263d2168e419fd0408": {
+		"listedAt": "2026-12-18",
+		"sourceUpdatedAt": null,
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100540707285": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100514830879": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100515560037": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100515668726": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100515640187": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100522754900": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": true,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100542580256": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-18",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100534901053": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": true,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100514830896": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100518506841": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100516103033": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100526664813": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100540182028": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100530638225": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100526301635": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100541707042": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100540267211": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100541559488": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100538184995": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100499399642": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": true,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100539368110": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100521912629": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100535883019": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": true,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100515559897": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100498181187": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100516252065": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100514830881": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100536516289": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100541566088": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100508970138": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100535649540": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": true,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100539517143": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100535886185": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": true,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100540672602": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100514830875": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100518564810": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100514999468": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100538379653": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100540670124": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100514830888": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100516103271": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100515267959": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100505506834": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100539614956": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"yahoo:0000017690061950b3a5c780db5166b2705d3fd23ebe": {
+		"listedAt": "2026-12-18",
+		"sourceUpdatedAt": null,
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100500240542": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100526717722": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"yahoo:_0000017690061950b3a5c780db5166b2705d3fd23ebe": {
+		"listedAt": "2026-12-18",
+		"sourceUpdatedAt": null,
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100540918344": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100539801673": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100525880221": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": true,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100541702553": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100542544588": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100542209508": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": true,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100542176413": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100393409520": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100538670021": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"yahoo:000005231724b352dafea68fb2aa7722a8a49088bdc8": {
+		"listedAt": "2026-12-18",
+		"sourceUpdatedAt": null,
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100539274408": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100541911050": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100527755623": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100537109428": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100541542845": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100540986484": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100539321840": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100542485619": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100539331803": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100534444290": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100541637332": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": true,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100535625337": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100531446963": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"suumo:100499241215": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100540320026": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100534557473": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": true,
+		"bikeParking": false,
+		"independentWashbasin": true,
+		"bikeStrict": true
+	},
+	"yahoo:0000017546616028de20ed53a6f967c2689a6fbfb913": {
+		"listedAt": "2026-12-18",
+		"sourceUpdatedAt": null,
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": false,
+		"bikeStrict": true
+	},
+	"suumo:100541220310": {
+		"listedAt": null,
+		"sourceUpdatedAt": "2026-12-17",
+		"parking": false,
+		"bikeParking": false,
+		"independentWashbasin": true,
 		"bikeStrict": true
 	}
 }
