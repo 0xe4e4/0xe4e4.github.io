@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>WoT マップ別 試合リンク集</title>
+  <style>
+    :root {
+      --bg: #0f1218;
+      --surface: #171c26;
+      --surface-2: #1f2633;
+      --border: #2c3547;
+      --text: #e6ebf5;
+      --muted: #93a1b8;
+      --accent: #4ea1ff;
+      --accent-hover: #79b8ff;
+      --badge-bg: #263246;
+      --tier-bg: #3b2d18;
+      --tier-fg: #f7c66c;
+      --type-bg: #1e332a;
+      --type-fg: #7ce2b3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.45rem;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 2fr repeat(4, minmax(120px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+      background: var(--surface);
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    @media (max-width: 820px) {
+      .controls { grid-template-columns: 1fr 1fr; }
+      .controls .search-wrap { grid-column: 1 / -1; }
+    }
+    input, select, button {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+    }
+    input:focus, select:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .toolbar-btns {
+      display: flex;
+      gap: 6px;
+    }
+    .btn {
+      cursor: pointer;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.82rem;
+    }
+    .toc a:hover {
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+    .count-badge {
+      background: var(--badge-bg);
+      color: var(--accent-hover);
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    details.map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.map-card summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      background: var(--surface);
+    }
+    details.map-card summary::-webkit-details-marker { display: none; }
+    details.map-card summary:hover { background: var(--surface-2); }
+    .map-en {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 0.88rem;
+      margin-left: 6px;
+    }
+    .match-list {
+      border-top: 1px solid var(--border);
+      padding: 6px 12px 10px;
+    }
+    .match-item {
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 9px 2px;
+    }
+    .match-item:last-child { border-bottom: none; }
+    .match-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .time-link {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      background: rgba(78,161,255,0.12);
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 0.86rem;
+    }
+    .time-link:hover {
+      background: rgba(78,161,255,0.24);
+      color: var(--accent-hover);
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .badge-tier { background: var(--tier-bg); color: var(--tier-fg); }
+    .badge-type { background: var(--type-bg); color: var(--type-fg); }
+    .badge-tank { background: var(--badge-bg); color: var(--text); }
+    .badge-player { background: #262b38; color: #c5d0e6; }
+    .match-date {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .match-title {
+      color: var(--text);
+      font-size: 0.9rem;
+      flex: 1 1 220px;
+    }
+    .embed-box {
+      margin-top: 10px;
+    }
+    .embed-frame-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .embed-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>WoT マップ別 試合リンク集</h1>
+      <div class="meta">最終更新: 2026-12-29 17:59:53</div>
+    </header>
+
+    <section class="controls" aria-label="検索・フィルタ">
+      <input id="searchInput" class="search-wrap" type="search" placeholder="マップ名（日/英）・車両名・タイトル・配信者で検索...">
+      <select id="playerSelect" aria-label="配信者フィルタ">
+        <option value="">全配信者</option>
+      </select>
+      <select id="tierSelect" aria-label="Tierフィルタ">
+        <option value="">全Tier</option>
+      </select>
+      <select id="typeSelect" aria-label="車種フィルタ">
+        <option value="">全車種</option>
+      </select>
+      <select id="sortSelect" aria-label="並び順">
+        <option value="desc">新しい順</option>
+        <option value="asc">古い順</option>
+      </select>
+    </section>
+
+    <div class="toolbar">
+      <div id="summaryText"></div>
+      <div class="toolbar-btns">
+        <button id="expandAllBtn" class="btn" type="button">すべて開く</button>
+        <button id="collapseAllBtn" class="btn" type="button">すべて閉じる</button>
+      </div>
+    </div>
+
+    <nav id="toc" class="toc" aria-label="マップ目次"></nav>
+    <main id="content"></main>
+  </div>
+
+  <script>
+    const RECORDS = [{"vod_id": "2953437921", "video_id": "ia0WkECBico", "title": "WoT VOD テストアップロード 2953437921", "player": "default", "stream_date": "2026-12-29", "map": "Empire's Border", "map_ja": "帝国境界線", "map_label": "帝国境界線（Empire's Border）", "tank": "AMX 29 Bélier", "tier": 10, "tier_roman": "X", "tank_type": "MT", "start_sec": 205, "start_hms": "00:03:25", "jump_url": "https://www.youtube.com/watch?v=ia0WkECBico&t=205", "uploaded_at": "2026-12-29T16:59:24"}];
+
+    const searchInput = document.getElementById("searchInput");
+    const playerSelect = document.getElementById("playerSelect");
+    const tierSelect = document.getElementById("tierSelect");
+    const typeSelect = document.getElementById("typeSelect");
+    const sortSelect = document.getElementById("sortSelect");
+    const summaryText = document.getElementById("summaryText");
+    const tocEl = document.getElementById("toc");
+    const contentEl = document.getElementById("content");
+
+    function populateFilters() {
+      const players = [...new Set(RECORDS.map(r => r.player).filter(Boolean))].sort();
+      players.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p;
+        opt.textContent = p;
+        playerSelect.appendChild(opt);
+      });
+
+      const tiers = [...new Set(RECORDS.map(r => r.tier).filter(t => t !== null && t !== undefined))]
+        .sort((a, b) => b - a);
+      tiers.forEach(t => {
+        const sample = RECORDS.find(r => r.tier === t);
+        const opt = document.createElement("option");
+        opt.value = String(t);
+        opt.textContent = "Tier " + (sample && sample.tier_roman ? sample.tier_roman : t);
+        tierSelect.appendChild(opt);
+      });
+
+      const typeOrder = ["LT", "MT", "HT", "TD", "SPG"];
+      const types = [...new Set(RECORDS.map(r => r.tank_type).filter(Boolean))]
+        .sort((a, b) => (typeOrder.indexOf(a) + 1 || 99) - (typeOrder.indexOf(b) + 1 || 99));
+      types.forEach(tp => {
+        const opt = document.createElement("option");
+        opt.value = tp;
+        opt.textContent = tp;
+        typeSelect.appendChild(opt);
+      });
+    }
+
+    function toggleEmbed(btn, videoId, startSec) {
+      const item = btn.closest(".match-item");
+      const existing = item.querySelector(".embed-box");
+      if (existing) {
+        existing.remove();
+        btn.textContent = "ここで再生";
+        return;
+      }
+      const box = document.createElement("div");
+      box.className = "embed-box";
+      const wrap = document.createElement("div");
+      wrap.className = "embed-frame-wrap";
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?start=${Number(startSec) || 0}&autoplay=1`;
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      iframe.loading = "lazy";
+      wrap.appendChild(iframe);
+      box.appendChild(wrap);
+      item.appendChild(box);
+      btn.textContent = "閉じる";
+    }
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const player = playerSelect.value;
+      const tier = tierSelect.value;
+      const tankType = typeSelect.value;
+      const order = sortSelect.value;
+
+      const filtered = RECORDS.filter(r => {
+        if (player && r.player !== player) return false;
+        if (tier && String(r.tier ?? "") !== tier) return false;
+        if (tankType && r.tank_type !== tankType) return false;
+        if (q) {
+          const hay = [r.map, r.map_ja, r.tank, r.tier_roman, r.tank_type, r.title, r.player, r.stream_date]
+            .join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        const ka = `${a.stream_date || ""}_${String(a.start_sec).padStart(6, "0")}`;
+        const kb = `${b.stream_date || ""}_${String(b.start_sec).padStart(6, "0")}`;
+        return order === "asc" ? ka.localeCompare(kb) : kb.localeCompare(ka);
+      });
+
+      const grouped = new Map();
+      for (const r of filtered) {
+        if (!grouped.has(r.map)) grouped.set(r.map, []);
+        grouped.get(r.map).push(r);
+      }
+
+      const mapKeys = [...grouped.keys()].sort((a, b) => {
+        const jaA = grouped.get(a)[0].map_ja || a;
+        const jaB = grouped.get(b)[0].map_ja || b;
+        return jaA.localeCompare(jaB, "ja");
+      });
+
+      summaryText.textContent = `表示中: ${filtered.length} 試合 / ${mapKeys.length} マップ（全 ${RECORDS.length} 試合）`;
+      tocEl.innerHTML = "";
+      contentEl.innerHTML = "";
+
+      if (mapKeys.length === 0) {
+        contentEl.innerHTML = '<div class="empty">条件に一致する試合がありません。</div>';
+        return;
+      }
+
+      mapKeys.forEach((mapKey, idx) => {
+        const items = grouped.get(mapKey);
+        const first = items[0];
+        const anchorId = `map-${idx}`;
+
+        const tocLink = document.createElement("a");
+        tocLink.href = `#${anchorId}`;
+        tocLink.innerHTML = `<span>${escapeHtml(first.map_ja)}</span><span class="count-badge">${items.length}</span>`;
+        tocEl.appendChild(tocLink);
+
+        const details = document.createElement("details");
+        details.className = "map-card";
+        details.id = anchorId;
+        details.open = mapKeys.length <= 5 || Boolean(q);
+
+        const summary = document.createElement("summary");
+        summary.innerHTML = `<span>${escapeHtml(first.map_ja)}<span class="map-en">${escapeHtml(first.map)}</span></span><span class="count-badge">${items.length}</span>`;
+        details.appendChild(summary);
+
+        const list = document.createElement("div");
+        list.className = "match-list";
+
+        for (const m of items) {
+          const rowWrap = document.createElement("div");
+          rowWrap.className = "match-item";
+
+          const row = document.createElement("div");
+          row.className = "match-row";
+
+          const link = document.createElement("a");
+          link.className = "time-link";
+          link.href = m.jump_url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = m.start_hms;
+          row.appendChild(link);
+
+          if (m.tier_roman) {
+            const bTier = document.createElement("span");
+            bTier.className = "badge badge-tier";
+            bTier.textContent = `Tier ${m.tier_roman}`;
+            row.appendChild(bTier);
+          }
+          if (m.tank_type) {
+            const bType = document.createElement("span");
+            bType.className = "badge badge-type";
+            bType.textContent = m.tank_type;
+            row.appendChild(bType);
+          }
+          if (m.tank) {
+            const bTank = document.createElement("span");
+            bTank.className = "badge badge-tank";
+            bTank.textContent = m.tank;
+            row.appendChild(bTank);
+          }
+
+          const bPlayer = document.createElement("span");
+          bPlayer.className = "badge badge-player";
+          bPlayer.textContent = m.player;
+          row.appendChild(bPlayer);
+
+          if (m.stream_date) {
+            const dSpan = document.createElement("span");
+            dSpan.className = "match-date";
+            dSpan.textContent = m.stream_date;
+            row.appendChild(dSpan);
+          }
+
+          const tSpan = document.createElement("span");
+          tSpan.className = "match-title";
+          tSpan.textContent = m.title;
+          row.appendChild(tSpan);
+
+          const embedBtn = document.createElement("button");
+          embedBtn.className = "btn";
+          embedBtn.type = "button";
+          embedBtn.textContent = "ここで再生";
+          embedBtn.addEventListener("click", () => toggleEmbed(embedBtn, m.video_id, m.start_sec));
+          row.appendChild(embedBtn);
+
+          rowWrap.appendChild(row);
+          list.appendChild(rowWrap);
+        }
+
+        details.appendChild(list);
+        contentEl.appendChild(details);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.getElementById("expandAllBtn").addEventListener("click", () => {
+      document.querySelectorAll("details.map-card").forEach(d => d.open = true);
+    });
+    document.getElementById("collapseAllBtn").addEventListener("click", () => {
+      document.querySelectorAll("details.map-card").forEach(d => d.open = false);
+    });
+
+    [searchInput, playerSelect, tierSelect, typeSelect, sortSelect].forEach(el => {
+      el.addEventListener("input", render);
+      el.addEventListener("change", render);
+    });
+
+    populateFilters();
+    render();
+  </script>
+</body>
+</html>
