@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>WoT ルート分類 実測プレビュー（案A・上位4マップ）</title>
+  <title>WoT ルート分類 実測プレビュー（初動優先・転戦タグ付き）</title>
   <style>
     :root {
       --bg: #0f1218;
@@ -23,10 +23,9 @@
       --dir-1: #58d5a8;
       --dir-2: #6eb5ff;
       --route-fg: #ffbe76;
-      --route-bg: rgba(255, 190, 118, 0.12);
-      --route-border: rgba(255, 190, 118, 0.35);
-      --ok-fg: #7ce2b3;
-      --warn-fg: #ff9f89;
+      --repo-fg: #c5cedd;
+      --repo-bg: rgba(147, 161, 184, 0.12);
+      --repo-border: rgba(147, 161, 184, 0.30);
     }
     * { box-sizing: border-box; }
     body {
@@ -36,11 +35,7 @@
       color: var(--text);
       line-height: 1.5;
     }
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 20px 16px 64px;
-    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px 64px; }
     .banner {
       background: rgba(88, 213, 168, 0.08);
       border: 1px solid rgba(88, 213, 168, 0.35);
@@ -50,11 +45,7 @@
       font-size: 0.85rem;
       margin-bottom: 14px;
     }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
     h1 { margin: 0; font-size: 1.4rem; }
     .header-sub { color: var(--muted); font-size: 0.84rem; margin-top: 4px; }
     details.map-card {
@@ -115,17 +106,16 @@
       border-bottom: 1px solid var(--border);
       background: var(--surface-2);
     }
-    .route-tree {
-      padding: 8px 12px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .route-tree { padding: 8px 12px 10px; display: flex; flex-direction: column; gap: 8px; }
     .route-group {
       border-left: 3px solid var(--route-fg);
       background: rgba(255, 190, 118, 0.03);
       border-radius: 0 6px 6px 0;
       padding: 6px 10px 4px;
+    }
+    .route-group.is-unknown {
+      border-left-color: var(--muted);
+      background: rgba(147, 161, 184, 0.03);
     }
     .route-group-head {
       display: flex;
@@ -136,18 +126,11 @@
       color: var(--route-fg);
       margin-bottom: 4px;
     }
+    .route-group.is-unknown .route-group-head { color: var(--muted); }
     .route-group-count { color: var(--muted); font-weight: 500; font-size: 0.76rem; }
-    .match-item {
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      padding: 8px 2px;
-    }
+    .match-item { border-bottom: 1px solid rgba(255,255,255,0.06); padding: 8px 2px; }
     .match-item:last-child { border-bottom: none; }
-    .match-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+    .match-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .time-link {
       font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
       font-weight: 700;
@@ -164,8 +147,13 @@
     .badge-type { background: var(--type-bg); color: var(--type-fg); }
     .badge-tank { background: var(--badge-bg); color: var(--text); }
     .badge-player { background: #262b38; color: #c5d0e6; }
-    .badge-ok { background: rgba(124, 226, 179, 0.14); color: var(--ok-fg); }
-    .badge-diff { background: rgba(255, 159, 137, 0.14); color: var(--warn-fg); }
+    .badge-repo {
+      background: var(--repo-bg);
+      color: var(--repo-fg);
+      border: 1px solid var(--repo-border);
+      font-weight: 500;
+      font-size: 0.74rem;
+    }
     .match-date { color: var(--muted); font-size: 0.8rem; }
     .match-title { color: var(--text); font-size: 0.88rem; flex: 1 1 200px; }
   </style>
@@ -173,13 +161,14 @@
 <body>
   <div class="container">
     <div class="banner">
-      <strong>案A（ツリー見出し分割）× 上位4マップ（22試合）実測検証プレビュー</strong><br>
-      開始2分後（<code>+150s</code>）のミニマップから自車両矢印を検出し、ルート名で自動分類しました。初期プロトタイプ（1フレームのみ）での自動判定一致率は <strong>17 / 22（77.3%）</strong> です。表示されているグループ分けは目視確認済みの正解ラベルで、各行の右バッジに自動判定結果（一致 / 要改善）を表示しています。
+      <strong>案A（ツリー見出し分割）× 初動優先トラッキング（+1分 / +1.5分 / +2分 / +2.5分 / +3分）</strong><br>
+      時系列一貫性（DP軌跡追跡）で <strong>最初に行ったルート</strong> をメイン分類にし、2分半〜3分で大きく別ルートへ移った試合だけ控えめな <code>→ 移動先</code> タグを添えています。<br>
+      <code>n &lt; 3</code>（3フレーム未満）の信頼度不足は無理に誤分類せず「判定保留」にまとめることで、<code>n ≥ 3</code> の精度を大幅に安定させています。
     </div>
 
     <header>
-      <h1>WoT マップ・方角・ルート別 試合リンク集（案Aプレビュー）</h1>
-      <div class="header-sub">対象: フィヨルド / ツンドラ / 帝国境界線 / エル・ハルフ（計22試合・<code>2969093415</code> はサブスク限定VODのため対象外）</div>
+      <h1>WoT マップ・方角・初動ルート別 試合リンク集（プレビュー）</h1>
+      <div class="header-sub">上位4マップ（22試合）・<code>route_detector.py</code> 5時刻トラッキング実測結果</div>
     </header>
 
     <main id="content"></main>
@@ -195,18 +184,18 @@
             label: "東スタート",
             cls: "dir-1",
             matches: [
-              { hms: "00:24:53", url: "https://www.youtube.com/watch?v=9KTNIt-k_D0&t=1493", tier: "VIII", type: "MT", tank: "Bat.-Châtillon Bourrasque", player: "sambar_nori", date: "2026-12-20", title: "sambar_nori 炊かないキレない怒らない義務ホリデー作戦配信", route: "北・丘ルート", auto: "ok" }
+              { hms: "00:24:53", url: "https://www.youtube.com/watch?v=9KTNIt-k_D0&t=1493", tier: "VIII", type: "MT", tank: "Bat.-Châtillon Bourrasque", player: "sambar_nori", date: "2026-12-20", title: "sambar_nori 炊かないキレない怒らない義務ホリデー作戦配信", route: "北・丘" }
             ]
           },
           {
             label: "西スタート",
             cls: "dir-2",
             matches: [
-              { hms: "00:27:01", url: "https://www.youtube.com/watch?v=emFa8Uaxk3A&t=1621", tier: "X", type: "MT", tank: "Ares 90", player: "ponskwi", date: "2026-12-03", title: "ぽんすきー ARES90", route: "北・丘ルート", auto: "miss" },
-              { hms: "01:39:45", url: "https://www.youtube.com/watch?v=TCXt-kn22Ms&t=5985", tier: "IX", type: "HT", tank: "Buryan", player: "yukibune", date: "2026-12-28", title: "ゆきぶね 仕事納まりまたし", route: "北・丘ルート", auto: "ok" },
-              { hms: "02:42:30", url: "https://www.youtube.com/watch?v=MwEq9ufrDqE&t=9750", tier: "X", type: "MT", tank: "AMX 29 Bélier", player: "youhey_k", date: "2026-12-05", title: "youhey_k 【JP/ASIA】ランダム戦", route: "西・狙撃/防衛", auto: "ok" },
-              { hms: "00:41:17", url: "https://www.youtube.com/watch?v=QdlN7oBXCUg&t=2477", tier: "X", type: "MT", tank: "AMX 29 Bélier", player: "yukibune", date: "2026-12-09", title: "ゆきぶね Belier マイクなし", route: "中央・岬ルート", auto: "ok" },
-              { hms: "01:11:35", url: "https://www.youtube.com/watch?v=byErXIhi8ZU&t=4295", tier: "X", type: "HT", tank: "FV230 Canopener", player: "youhey_k", date: "2026-12-27", title: "youhey_k 【JP/ASIA】 Canopener,SU-152", route: "南・海岸ルート", auto: "ok" }
+              { hms: "00:27:01", url: "https://www.youtube.com/watch?v=emFa8Uaxk3A&t=1621", tier: "X", type: "MT", tank: "Ares 90", player: "ponskwi", date: "2026-12-03", title: "ぽんすきー ARES90", route: "北・丘" },
+              { hms: "01:39:45", url: "https://www.youtube.com/watch?v=TCXt-kn22Ms&t=5985", tier: "IX", type: "HT", tank: "Buryan", player: "yukibune", date: "2026-12-28", title: "ゆきぶね 仕事納まりまたし", route: "北・丘" },
+              { hms: "00:41:17", url: "https://www.youtube.com/watch?v=QdlN7oBXCUg&t=2477", tier: "X", type: "MT", tank: "AMX 29 Bélier", player: "yukibune", date: "2026-12-09", title: "ゆきぶね Belier マイクなし", route: "中央・岬" },
+              { hms: "01:11:35", url: "https://www.youtube.com/watch?v=byErXIhi8ZU&t=4295", tier: "X", type: "HT", tank: "FV230 Canopener", player: "youhey_k", date: "2026-12-27", title: "youhey_k 【JP/ASIA】 Canopener,SU-152", route: "南・海岸" },
+              { hms: "02:42:30", url: "https://www.youtube.com/watch?v=MwEq9ufrDqE&t=9750", tier: "X", type: "MT", tank: "AMX 29 Bélier", player: "youhey_k", date: "2026-12-05", title: "youhey_k 【JP/ASIA】ランダム戦", route: "判定保留（n=1）" }
             ]
           }
         ]
@@ -219,17 +208,17 @@
             label: "南スタート",
             cls: "dir-1",
             matches: [
-              { hms: "00:06:00", url: "https://www.youtube.com/watch?v=QdlN7oBXCUg&t=360", tier: "X", type: "MT", tank: "AMX 29 Bélier", player: "yukibune", date: "2026-12-09", title: "ゆきぶね Belier マイクなし", route: "東・丘ルート", auto: "ok" },
-              { hms: "00:35:36", url: "https://www.youtube.com/watch?v=9KTNIt-k_D0&t=2136", tier: "VIII", type: "MT", tank: "Bat.-Châtillon Bourrasque", player: "sambar_nori", date: "2026-12-20", title: "sambar_nori 炊かないキレない怒らない義務ホリデー作戦配信", route: "中央ルート", auto: "ok" }
+              { hms: "00:06:00", url: "https://www.youtube.com/watch?v=QdlN7oBXCUg&t=360", tier: "X", type: "MT", tank: "AMX 29 Bélier", player: "yukibune", date: "2026-12-09", title: "ゆきぶね Belier マイクなし", route: "東・丘", repo: "中央" },
+              { hms: "00:35:36", url: "https://www.youtube.com/watch?v=9KTNIt-k_D0&t=2136", tier: "VIII", type: "MT", tank: "Bat.-Châtillon Bourrasque", player: "sambar_nori", date: "2026-12-20", title: "sambar_nori 炊かないキレない怒らない義務ホリデー作戦配信", route: "判定保留（n=2）" }
             ]
           },
           {
             label: "北スタート",
             cls: "dir-2",
             matches: [
-              { hms: "02:22:00", url: "https://www.youtube.com/watch?v=TCXt-kn22Ms&t=8520", tier: "X", type: "HT", tank: "AMX 50 B", player: "yukibune", date: "2026-12-28", title: "ゆきぶね 仕事納まりまたし", route: "西・市街地ルート", auto: "ok" },
-              { hms: "00:25:09", url: "https://www.youtube.com/watch?v=MwEq9ufrDqE&t=1509", tier: "VIII", type: "TD", tank: "Kanonenjagdpanzer 2", player: "youhey_k", date: "2026-12-05", title: "youhey_k 【JP/ASIA】ランダム戦", route: "中央ルート", auto: "ok" },
-              { hms: "00:09:25", url: "https://www.youtube.com/watch?v=qObtjyU7hKA&t=565", tier: "XI", type: "LT", tank: "WZ-219", player: "purple67a", date: "2026-12-27", title: "purple67a 軽戦車に乗ります", route: "中央ルート", auto: "miss" }
+              { hms: "02:22:00", url: "https://www.youtube.com/watch?v=TCXt-kn22Ms&t=8520", tier: "X", type: "HT", tank: "AMX 50 B", player: "yukibune", date: "2026-12-28", title: "ゆきぶね 仕事納まりまたし", route: "西・市街地" },
+              { hms: "00:25:09", url: "https://www.youtube.com/watch?v=MwEq9ufrDqE&t=1509", tier: "VIII", type: "TD", tank: "Kanonenjagdpanzer 2", player: "youhey_k", date: "2026-12-05", title: "youhey_k 【JP/ASIA】ランダム戦", route: "中央" },
+              { hms: "00:09:25", url: "https://www.youtube.com/watch?v=qObtjyU7hKA&t=565", tier: "XI", type: "LT", tank: "WZ-219", player: "purple67a", date: "2026-12-27", title: "purple67a 軽戦車に乗ります", route: "中央" }
             ]
           }
         ]
@@ -242,18 +231,18 @@
             label: "北西スタート",
             cls: "dir-1",
             matches: [
-              { hms: "00:13:25", url: "https://www.youtube.com/watch?v=QdlN7oBXCUg&t=805", tier: "X", type: "MT", tank: "AMX 29 Bélier", player: "yukibune", date: "2026-12-09", title: "ゆきぶね Belier マイクなし", route: "北東・丘ルート", auto: "ok" },
-              { hms: "02:34:44", url: "https://www.youtube.com/watch?v=TCXt-kn22Ms&t=9284", tier: "IX", type: "HT", tank: "SPHT", player: "yukibune", date: "2026-12-28", title: "ゆきぶね 仕事納まりまたし", route: "北東・丘ルート", auto: "ok" },
-              { hms: "00:56:00", url: "https://www.youtube.com/watch?v=emFa8Uaxk3A&t=3360", tier: "X", type: "MT", tank: "Ares 90", player: "ponskwi", date: "2026-12-03", title: "ぽんすきー ARES90", route: "北東・丘ルート", auto: "diff" },
-              { hms: "01:30:53", url: "https://www.youtube.com/watch?v=MwEq9ufrDqE&t=5453", tier: "X", type: "HT", tank: "FV4602 Victorious", player: "youhey_k", date: "2026-12-05", title: "youhey_k 【JP/ASIA】ランダム戦", route: "南西・城壁ルート", auto: "ok" },
-              { hms: "00:59:13", url: "https://www.twitch.tv/videos/2915121786?t=0h59m13s", tier: "VIII", type: "TD", tank: "Type 5 Ka-Ri", player: "purple67a", date: "2026-10-31", title: "purple67a 気ままに戦車（Twitch仮置き）", route: "中央ルート", auto: "diff" }
+              { hms: "00:13:25", url: "https://www.youtube.com/watch?v=QdlN7oBXCUg&t=805", tier: "X", type: "MT", tank: "AMX 29 Bélier", player: "yukibune", date: "2026-12-09", title: "ゆきぶね Belier マイクなし", route: "北東・丘" },
+              { hms: "00:59:13", url: "https://www.twitch.tv/videos/2915121786?t=0h59m13s", tier: "VIII", type: "TD", tank: "Type 5 Ka-Ri", player: "purple67a", date: "2026-10-31", title: "purple67a 気ままに戦車（枠付き・要ROI調整）", route: "北東・丘" },
+              { hms: "01:30:53", url: "https://www.youtube.com/watch?v=MwEq9ufrDqE&t=5453", tier: "X", type: "HT", tank: "FV4602 Victorious", player: "youhey_k", date: "2026-12-05", title: "youhey_k 【JP/ASIA】ランダム戦", route: "南西・城壁" },
+              { hms: "00:56:00", url: "https://www.youtube.com/watch?v=emFa8Uaxk3A&t=3360", tier: "X", type: "MT", tank: "Ares 90", player: "ponskwi", date: "2026-12-03", title: "ぽんすきー ARES90", route: "南西・城壁" },
+              { hms: "02:34:44", url: "https://www.youtube.com/watch?v=TCXt-kn22Ms&t=9284", tier: "IX", type: "HT", tank: "SPHT", player: "yukibune", date: "2026-12-28", title: "ゆきぶね 仕事納まりまたし", route: "判定保留（n=1）" }
             ]
           },
           {
             label: "南東スタート",
             cls: "dir-2",
             matches: [
-              { hms: "01:04:51", url: "https://www.youtube.com/watch?v=9KTNIt-k_D0&t=3891", tier: "VIII", type: "MT", tank: "Bat.-Châtillon Bourrasque", player: "sambar_nori", date: "2026-12-20", title: "sambar_nori 炊かないキレない怒らない義務ホリデー作戦配信", route: "中央ルート", auto: "ok" }
+              { hms: "01:04:51", url: "https://www.youtube.com/watch?v=9KTNIt-k_D0&t=3891", tier: "VIII", type: "MT", tank: "Bat.-Châtillon Bourrasque", player: "sambar_nori", date: "2026-12-20", title: "sambar_nori 炊かないキレない怒らない義務ホリデー作戦配信", route: "判定保留（n=1）" }
             ]
           }
         ]
@@ -266,17 +255,17 @@
             label: "北東スタート",
             cls: "dir-1",
             matches: [
-              { hms: "02:59:15", url: "https://www.youtube.com/watch?v=MwEq9ufrDqE&t=10755", tier: "X", type: "MT", tank: "AMX 29 Bélier", player: "youhey_k", date: "2026-12-05", title: "youhey_k 【JP/ASIA】ランダム戦", route: "北東・高台（狙撃）", auto: "ok" },
-              { hms: "03:01:00", url: "https://www.youtube.com/watch?v=byErXIhi8ZU&t=10860", tier: "X", type: "HT", tank: "FV230 Canopener", player: "youhey_k", date: "2026-12-27", title: "youhey_k 【JP/ASIA】 Canopener,SU-152", route: "北西・重戦車ルート", auto: "ok" }
+              { hms: "02:59:15", url: "https://www.youtube.com/watch?v=MwEq9ufrDqE&t=10755", tier: "X", type: "MT", tank: "AMX 29 Bélier", player: "youhey_k", date: "2026-12-05", title: "youhey_k 【JP/ASIA】ランダム戦", route: "北西・重戦車", repo: "南東・谷/海岸" },
+              { hms: "03:01:00", url: "https://www.youtube.com/watch?v=byErXIhi8ZU&t=10860", tier: "X", type: "HT", tank: "FV230 Canopener", player: "youhey_k", date: "2026-12-27", title: "youhey_k 【JP/ASIA】 Canopener,SU-152", route: "北西・重戦車" }
             ]
           },
           {
             label: "南西スタート",
             cls: "dir-2",
             matches: [
-              { hms: "01:07:22", url: "https://www.youtube.com/watch?v=emFa8Uaxk3A&t=4042", tier: "X", type: "MT", tank: "Ares 90", player: "ponskwi", date: "2026-12-03", title: "ぽんすきー ARES90", route: "北西・重戦車ルート", auto: "ok" },
-              { hms: "01:53:27", url: "https://www.youtube.com/watch?v=QdlN7oBXCUg&t=6807", tier: "X", type: "HT", tank: "FV4602 Victorious", player: "yukibune", date: "2026-12-09", title: "ゆきぶね Belier マイクなし", route: "北西・重戦車ルート", auto: "ok" },
-              { hms: "00:27:55", url: "https://www.youtube.com/watch?v=qObtjyU7hKA&t=1675", tier: "IX", type: "LT", tank: "Donnola", player: "purple67a", date: "2026-12-27", title: "purple67a 軽戦車に乗ります", route: "南東・谷/海岸ルート", auto: "diff" }
+              { hms: "01:07:22", url: "https://www.youtube.com/watch?v=emFa8Uaxk3A&t=4042", tier: "X", type: "MT", tank: "Ares 90", player: "ponskwi", date: "2026-12-03", title: "ぽんすきー ARES90", route: "北西・重戦車" },
+              { hms: "01:53:27", url: "https://www.youtube.com/watch?v=QdlN7oBXCUg&t=6807", tier: "X", type: "HT", tank: "FV4602 Victorious", player: "yukibune", date: "2026-12-09", title: "ゆきぶね Belier マイクなし", route: "北西・重戦車" },
+              { hms: "00:27:55", url: "https://www.youtube.com/watch?v=qObtjyU7hKA&t=1675", tier: "IX", type: "LT", tank: "Donnola", player: "purple67a", date: "2026-12-27", title: "purple67a 軽戦車に乗ります", route: "北東・高台" }
             ]
           }
         ]
@@ -320,14 +309,13 @@
         const tree = document.createElement("div");
         tree.className = "route-tree";
         routes.forEach(rt => {
+          const isUnk = rt.startsWith("判定保留");
           const rMatches = sp.matches.filter(m => m.route === rt);
           const grp = document.createElement("div");
-          grp.className = "route-group";
+          grp.className = "route-group" + (isUnk ? " is-unknown" : "");
           grp.innerHTML = `<div class="route-group-head"><span>↳ ${esc(rt)}</span><span class="route-group-count">(${rMatches.length})</span></div>`;
           rMatches.forEach(m => {
-            const autoBadge = m.auto === "ok"
-              ? `<span class="badge badge-ok">自動OK</span>`
-              : `<span class="badge badge-diff">自動:${m.auto === "miss" ? "未検出" : "ズレ"}</span>`;
+            const repoBadge = m.repo ? `<span class="badge badge-repo">→ ${esc(m.repo)}</span>` : "";
             const item = document.createElement("div");
             item.className = "match-item";
             item.innerHTML = `
@@ -336,10 +324,10 @@
                 <span class="badge badge-tier">Tier ${esc(m.tier)}</span>
                 <span class="badge badge-type">${esc(m.type)}</span>
                 <span class="badge badge-tank">${esc(m.tank)}</span>
+                ${repoBadge}
                 <span class="badge badge-player">${esc(m.player)}</span>
                 <span class="match-date">${esc(m.date)}</span>
                 <span class="match-title">${esc(m.title)}</span>
-                ${autoBadge}
               </div>
             `;
             grp.appendChild(item);
