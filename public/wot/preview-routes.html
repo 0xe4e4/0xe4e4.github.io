@@ -161,14 +161,14 @@
 <body>
   <div class="container">
     <div class="banner">
-      <strong>案A（ツリー見出し分割）× 初動優先トラッキング（+1分 / +1.5分 / +2分 / +2.5分 / +3分）</strong><br>
-      時系列一貫性（DP軌跡追跡）で <strong>最初に行ったルート</strong> をメイン分類にし、2分半〜3分で大きく別ルートへ移った試合だけ控えめな <code>→ 移動先</code> タグを添えています。<br>
-      <code>n &lt; 3</code>（3フレーム未満）の信頼度不足は無理に誤分類せず「判定保留」にまとめることで、<code>n ≥ 3</code> の精度を大幅に安定させています。
+      <strong>案A（ツリー見出し分割）× 4分類（防衛＋主要3ルート）・未分類なし</strong><br>
+      時系列追跡（+1分〜+3分）で <strong>最初に行ったルート</strong> をメイン分類にし、2分半〜3分で大きく別ルートへ移った試合だけ控えめな <code>→ 移動先</code> タグを添えています。<br>
+      軌跡サンプルが不足する試合は <strong>未分類にせず</strong>、開始 +1分 / +1.5分 時点で <strong>自ベースから最も遠い候補位置</strong> で分類します（自ベース付近は「防衛」）。
     </div>
 
     <header>
       <h1>WoT マップ・方角・初動ルート別 試合リンク集（プレビュー）</h1>
-      <div class="header-sub">上位4マップ（22試合）・<code>route_detector.py</code> 5時刻トラッキング実測結果</div>
+      <div class="header-sub">上位4マップ（22試合）・<code>route_detector.py</code> 実測結果（16/22 一致・未分類 0件）</div>
     </header>
 
     <main id="content"></main>
@@ -195,7 +195,7 @@
               { hms: "01:39:45", url: "https://www.youtube.com/watch?v=TCXt-kn22Ms&t=5985", tier: "IX", type: "HT", tank: "Buryan", player: "yukibune", date: "2026-12-28", title: "ゆきぶね 仕事納まりまたし", route: "北・丘" },
               { hms: "00:41:17", url: "https://www.youtube.com/watch?v=QdlN7oBXCUg&t=2477", tier: "X", type: "MT", tank: "AMX 29 Bélier", player: "yukibune", date: "2026-12-09", title: "ゆきぶね Belier マイクなし", route: "中央・岬" },
               { hms: "01:11:35", url: "https://www.youtube.com/watch?v=byErXIhi8ZU&t=4295", tier: "X", type: "HT", tank: "FV230 Canopener", player: "youhey_k", date: "2026-12-27", title: "youhey_k 【JP/ASIA】 Canopener,SU-152", route: "南・海岸" },
-              { hms: "02:42:30", url: "https://www.youtube.com/watch?v=MwEq9ufrDqE&t=9750", tier: "X", type: "MT", tank: "AMX 29 Bélier", player: "youhey_k", date: "2026-12-05", title: "youhey_k 【JP/ASIA】ランダム戦", route: "判定保留（n=1）" }
+              { hms: "02:42:30", url: "https://www.youtube.com/watch?v=MwEq9ufrDqE&t=9750", tier: "X", type: "MT", tank: "AMX 29 Bélier", player: "youhey_k", date: "2026-12-05", title: "youhey_k 【JP/ASIA】ランダム戦", route: "中央・岬" }
             ]
           }
         ]
@@ -208,8 +208,8 @@
             label: "南スタート",
             cls: "dir-1",
             matches: [
-              { hms: "00:06:00", url: "https://www.youtube.com/watch?v=QdlN7oBXCUg&t=360", tier: "X", type: "MT", tank: "AMX 29 Bélier", player: "yukibune", date: "2026-12-09", title: "ゆきぶね Belier マイクなし", route: "東・丘", repo: "中央" },
-              { hms: "00:35:36", url: "https://www.youtube.com/watch?v=9KTNIt-k_D0&t=2136", tier: "VIII", type: "MT", tank: "Bat.-Châtillon Bourrasque", player: "sambar_nori", date: "2026-12-20", title: "sambar_nori 炊かないキレない怒らない義務ホリデー作戦配信", route: "判定保留（n=2）" }
+              { hms: "00:06:00", url: "https://www.youtube.com/watch?v=QdlN7oBXCUg&t=360", tier: "X", type: "MT", tank: "AMX 29 Bélier", player: "yukibune", date: "2026-12-09", title: "ゆきぶね Belier マイクなし", route: "東・丘", repo: "防衛" },
+              { hms: "00:35:36", url: "https://www.youtube.com/watch?v=9KTNIt-k_D0&t=2136", tier: "VIII", type: "MT", tank: "Bat.-Châtillon Bourrasque", player: "sambar_nori", date: "2026-12-20", title: "sambar_nori 炊かないキレない怒らない義務ホリデー作戦配信", route: "東・丘" }
             ]
           },
           {
@@ -235,14 +235,14 @@
               { hms: "00:59:13", url: "https://www.twitch.tv/videos/2915121786?t=0h59m13s", tier: "VIII", type: "TD", tank: "Type 5 Ka-Ri", player: "purple67a", date: "2026-10-31", title: "purple67a 気ままに戦車（枠付き・要ROI調整）", route: "北東・丘" },
               { hms: "01:30:53", url: "https://www.youtube.com/watch?v=MwEq9ufrDqE&t=5453", tier: "X", type: "HT", tank: "FV4602 Victorious", player: "youhey_k", date: "2026-12-05", title: "youhey_k 【JP/ASIA】ランダム戦", route: "南西・城壁" },
               { hms: "00:56:00", url: "https://www.youtube.com/watch?v=emFa8Uaxk3A&t=3360", tier: "X", type: "MT", tank: "Ares 90", player: "ponskwi", date: "2026-12-03", title: "ぽんすきー ARES90", route: "南西・城壁" },
-              { hms: "02:34:44", url: "https://www.youtube.com/watch?v=TCXt-kn22Ms&t=9284", tier: "IX", type: "HT", tank: "SPHT", player: "yukibune", date: "2026-12-28", title: "ゆきぶね 仕事納まりまたし", route: "判定保留（n=1）" }
+              { hms: "02:34:44", url: "https://www.youtube.com/watch?v=TCXt-kn22Ms&t=9284", tier: "IX", type: "HT", tank: "SPHT", player: "yukibune", date: "2026-12-28", title: "ゆきぶね 仕事納まりまたし", route: "北東・丘" }
             ]
           },
           {
             label: "南東スタート",
             cls: "dir-2",
             matches: [
-              { hms: "01:04:51", url: "https://www.youtube.com/watch?v=9KTNIt-k_D0&t=3891", tier: "VIII", type: "MT", tank: "Bat.-Châtillon Bourrasque", player: "sambar_nori", date: "2026-12-20", title: "sambar_nori 炊かないキレない怒らない義務ホリデー作戦配信", route: "判定保留（n=1）" }
+              { hms: "01:04:51", url: "https://www.youtube.com/watch?v=9KTNIt-k_D0&t=3891", tier: "VIII", type: "MT", tank: "Bat.-Châtillon Bourrasque", player: "sambar_nori", date: "2026-12-20", title: "sambar_nori 炊かないキレない怒らない義務ホリデー作戦配信", route: "中央" }
             ]
           }
         ]
