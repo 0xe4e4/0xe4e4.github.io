@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>WoT マップ・方角・ルート別 試合リンク集（UIプレビュー）</title>
+  <style>
+    :root {
+      --bg: #0f1218;
+      --surface: #171c26;
+      --surface-2: #1f2633;
+      --surface-3: #252e3f;
+      --border: #2c3547;
+      --text: #e6ebf5;
+      --muted: #93a1b8;
+      --accent: #4ea1ff;
+      --accent-hover: #79b8ff;
+      --badge-bg: #263246;
+      --tier-bg: #3b2d18;
+      --tier-fg: #f7c66c;
+      --type-bg: #1e332a;
+      --type-fg: #7ce2b3;
+      --dir-1: #58d5a8;
+      --dir-1-bg: rgba(88, 213, 168, 0.12);
+      --dir-2: #6eb5ff;
+      --dir-2-bg: rgba(110, 181, 255, 0.12);
+      --route-fg: #ffbe76;
+      --route-bg: rgba(255, 190, 118, 0.12);
+      --route-border: rgba(255, 190, 118, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+    .banner {
+      background: rgba(255, 190, 118, 0.1);
+      border: 1px solid var(--route-border);
+      color: #ffd8a8;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0; font-size: 1.4rem; }
+    .header-sub { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+    .mode-switch {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--accent);
+      color: #0b111c;
+    }
+    details.map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    details.map-card summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      background: var(--surface);
+    }
+    details.map-card summary::-webkit-details-marker { display: none; }
+    details.map-card summary:hover { background: var(--surface-2); }
+    .map-head-left { display: flex; flex-direction: column; gap: 2px; }
+    .map-en { color: var(--muted); font-weight: 400; font-size: 0.86rem; margin-left: 6px; }
+    .map-dir-summary { font-size: 0.8rem; font-weight: 600; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .dir-1 { color: var(--dir-1); }
+    .dir-2 { color: var(--dir-2); }
+    .dir-u { color: var(--muted); font-weight: 400; }
+    .count-badge {
+      background: var(--badge-bg);
+      color: var(--accent-hover);
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .map-body {
+      border-top: 1px solid var(--border);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .dir-section {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.015);
+    }
+    .dir-section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .route-tree {
+      padding: 8px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .route-group {
+      border-left: 3px solid var(--route-fg);
+      background: rgba(255, 190, 118, 0.03);
+      border-radius: 0 6px 6px 0;
+      padding: 6px 10px 4px;
+    }
+    .route-group-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--route-fg);
+      margin-bottom: 4px;
+    }
+    .route-group-count {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.76rem;
+    }
+    .pill-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .pill-btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .pill-btn:hover { border-color: var(--route-fg); color: var(--route-fg); }
+    .pill-btn.active {
+      background: var(--route-bg);
+      border-color: var(--route-border);
+      color: var(--route-fg);
+    }
+    .match-list { padding: 2px 12px 6px; }
+    .route-group .match-list { padding: 0; }
+    .match-item {
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 8px 2px;
+    }
+    .match-item:last-child { border-bottom: none; }
+    .match-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .time-link {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      background: rgba(78,161,255,0.12);
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 0.85rem;
+    }
+    .time-link:hover { background: rgba(78,161,255,0.24); color: var(--accent-hover); }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .badge-route { background: var(--route-bg); color: var(--route-fg); border: 1px solid var(--route-border); }
+    .badge-tier { background: var(--tier-bg); color: var(--tier-fg); }
+    .badge-type { background: var(--type-bg); color: var(--type-fg); }
+    .badge-tank { background: var(--badge-bg); color: var(--text); }
+    .badge-player { background: #262b38; color: #c5d0e6; }
+    .match-date { color: var(--muted); font-size: 0.8rem; }
+    .match-title { color: var(--text); font-size: 0.88rem; flex: 1 1 200px; }
+    .desc-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .desc-box strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="banner">
+      ※ これは <strong>UI プレビュー（モック）</strong> です。リンクは本番の実際の試合ですが、「○○ルート」の分類は見た目確認用の仮データです。右上のボタンで 3 案を切り替えて見比べられます。
+    </div>
+
+    <header>
+      <div>
+        <h1>開始2分後ルート分類 UI プレビュー</h1>
+        <div class="header-sub">マップ ＞ スタート方角（A / B） ＞ ルート の3階層イメージ</div>
+      </div>
+      <div class="mode-switch" role="group" aria-label="表示案切替">
+        <button id="btnTree" class="mode-btn active" type="button">案A: ツリー見出し分割</button>
+        <button id="btnPills" class="mode-btn" type="button">案B: 方角内ピル切替</button>
+        <button id="btnBadge" class="mode-btn" type="button">案C: バッジ表示のみ</button>
+      </div>
+    </header>
+
+    <div id="modeDesc" class="desc-box"></div>
+    <main id="content"></main>
+  </div>
+
+  <script>
+    const SAMPLE_MAPS = [
+      {
+        map: "Fjords",
+        ja: "フィヨルド",
+        spawns: [
+          {
+            label: "東スタート",
+            cls: "dir-1",
+            matches: [
+              { hms: "00:03:20", url: "https://www.youtube.com/watch?v=jg31vAqCSvs&t=200", tier: "VIII", type: "MT", tank: "Bat.-Châtillon Bourrasque", player: "sambar_nori", date: "2026-12-26", title: "sambar_nori 炊かないキレない怒らない義務ホリデー作戦配信 (2026-12-26)", route: "北・丘/湾ルート" },
+              { hms: "00:24:53", url: "https://www.youtube.com/watch?v=9KTNIt-k_D0&t=1493", tier: "VIII", type: "MT", tank: "Bat.-Châtillon Bourrasque", player: "sambar_nori", date: "2026-12-20", title: "sambar_nori 炊かないキレない怒らない義務ホリデー作戦配信 (2026-12-20)", route: "中央・港ルート" },
+              { hms: "02:42:30", url: "https://www.youtube.com/watch?v=MwEq9ufrDqE&t=9750", tier: "X", type: "MT", tank: "AMX 29 Bélier", player: "youhey_k", date: "2026-12-05", title: "youhey_k 【JP/ASIA】ランダム戦 (2026-12-05)", route: "北・丘/湾ルート" }
+            ]
+          },
+          {
+            label: "西スタート",
+            cls: "dir-2",
+            matches: [
+              { hms: "00:41:17", url: "https://www.youtube.com/watch?v=QdlN7oBXCUg&t=2477", tier: "X", type: "MT", tank: "AMX 29 Bélier", player: "yukibune", date: "2026-12-09", title: "ゆきぶね Belier マイクなし (2026-12-09)", route: "中央・港ルート" },
+              { hms: "01:39:45", url: "https://www.youtube.com/watch?v=TCXt-kn22Ms&t=5985", tier: "IX", type: "HT", tank: "Buryan", player: "yukibune", date: "2026-12-28", title: "ゆきぶね 仕事納まりまたし (2026-12-28)", route: "南・海岸ルート" },
+              { hms: "01:11:35", url: "https://www.youtube.com/watch?v=byErXIhi8ZU&t=4295", tier: "X", type: "HT", tank: "FV230 Canopener", player: "youhey_k", date: "2026-12-27", title: "youhey_k 【JP/ASIA】 Canopener,SU-152 (2026-12-27)", route: "南・海岸ルート" },
+              { hms: "00:27:01", url: "https://www.youtube.com/watch?v=emFa8Uaxk3A&t=1621", tier: "X", type: "MT", tank: "Ares 90", player: "ponskwi", date: "2026-12-03", title: "ぽんすきー ARES90 (2026-12-03)", route: "北・谷/岬ルート" }
+            ]
+          }
+        ]
+      },
+      {
+        map: "Empire's Border",
+        ja: "帝国境界線",
+        spawns: [
+          {
+            label: "北西スタート",
+            cls: "dir-1",
+            matches: [
+              { hms: "00:13:25", url: "https://www.youtube.com/watch?v=QdlN7oBXCUg&t=805", tier: "X", type: "MT", tank: "AMX 29 Bélier", player: "yukibune", date: "2026-12-09", title: "ゆきぶね Belier マイクなし (2026-12-09)", route: "中央・山道ルート" },
+              { hms: "02:34:44", url: "https://www.youtube.com/watch?v=TCXt-kn22Ms&t=9284", tier: "IX", type: "HT", tank: "SPHT", player: "yukibune", date: "2026-12-28", title: "ゆきぶね 仕事納まりまたし (2026-12-28)", route: "南西・城壁ルート" },
+              { hms: "01:30:53", url: "https://www.youtube.com/watch?v=MwEq9ufrDqE&t=5453", tier: "X", type: "HT", tank: "FV4602 Victorious", player: "youhey_k", date: "2026-12-05", title: "youhey_k 【JP/ASIA】ランダム戦 (2026-12-05)", route: "南西・城壁ルート" },
+              { hms: "00:56:00", url: "https://www.youtube.com/watch?v=emFa8Uaxk3A&t=3360", tier: "X", type: "MT", tank: "Ares 90", player: "ponskwi", date: "2026-12-03", title: "ぽんすきー ARES90 (2026-12-03)", route: "北東・丘ルート" }
+            ]
+          },
+          {
+            label: "南東スタート",
+            cls: "dir-2",
+            matches: [
+              { hms: "01:04:51", url: "https://www.youtube.com/watch?v=9KTNIt-k_D0&t=3891", tier: "VIII", type: "MT", tank: "Bat.-Châtillon Bourrasque", player: "sambar_nori", date: "2026-12-20", title: "sambar_nori 炊かないキレない怒らない義務ホリデー作戦配信 (2026-12-20)", route: "北東・丘ルート" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const DESCRIPTIONS = {
+      tree: "<strong>案A: ツリー見出し分割（おすすめ）</strong> — スタート方角の下に、左ボーダー付きの「○○ルート」小見出しを並べて表示します。スクロールするだけで「どのマップの・どっち湧きで・どのルートに行ったか」がひと目で分かります。",
+      pills: "<strong>案B: 方角内ピル切替（省スペース）</strong> — スタート方角のヘッダー右側にルート切替ボタンを配置します。試合数が増えても縦に長くなりにくく、見たいルートだけをワンクリックで絞り込めます。",
+      badge: "<strong>案C: バッジ表示のみ（最小構成）</strong> — 現在の本番ページと同じ方角別リストのまま、各試合行にオレンジ色の「○○ルート」バッジだけを付けます。一番シンプルで既存レイアウトの変更が最小です。"
+    };
+
+    let mode = "tree";
+    const activeRoute = {};
+    const contentEl = document.getElementById("content");
+    const descEl = document.getElementById("modeDesc");
+    const btnTree = document.getElementById("btnTree");
+    const btnPills = document.getElementById("btnPills");
+    const btnBadge = document.getElementById("btnBadge");
+
+    function esc(s) {
+      return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function buildRow(m, showRouteBadge) {
+      const wrap = document.createElement("div");
+      wrap.className = "match-item";
+      wrap.innerHTML = `
+        <div class="match-row">
+          <a class="time-link" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${esc(m.hms)}</a>
+          ${showRouteBadge ? `<span class="badge badge-route">${esc(m.route)}</span>` : ""}
+          <span class="badge badge-tier">Tier ${esc(m.tier)}</span>
+          <span class="badge badge-type">${esc(m.type)}</span>
+          <span class="badge badge-tank">${esc(m.tank)}</span>
+          <span class="badge badge-player">${esc(m.player)}</span>
+          <span class="match-date">${esc(m.date)}</span>
+          <span class="match-title">${esc(m.title)}</span>
+        </div>
+      `;
+      return wrap;
+    }
+
+    function render() {
+      btnTree.classList.toggle("active", mode === "tree");
+      btnPills.classList.toggle("active", mode === "pills");
+      btnBadge.classList.toggle("active", mode === "badge");
+      descEl.innerHTML = DESCRIPTIONS[mode];
+      contentEl.innerHTML = "";
+
+      SAMPLE_MAPS.forEach(mp => {
+        const total = mp.spawns.reduce((a, s) => a + s.matches.length, 0);
+        const det = document.createElement("details");
+        det.className = "map-card";
+        det.open = true;
+
+        const sumParts = mp.spawns.map(s => `<span class="${s.cls}">${esc(s.label)} (${s.matches.length})</span>`);
+        det.innerHTML = `
+          <summary>
+            <div class="map-head-left">
+              <div>${esc(mp.ja)}<span class="map-en">${esc(mp.map)}</span></div>
+              <div class="map-dir-summary">${sumParts.join('<span class="dir-u">/</span>')}</div>
+            </div>
+            <span class="count-badge">${total}</span>
+          </summary>
+        `;
+
+        const body = document.createElement("div");
+        body.className = "map-body";
+
+        mp.spawns.forEach(sp => {
+          const box = document.createElement("div");
+          box.className = "dir-section";
+          const head = document.createElement("div");
+          head.className = "dir-section-head";
+          const left = document.createElement("span");
+          left.className = sp.cls;
+          left.textContent = `${sp.label}`;
+          head.appendChild(left);
+
+          const routes = [...new Set(sp.matches.map(m => m.route))];
+          const key = `${mp.map}__${sp.label}`;
+
+          if (mode === "pills") {
+            const cur = activeRoute[key] || "ALL";
+            const bar = document.createElement("div");
+            bar.className = "pill-bar";
+            const allBtn = document.createElement("button");
+            allBtn.type = "button";
+            allBtn.className = "pill-btn" + (cur === "ALL" ? " active" : "");
+            allBtn.textContent = `すべて (${sp.matches.length})`;
+            allBtn.onclick = () => { activeRoute[key] = "ALL"; render(); };
+            bar.appendChild(allBtn);
+
+            routes.forEach(rt => {
+              const cnt = sp.matches.filter(m => m.route === rt).length;
+              const b = document.createElement("button");
+              b.type = "button";
+              b.className = "pill-btn" + (cur === rt ? " active" : "");
+              b.textContent = `${rt} (${cnt})`;
+              b.onclick = () => { activeRoute[key] = rt; render(); };
+              bar.appendChild(b);
+            });
+            head.appendChild(bar);
+            box.appendChild(head);
+
+            const listEl = document.createElement("div");
+            listEl.className = "match-list";
+            const visible = cur === "ALL" ? sp.matches : sp.matches.filter(m => m.route === cur);
+            visible.forEach(m => listEl.appendChild(buildRow(m, cur === "ALL")));
+            box.appendChild(listEl);
+          } else if (mode === "tree") {
+            const cntSpan = document.createElement("span");
+            cntSpan.className = "dir-u";
+            cntSpan.textContent = `${sp.matches.length} 試合 / ${routes.length} ルート`;
+            head.appendChild(cntSpan);
+            box.appendChild(head);
+
+            const tree = document.createElement("div");
+            tree.className = "route-tree";
+            routes.forEach(rt => {
+              const grp = document.createElement("div");
+              grp.className = "route-group";
+              const rMatches = sp.matches.filter(m => m.route === rt);
+              grp.innerHTML = `<div class="route-group-head"><span>↳ ${esc(rt)}</span><span class="route-group-count">(${rMatches.length})</span></div>`;
+              const listEl = document.createElement("div");
+              listEl.className = "match-list";
+              rMatches.forEach(m => listEl.appendChild(buildRow(m, false)));
+              grp.appendChild(listEl);
+              tree.appendChild(grp);
+            });
+            box.appendChild(tree);
+          } else {
+            const cntSpan = document.createElement("span");
+            cntSpan.className = "dir-u";
+            cntSpan.textContent = `${sp.matches.length} 試合`;
+            head.appendChild(cntSpan);
+            box.appendChild(head);
+
+            const listEl = document.createElement("div");
+            listEl.className = "match-list";
+            sp.matches.forEach(m => listEl.appendChild(buildRow(m, true)));
+            box.appendChild(listEl);
+          }
+
+          body.appendChild(box);
+        });
+
+        det.appendChild(body);
+        contentEl.appendChild(det);
+      });
+    }
+
+    btnTree.onclick = () => { mode = "tree"; render(); };
+    btnPills.onclick = () => { mode = "pills"; render(); };
+    btnBadge.onclick = () => { mode = "badge"; render(); };
+    render();
+  </script>
+</body>
+</html>
