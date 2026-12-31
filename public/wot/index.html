@@ -759,6 +759,151 @@
       border-color: #a970ff;
       color: #ffffff;
     }
+    .btn-youtube {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: rgba(255, 76, 96, 0.15);
+      color: #ff8c98;
+      border: 1px solid rgba(255, 76, 96, 0.48);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      line-height: 1.2;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-youtube:hover {
+      background: rgba(255, 76, 96, 0.28);
+      border-color: #ff6b7a;
+      color: #ffffff;
+    }
+    .btn-embed {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: rgba(78, 161, 255, 0.14);
+      border-color: rgba(78, 161, 255, 0.45);
+      color: #9ac9ff;
+      font-weight: 600;
+    }
+    .btn-embed:hover {
+      background: rgba(78, 161, 255, 0.26);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-embed.is-open {
+      background: #2f7ae5;
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .match-actions {
+      margin-left: auto;
+      display: grid;
+      grid-template-columns: 100px 98px;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .match-actions > .btn,
+    .match-actions > .btn-youtube,
+    .match-actions > .btn-twitch {
+      width: 100%;
+      justify-content: center;
+      padding: 5px 8px;
+      white-space: nowrap;
+      font-size: 0.8rem;
+    }
+    .match-actions > .btn-twitch {
+      grid-column: 2;
+    }
+    .tab-detail-toggle {
+      margin-left: auto;
+      align-self: center;
+      margin-bottom: 4px;
+      flex-shrink: 0;
+    }
+    .detail-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .detail-toggle-label:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .detail-toggle-label:has(input:checked) {
+      background: rgba(78, 161, 255, 0.14);
+      border-color: rgba(78, 161, 255, 0.5);
+      color: #9ac9ff;
+    }
+    .detail-toggle-label input {
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .match-detail {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.035);
+      border-left: 2px solid var(--accent);
+      font-size: 0.8rem;
+      color: #c4d0e0;
+    }
+    details.map-card.show-details .match-detail {
+      display: flex;
+    }
+    .match-detail-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 1px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .match-detail-title {
+      flex: 1 1 200px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .embed-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+    .embed-meta-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(78, 161, 255, 0.12);
+      padding: 1px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
     .match-date {
       color: var(--muted);
       font-size: 0.82rem;
@@ -989,6 +1134,22 @@
         padding: 6px 12px;
         font-size: 0.8rem;
       }
+      .match-actions {
+        width: 100%;
+        margin-left: 0;
+        grid-template-columns: 1fr 1fr;
+        margin-top: 2px;
+      }
+      .match-actions > .btn,
+      .match-actions > .btn-youtube,
+      .match-actions > .btn-twitch {
+        min-height: 36px;
+        padding: 6px 10px;
+        font-size: 0.82rem;
+      }
+      .match-actions > .btn-twitch {
+        grid-column: 1 / -1;
+      }
       .scroll-top-btn {
         right: 12px;
         bottom: 14px;
@@ -1002,7 +1163,7 @@
     <header>
       <div>
         <h1>WoT マップ別 試合リンク集</h1>
-        <div class="header-sub">最終更新: 2026-12-31 21:11:45</div>
+        <div class="header-sub">最終更新: 2026-12-31 21:45:06</div>
       </div>
     </header>
 
@@ -1083,6 +1244,7 @@
 
     const activeTabByMap = {};
     const openMapKeys = new Set();
+    const showDetailsMapKeys = new Set();
     const selectedTiers = new Set();
     const selectedTypes = new Set();
     const selectedTanks = new Set();
@@ -1467,7 +1629,7 @@
       } catch (_) {}
     }
 
-    function toggleEmbed(btn, videoId, startSec) {
+    function toggleEmbed(btn, videoId, startSec, startHms = "", title = "") {
       const item = btn.closest(".match-item");
       const existing = item.querySelector(".embed-box");
       if (existing) {
@@ -1475,11 +1637,28 @@
           try { existing._ytPlayer.destroy(); } catch (_) {}
         }
         existing.remove();
-        btn.textContent = "ここで再生";
+        btn.textContent = "▶ ここで再生";
+        btn.classList.remove("is-open");
         return;
       }
       const box = document.createElement("div");
       box.className = "embed-box";
+      if (startHms || title) {
+        const meta = document.createElement("div");
+        meta.className = "embed-meta";
+        if (startHms) {
+          const ts = document.createElement("span");
+          ts.className = "embed-meta-time";
+          ts.textContent = startHms;
+          meta.appendChild(ts);
+        }
+        if (title) {
+          const tt = document.createElement("span");
+          tt.textContent = title;
+          meta.appendChild(tt);
+        }
+        box.appendChild(meta);
+      }
       const wrap = document.createElement("div");
       wrap.className = "embed-frame-wrap";
       const iframe = document.createElement("iframe");
@@ -1500,7 +1679,8 @@
       wrap.appendChild(iframe);
       box.appendChild(wrap);
       item.appendChild(box);
-      btn.textContent = "閉じる";
+      btn.textContent = "✕ 閉じる";
+      btn.classList.add("is-open");
 
       loadYouTubeIframeApi()
         .then(YT => {
@@ -1553,18 +1733,10 @@
     function buildMatchItem(m, showDirBadge, dirClass, showRouteBadge = false) {
       const rowWrap = document.createElement("div");
       rowWrap.className = "match-item";
+      rowWrap.title = [m.start_hms, m.title].filter(Boolean).join(" | ");
 
       const row = document.createElement("div");
       row.className = "match-row";
-
-      const link = document.createElement("a");
-      link.className = "time-link";
-      link.href = m.jump_url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = m.start_hms;
-      link.addEventListener("click", ev => openExternalVideoWindow(ev, m.jump_url));
-      row.appendChild(link);
 
       if (showDirBadge) {
         const bDir = document.createElement("span");
@@ -1617,30 +1789,51 @@
         row.appendChild(dSpan);
       }
 
-      const tSpan = document.createElement("span");
-      tSpan.className = "match-title";
-      tSpan.textContent = m.title;
-      row.appendChild(tSpan);
-
+      const actions = document.createElement("div");
+      actions.className = "match-actions";
       if (m.source === "twitch" || !m.video_id) {
         const twitchBtn = document.createElement("a");
-        twitchBtn.className = "btn-twitch match-action";
+        twitchBtn.className = "btn-twitch";
         twitchBtn.href = m.jump_url;
         twitchBtn.target = "_blank";
         twitchBtn.rel = "noopener noreferrer";
         twitchBtn.textContent = "Twitch ↗";
         twitchBtn.addEventListener("click", ev => openExternalVideoWindow(ev, m.jump_url));
-        row.appendChild(twitchBtn);
+        actions.appendChild(twitchBtn);
       } else {
         const embedBtn = document.createElement("button");
-        embedBtn.className = "btn match-action";
+        embedBtn.className = "btn btn-embed";
         embedBtn.type = "button";
-        embedBtn.textContent = "ここで再生";
-        embedBtn.addEventListener("click", () => toggleEmbed(embedBtn, m.video_id, m.start_sec));
-        row.appendChild(embedBtn);
+        embedBtn.textContent = "▶ ここで再生";
+        embedBtn.addEventListener("click", () => toggleEmbed(embedBtn, m.video_id, m.start_sec, m.start_hms, m.title));
+        actions.appendChild(embedBtn);
+
+        const ytBtn = document.createElement("a");
+        ytBtn.className = "btn-youtube";
+        ytBtn.href = m.jump_url;
+        ytBtn.target = "_blank";
+        ytBtn.rel = "noopener noreferrer";
+        ytBtn.textContent = "YouTube ↗";
+        ytBtn.addEventListener("click", ev => openExternalVideoWindow(ev, m.jump_url));
+        actions.appendChild(ytBtn);
       }
+      row.appendChild(actions);
 
       rowWrap.appendChild(row);
+
+      const detail = document.createElement("div");
+      detail.className = "match-detail";
+      const timeSpan = document.createElement("span");
+      timeSpan.className = "match-detail-time";
+      timeSpan.textContent = m.start_hms;
+      detail.appendChild(timeSpan);
+
+      const titleSpan = document.createElement("span");
+      titleSpan.className = "match-detail-title";
+      titleSpan.textContent = m.title;
+      detail.appendChild(titleSpan);
+      rowWrap.appendChild(detail);
+
       return rowWrap;
     }
 
@@ -1717,6 +1910,7 @@
 
         const details = document.createElement("details");
         details.className = "map-card";
+        if (showDetailsMapKeys.has(mapKey)) details.classList.add("show-details");
         details.id = anchorId;
         details.dataset.mapKey = mapKey;
         details.open = openMapKeys.has(mapKey) || mapKeys.length <= 5 || Boolean(q);
@@ -1822,6 +2016,28 @@
             });
             tabBar.appendChild(btn);
           });
+
+          const detailLabel = document.createElement("label");
+          detailLabel.className = "detail-toggle-label tab-detail-toggle";
+          detailLabel.title = "このマップの各試合の動画開始時刻と配信タイトルを表示します";
+          const detailChk = document.createElement("input");
+          detailChk.type = "checkbox";
+          detailChk.checked = showDetailsMapKeys.has(mapKey);
+          detailChk.addEventListener("change", () => {
+            if (detailChk.checked) {
+              showDetailsMapKeys.add(mapKey);
+              details.classList.add("show-details");
+            } else {
+              showDetailsMapKeys.delete(mapKey);
+              details.classList.remove("show-details");
+            }
+          });
+          const detailText = document.createElement("span");
+          detailText.textContent = "詳細表示";
+          detailLabel.appendChild(detailChk);
+          detailLabel.appendChild(detailText);
+          tabBar.appendChild(detailLabel);
+
           panel.appendChild(tabBar);
           if (stickyResizeObserver) stickyResizeObserver.observe(tabBar);
 
