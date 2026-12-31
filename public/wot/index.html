@@ -105,8 +105,8 @@
       color: #0b111c;
     }
     .controls {
-      display: grid;
-      grid-template-columns: 2fr repeat(4, minmax(120px, 1fr));
+      display: flex;
+      flex-direction: column;
       gap: 10px;
       margin-bottom: 14px;
       background: var(--surface);
@@ -114,9 +114,268 @@
       border: 1px solid var(--border);
       border-radius: 10px;
     }
+    .controls-top {
+      display: grid;
+      grid-template-columns: 2fr minmax(130px, 1fr) minmax(170px, 1.25fr) minmax(115px, 0.85fr);
+      gap: 10px;
+      align-items: center;
+    }
     @media (max-width: 820px) {
-      .controls { grid-template-columns: 1fr 1fr; }
-      .controls .search-wrap { grid-column: 1 / -1; }
+      .controls-top { grid-template-columns: 1fr 1fr; }
+      .controls-top .search-wrap,
+      .controls-top .tank-dropdown { grid-column: 1 / -1; }
+    }
+    .filter-rows {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .filter-group-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 32px;
+      white-space: nowrap;
+    }
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .filter-pill:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .filter-pill.active-tier {
+      background: var(--tier-bg);
+      border-color: var(--tier-fg);
+      color: var(--tier-fg);
+    }
+    .filter-pill.active-type {
+      background: var(--type-bg);
+      border-color: var(--type-fg);
+      color: var(--type-fg);
+    }
+    .filter-reset-btn {
+      margin-left: auto;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .filter-reset-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+    .filter-reset-btn[hidden] {
+      display: none;
+    }
+    .selected-tanks-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .selected-tanks-bar[hidden] {
+      display: none;
+    }
+    .selected-tank-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      border: 1px solid rgba(78, 161, 255, 0.45);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .selected-tank-chip:hover {
+      border-color: var(--accent-hover);
+      color: var(--accent-hover);
+    }
+    .selected-tank-chip .chip-x {
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+    .selected-tank-chip:hover .chip-x {
+      color: var(--accent-hover);
+    }
+    .tank-dropdown {
+      position: relative;
+      min-width: 0;
+    }
+    .tank-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      line-height: 1.25;
+    }
+    .tank-trigger:hover {
+      border-color: var(--accent);
+    }
+    .tank-trigger.has-selection {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(78, 161, 255, 0.2);
+    }
+    .tank-trigger-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .tank-trigger-caret {
+      color: var(--muted);
+      font-size: 0.72rem;
+      flex-shrink: 0;
+      transition: transform 0.14s ease;
+    }
+    .tank-dropdown.open .tank-trigger-caret {
+      transform: rotate(180deg);
+    }
+    .tank-menu {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      min-width: 240px;
+      z-index: 35;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tank-menu[hidden] {
+      display: none;
+    }
+    .tank-menu-search {
+      width: 100%;
+      padding: 6px 9px;
+      font-size: 0.84rem;
+    }
+    .tank-menu-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      padding: 0 2px;
+    }
+    .tank-menu-clear {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 2px 4px;
+      cursor: pointer;
+    }
+    .tank-menu-clear:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+    .tank-menu-clear:disabled {
+      color: var(--muted);
+      opacity: 0.5;
+      cursor: default;
+      text-decoration: none;
+    }
+    .tank-menu-list {
+      max-height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-right: 2px;
+    }
+    .tank-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      color: var(--text);
+      user-select: none;
+    }
+    .tank-option:hover {
+      background: var(--surface-2);
+    }
+    .tank-option input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+      padding: 0;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+    .tank-option-name {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .tank-option-meta {
+      color: var(--muted);
+      font-size: 0.74rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tank-menu-empty {
+      padding: 12px 6px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
     }
     input, select, button {
       background: var(--surface-2);
@@ -126,7 +385,7 @@
       padding: 8px 10px;
       font-size: 0.9rem;
     }
-    .controls input, .controls select {
+    .controls-top input, .controls-top select {
       width: 100%;
       min-width: 0;
     }
@@ -629,10 +888,27 @@
         gap: 8px;
         margin-bottom: 10px;
       }
-      .controls input, .controls select {
+      .controls-top {
+        gap: 8px;
+      }
+      .controls-top input, .controls-top select, .tank-trigger {
         font-size: 16px;
         min-height: 42px;
         padding: 8px 10px;
+      }
+      .tank-menu {
+        min-width: 0;
+      }
+      .tank-menu-search {
+        font-size: 16px;
+        min-height: 38px;
+      }
+      .filter-pill {
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .filter-reset-btn {
+        margin-left: 0;
       }
       .toolbar {
         flex-direction: column;
@@ -779,25 +1055,47 @@
     <header>
       <div>
         <h1>WoT マップ別 試合リンク集</h1>
-        <div class="header-sub">最終更新: 2026-12-31 18:18:18</div>
+        <div class="header-sub">最終更新: 2026-12-31 18:27:52</div>
       </div>
     </header>
 
     <section class="controls" aria-label="検索・フィルタ">
-      <input id="searchInput" class="search-wrap" type="search" placeholder="マップ名（日/英）・方角（北/東/北西など）・車両名・タイトル・配信者で検索...">
-      <select id="playerSelect" aria-label="配信者フィルタ">
-        <option value="">全配信者</option>
-      </select>
-      <select id="tierSelect" aria-label="Tierフィルタ">
-        <option value="">全Tier</option>
-      </select>
-      <select id="typeSelect" aria-label="車種フィルタ">
-        <option value="">全車種</option>
-      </select>
-      <select id="sortSelect" aria-label="並び順">
-        <option value="desc">新しい順</option>
-        <option value="asc">古い順</option>
-      </select>
+      <div class="controls-top">
+        <input id="searchInput" class="search-wrap" type="search" placeholder="マップ名（日/英）・方角（北/東/北西など）・車両名・タイトル・配信者で検索...">
+        <select id="playerSelect" aria-label="配信者フィルタ">
+          <option value="">全配信者</option>
+        </select>
+        <div id="tankDropdown" class="tank-dropdown">
+          <button id="tankFilterBtn" class="tank-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="tankFilterMenu">
+            <span id="tankFilterLabel" class="tank-trigger-label">全車両</span>
+            <span class="tank-trigger-caret" aria-hidden="true">▼</span>
+          </button>
+          <div id="tankFilterMenu" class="tank-menu" role="region" aria-label="車両フィルタ" hidden>
+            <input id="tankSearchInput" class="tank-menu-search" type="search" placeholder="車両名で絞り込み..." aria-label="車両名で絞り込み">
+            <div class="tank-menu-head">
+              <span id="tankMenuMeta">対象: 0両</span>
+              <button id="tankClearBtn" class="tank-menu-clear" type="button">選択解除</button>
+            </div>
+            <div id="tankOptionList" class="tank-menu-list" role="listbox" aria-multiselectable="true"></div>
+          </div>
+        </div>
+        <select id="sortSelect" aria-label="並び順">
+          <option value="desc">新しい順</option>
+          <option value="asc">古い順</option>
+        </select>
+      </div>
+      <div class="filter-rows">
+        <div class="filter-group" aria-label="Tierフィルタ（複数選択可）">
+          <span class="filter-group-label">Tier</span>
+          <div id="tierFilters" class="pill-list" role="group" aria-label="Tierフィルタ"></div>
+        </div>
+        <div class="filter-group" aria-label="車種フィルタ（複数選択可）">
+          <span class="filter-group-label">車種</span>
+          <div id="typeFilters" class="pill-list" role="group" aria-label="車種フィルタ"></div>
+        </div>
+        <button id="resetFiltersBtn" class="filter-reset-btn" type="button" hidden>条件リセット</button>
+      </div>
+      <div id="selectedTanksBar" class="selected-tanks-bar" hidden></div>
     </section>
 
     <div class="toolbar">
@@ -840,11 +1138,25 @@
     let viewMode = "grouped";
     const activeTabByMap = {};
     const openMapKeys = new Set();
+    const selectedTiers = new Set();
+    const selectedTypes = new Set();
+    const selectedTanks = new Set();
+    let tankMenuOpen = false;
 
     const searchInput = document.getElementById("searchInput");
     const playerSelect = document.getElementById("playerSelect");
-    const tierSelect = document.getElementById("tierSelect");
-    const typeSelect = document.getElementById("typeSelect");
+    const tierFiltersEl = document.getElementById("tierFilters");
+    const typeFiltersEl = document.getElementById("typeFilters");
+    const tankDropdown = document.getElementById("tankDropdown");
+    const tankFilterBtn = document.getElementById("tankFilterBtn");
+    const tankFilterLabel = document.getElementById("tankFilterLabel");
+    const tankFilterMenu = document.getElementById("tankFilterMenu");
+    const tankSearchInput = document.getElementById("tankSearchInput");
+    const tankMenuMeta = document.getElementById("tankMenuMeta");
+    const tankClearBtn = document.getElementById("tankClearBtn");
+    const tankOptionList = document.getElementById("tankOptionList");
+    const selectedTanksBar = document.getElementById("selectedTanksBar");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
     const sortSelect = document.getElementById("sortSelect");
     const summaryText = document.getElementById("summaryText");
     const tocDetails = document.getElementById("tocDetails");
@@ -916,6 +1228,176 @@
         .replace(/"/g, "&quot;");
     }
 
+    function getAvailableTanks() {
+      const player = playerSelect.value;
+      const byTank = new Map();
+      for (const r of RECORDS) {
+        if (!r.tank) continue;
+        if (player && r.player !== player) continue;
+        if (selectedTiers.size > 0 && (r.tier === null || r.tier === undefined || !selectedTiers.has(String(r.tier)))) continue;
+        if (selectedTypes.size > 0 && (!r.tank_type || !selectedTypes.has(r.tank_type))) continue;
+        let info = byTank.get(r.tank);
+        if (!info) {
+          info = {
+            name: r.tank,
+            tier: r.tier,
+            tier_roman: r.tier_roman || (r.tier != null ? String(r.tier) : ""),
+            tank_type: r.tank_type || "",
+            count: 0,
+          };
+          byTank.set(r.tank, info);
+        }
+        info.count += 1;
+      }
+      return [...byTank.values()].sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+    }
+
+    function syncTankFilterState(rebuildList = true) {
+      const available = getAvailableTanks();
+      const validNames = new Set(available.map(t => t.name));
+      for (const name of [...selectedTanks]) {
+        if (!validNames.has(name)) selectedTanks.delete(name);
+      }
+
+      const selList = [...selectedTanks].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }));
+      if (selList.length === 0) {
+        tankFilterLabel.textContent = available.length > 0 ? `全車両 (${available.length})` : "車両なし";
+      } else if (selList.length === 1) {
+        tankFilterLabel.textContent = selList[0];
+      } else if (selList.length === 2) {
+        tankFilterLabel.textContent = `${selList[0]}, ${selList[1]}`;
+      } else {
+        tankFilterLabel.textContent = `車両: ${selList.length}両選択`;
+      }
+      tankFilterBtn.classList.toggle("has-selection", selList.length > 0);
+      tankFilterBtn.disabled = available.length === 0;
+      if (available.length === 0 && tankMenuOpen) {
+        setTankMenuOpen(false);
+      }
+
+      selectedTanksBar.innerHTML = "";
+      if (selList.length > 0) {
+        const lbl = document.createElement("span");
+        lbl.className = "filter-group-label";
+        lbl.textContent = "車両";
+        selectedTanksBar.appendChild(lbl);
+        selList.forEach(name => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "selected-tank-chip";
+          chip.innerHTML = `<span>${escapeHtml(name)}</span><span class="chip-x" aria-hidden="true">×</span>`;
+          chip.setAttribute("aria-label", `${name} の選択を解除`);
+          chip.addEventListener("click", () => {
+            selectedTanks.delete(name);
+            syncTankFilterState();
+            render();
+          });
+          selectedTanksBar.appendChild(chip);
+        });
+        selectedTanksBar.hidden = false;
+      } else {
+        selectedTanksBar.hidden = true;
+      }
+
+      if (tankMenuOpen) {
+        if (rebuildList) {
+          renderTankOptions(available);
+        } else {
+          tankMenuMeta.textContent = selectedTanks.size > 0
+            ? `対象: ${available.length}両 / 選択中: ${selectedTanks.size}両`
+            : `対象: ${available.length}両`;
+          tankClearBtn.disabled = selectedTanks.size === 0;
+        }
+      }
+    }
+
+    function renderTankOptions(availableOpt) {
+      const available = availableOpt || getAvailableTanks();
+      const q = tankSearchInput.value.trim().toLowerCase();
+      const shown = q
+        ? available.filter(t => t.name.toLowerCase().includes(q))
+        : available;
+
+      tankMenuMeta.textContent = selectedTanks.size > 0
+        ? `対象: ${available.length}両 / 選択中: ${selectedTanks.size}両`
+        : `対象: ${available.length}両`;
+      tankClearBtn.disabled = selectedTanks.size === 0;
+
+      const prevScrollTop = tankOptionList.scrollTop;
+      tankOptionList.innerHTML = "";
+      if (shown.length === 0) {
+        tankOptionList.innerHTML = '<div class="tank-menu-empty">該当する車両がありません</div>';
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      shown.forEach(t => {
+        const label = document.createElement("label");
+        label.className = "tank-option";
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.value = t.name;
+        cb.checked = selectedTanks.has(t.name);
+        cb.addEventListener("change", () => {
+          if (cb.checked) selectedTanks.add(t.name);
+          else selectedTanks.delete(t.name);
+          syncTankFilterState(false);
+          render();
+        });
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "tank-option-name";
+        nameSpan.textContent = t.name;
+
+        const metaBits = [];
+        if (t.tier_roman) metaBits.push(t.tier_roman);
+        if (t.tank_type) metaBits.push(t.tank_type);
+        const metaSpan = document.createElement("span");
+        metaSpan.className = "tank-option-meta";
+        metaSpan.textContent = metaBits.length > 0 ? `${metaBits.join(" · ")} (${t.count})` : `(${t.count})`;
+
+        label.appendChild(cb);
+        label.appendChild(nameSpan);
+        label.appendChild(metaSpan);
+        frag.appendChild(label);
+      });
+      tankOptionList.appendChild(frag);
+      tankOptionList.scrollTop = prevScrollTop;
+    }
+
+    function setTankMenuOpen(open) {
+      tankMenuOpen = open;
+      tankDropdown.classList.toggle("open", open);
+      tankFilterBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      tankFilterMenu.hidden = !open;
+      if (open) {
+        renderTankOptions();
+        tankSearchInput.focus();
+      }
+    }
+
+    function updateFilterButtonsState() {
+      tierFiltersEl.querySelectorAll(".filter-pill").forEach(btn => {
+        const active = selectedTiers.has(btn.dataset.value);
+        btn.classList.toggle("active-tier", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      typeFiltersEl.querySelectorAll(".filter-pill").forEach(btn => {
+        const active = selectedTypes.has(btn.dataset.value);
+        btn.classList.toggle("active-type", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      const hasAnyFilter = Boolean(
+        searchInput.value.trim() ||
+        playerSelect.value ||
+        selectedTiers.size > 0 ||
+        selectedTypes.size > 0 ||
+        selectedTanks.size > 0
+      );
+      resetFiltersBtn.hidden = !hasAnyFilter;
+    }
+
     function populateFilters() {
       const players = [...new Set(RECORDS.map(r => r.player).filter(Boolean))].sort();
       players.forEach(p => {
@@ -929,21 +1411,43 @@
         .sort((a, b) => b - a);
       tiers.forEach(t => {
         const sample = RECORDS.find(r => r.tier === t);
-        const opt = document.createElement("option");
-        opt.value = String(t);
-        opt.textContent = "Tier " + (sample && sample.tier_roman ? sample.tier_roman : t);
-        tierSelect.appendChild(opt);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-pill";
+        btn.dataset.value = String(t);
+        btn.setAttribute("aria-pressed", "false");
+        btn.textContent = sample && sample.tier_roman ? sample.tier_roman : String(t);
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.value;
+          if (selectedTiers.has(val)) selectedTiers.delete(val);
+          else selectedTiers.add(val);
+          syncTankFilterState();
+          render();
+        });
+        tierFiltersEl.appendChild(btn);
       });
 
       const typeOrder = ["LT", "MT", "HT", "TD", "SPG"];
       const types = [...new Set(RECORDS.map(r => r.tank_type).filter(Boolean))]
         .sort((a, b) => (typeOrder.indexOf(a) + 1 || 99) - (typeOrder.indexOf(b) + 1 || 99));
       types.forEach(tp => {
-        const opt = document.createElement("option");
-        opt.value = tp;
-        opt.textContent = tp;
-        typeSelect.appendChild(opt);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-pill";
+        btn.dataset.value = tp;
+        btn.setAttribute("aria-pressed", "false");
+        btn.textContent = tp;
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.value;
+          if (selectedTypes.has(val)) selectedTypes.delete(val);
+          else selectedTypes.add(val);
+          syncTankFilterState();
+          render();
+        });
+        typeFiltersEl.appendChild(btn);
       });
+
+      syncTankFilterState();
     }
 
     function updateModeButtons() {
@@ -1158,16 +1662,16 @@
     }
 
     function render() {
+      updateFilterButtonsState();
       const q = searchInput.value.trim().toLowerCase();
       const player = playerSelect.value;
-      const tier = tierSelect.value;
-      const tankType = typeSelect.value;
       const order = sortSelect.value;
 
       const filtered = RECORDS.filter(r => {
         if (player && r.player !== player) return false;
-        if (tier && String(r.tier ?? "") !== tier) return false;
-        if (tankType && r.tank_type !== tankType) return false;
+        if (selectedTiers.size > 0 && (r.tier === null || r.tier === undefined || !selectedTiers.has(String(r.tier)))) return false;
+        if (selectedTypes.size > 0 && (!r.tank_type || !selectedTypes.has(r.tank_type))) return false;
+        if (selectedTanks.size > 0 && (!r.tank || !selectedTanks.has(r.tank))) return false;
         if (q) {
           const hay = [r.map, r.map_ja, r.spawn_label, r.route, r.route_reposition, r.tank, r.tier_roman, r.tank_type, r.title, r.player, r.stream_date]
             .join(" ").toLowerCase();
@@ -1401,10 +1905,47 @@
       document.querySelectorAll("details.map-card").forEach(d => d.open = false);
     });
 
-    [searchInput, playerSelect, tierSelect, typeSelect, sortSelect].forEach(el => {
-      el.addEventListener("input", render);
-      el.addEventListener("change", render);
+    tankFilterBtn.addEventListener("click", () => {
+      setTankMenuOpen(!tankMenuOpen);
     });
+    tankSearchInput.addEventListener("input", () => {
+      if (tankMenuOpen) renderTankOptions();
+    });
+    tankClearBtn.addEventListener("click", () => {
+      selectedTanks.clear();
+      syncTankFilterState();
+      render();
+    });
+    document.addEventListener("click", ev => {
+      if (tankMenuOpen && !tankDropdown.contains(ev.target)) {
+        setTankMenuOpen(false);
+      }
+    });
+    document.addEventListener("keydown", ev => {
+      if (ev.key === "Escape" && tankMenuOpen) {
+        setTankMenuOpen(false);
+        tankFilterBtn.focus();
+      }
+    });
+    resetFiltersBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      playerSelect.value = "";
+      selectedTiers.clear();
+      selectedTypes.clear();
+      selectedTanks.clear();
+      tankSearchInput.value = "";
+      if (tankMenuOpen) setTankMenuOpen(false);
+      syncTankFilterState();
+      render();
+    });
+
+    searchInput.addEventListener("input", render);
+    searchInput.addEventListener("change", render);
+    playerSelect.addEventListener("change", () => {
+      syncTankFilterState();
+      render();
+    });
+    sortSelect.addEventListener("change", render);
 
     populateFilters();
     updateModeButtons();
