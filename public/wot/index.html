@@ -407,6 +407,26 @@
     .badge-tank { background: var(--badge-bg); color: var(--text); }
     .badge-player { background: #262b38; color: #c5d0e6; }
     .badge-twitch { background: #3b2852; color: #d3b3ff; }
+    .btn-twitch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #3b2852;
+      color: #e2ccff;
+      border: 1px solid rgba(169, 112, 255, 0.45);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      line-height: 1.2;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-twitch:hover {
+      background: #533678;
+      border-color: #a970ff;
+      color: #ffffff;
+    }
     .match-date {
       color: var(--muted);
       font-size: 0.82rem;
@@ -449,7 +469,7 @@
     <header>
       <div>
         <h1>WoT マップ別 試合リンク集</h1>
-        <div class="header-sub">最終更新: 2026-12-31 16:16:56</div>
+        <div class="header-sub">最終更新: 2026-12-31 16:25:16</div>
       </div>
     </header>
 
@@ -657,10 +677,13 @@
       row.appendChild(tSpan);
 
       if (m.source === "twitch" || !m.video_id) {
-        const bTwitch = document.createElement("span");
-        bTwitch.className = "badge badge-twitch";
-        bTwitch.textContent = "Twitch 仮置き";
-        row.appendChild(bTwitch);
+        const twitchBtn = document.createElement("a");
+        twitchBtn.className = "btn btn-twitch";
+        twitchBtn.href = m.jump_url;
+        twitchBtn.target = "_blank";
+        twitchBtn.rel = "noopener noreferrer";
+        twitchBtn.textContent = "Twitch ↗";
+        row.appendChild(twitchBtn);
       } else {
         const embedBtn = document.createElement("button");
         embedBtn.className = "btn";
