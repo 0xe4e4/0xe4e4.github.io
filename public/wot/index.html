@@ -1055,7 +1055,7 @@
     <header>
       <div>
         <h1>WoT マップ別 試合リンク集</h1>
-        <div class="header-sub">最終更新: 2026-12-31 19:41:37</div>
+        <div class="header-sub">最終更新: 2026-12-31 19:44:49</div>
       </div>
     </header>
 
@@ -1133,6 +1133,7 @@
   <script>
     const DIRECTION_ORDER = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
     const TYPE_ORDER = ["LT", "MT", "HT", "TD", "SPG"];
+    const TANK_TYPE_ORDER = ["HT", "MT", "LT", "TD", "SPG"];
     const TIER_ROMAN = {
       1: "I", 2: "II", 3: "III", 4: "IV", 5: "V",
       6: "VI", 7: "VII", 8: "VIII", 9: "IX", 10: "X", 11: "XI",
@@ -1263,11 +1264,11 @@
         info.count += 1;
       }
       return [...byTank.values()].sort((a, b) => {
-        const tierA = a.tier != null ? Number(a.tier) : 999;
-        const tierB = b.tier != null ? Number(b.tier) : 999;
-        if (tierA !== tierB) return tierA - tierB;
-        const typeA = TYPE_ORDER.indexOf(a.tank_type);
-        const typeB = TYPE_ORDER.indexOf(b.tank_type);
+        const tierA = a.tier != null ? Number(a.tier) : -1;
+        const tierB = b.tier != null ? Number(b.tier) : -1;
+        if (tierA !== tierB) return tierB - tierA;
+        const typeA = TANK_TYPE_ORDER.indexOf(a.tank_type);
+        const typeB = TANK_TYPE_ORDER.indexOf(b.tank_type);
         const ordA = typeA >= 0 ? typeA : 99;
         const ordB = typeB >= 0 ? typeB : 99;
         if (ordA !== ordB) return ordA - ordB;
