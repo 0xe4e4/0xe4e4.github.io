@@ -61,23 +61,40 @@
       font-size: 0.82rem;
       margin-top: 2px;
     }
+    .mode-switch-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mode-switch-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
     .mode-switch {
       display: inline-flex;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
       padding: 3px;
-      gap: 2px;
+      gap: 3px;
+      box-shadow: 0 0 0 1px rgba(78, 161, 255, 0.15);
     }
     .mode-btn {
       border: 0;
       background: transparent;
-      color: var(--muted);
-      padding: 6px 11px;
-      border-radius: 6px;
+      color: var(--text);
+      padding: 5px 13px;
+      border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .mode-btn:hover:not(.active) {
+      background: var(--surface-2);
+      color: var(--accent-hover);
     }
     .mode-btn.active {
       background: var(--accent);
@@ -114,10 +131,20 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-      font-size: 0.88rem;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.86rem;
       color: var(--muted);
+    }
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
     }
     .toolbar-btns { display: flex; gap: 6px; }
     .btn {
@@ -221,25 +248,88 @@
       border-bottom: 1px solid var(--border);
       background: var(--surface-2);
     }
+    .tab-panel {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.015);
+    }
     .tab-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      align-items: stretch;
+      gap: 4px;
+      padding: 8px 10px 0;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
     }
     .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       cursor: pointer;
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 0.8rem;
+      padding: 7px 13px;
+      border-radius: 7px 7px 0 0;
+      font-size: 0.82rem;
       font-weight: 600;
-      background: var(--surface-2);
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-bottom: none;
+      margin-bottom: -1px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .tab-btn:hover:not(.active) {
       color: var(--text);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
     }
     .tab-btn.active {
-      background: var(--accent);
-      color: #0b111c;
-      border-color: var(--accent);
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow: inset 0 2px 0 var(--accent);
+    }
+    .tab-btn.active.tab-dir-1 {
+      color: var(--dir-1);
+      box-shadow: inset 0 2px 0 var(--dir-1);
+    }
+    .tab-btn.active.tab-dir-2 {
+      color: var(--dir-2);
+      box-shadow: inset 0 2px 0 var(--dir-2);
+    }
+    .tab-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .tab-dot-all { background: var(--accent); }
+    .tab-dot-1 { background: var(--dir-1); }
+    .tab-dot-2 { background: var(--dir-2); }
+    .tab-dot-u { background: var(--muted); }
+    .tab-count {
+      background: rgba(255, 255, 255, 0.08);
+      color: inherit;
+      border-radius: 999px;
+      padding: 0 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .tab-btn.active .tab-count {
+      background: rgba(78, 161, 255, 0.18);
+    }
+    .tab-btn.active.tab-dir-1 .tab-count {
+      background: var(--dir-1-bg);
+    }
+    .tab-btn.active.tab-dir-2 .tab-count {
+      background: var(--dir-2-bg);
+    }
+    .badge-route {
+      background: rgba(255, 190, 118, 0.13);
+      color: var(--route-fg);
+      border: 1px solid rgba(255, 190, 118, 0.38);
+      font-weight: 600;
     }
     .match-list {
       padding: 2px 12px 6px;
@@ -359,11 +449,7 @@
     <header>
       <div>
         <h1>WoT マップ別 試合リンク集</h1>
-        <div class="header-sub">最終更新: 2026-12-31 16:02:35</div>
-      </div>
-      <div class="mode-switch" role="group" aria-label="表示スタイル切替">
-        <button id="modeGroupedBtn" class="mode-btn active" type="button">方角別セクション分割</button>
-        <button id="modeTabbedBtn" class="mode-btn" type="button">マップ内タブ切替</button>
+        <div class="header-sub">最終更新: 2026-12-31 16:06:16</div>
       </div>
     </header>
 
@@ -386,9 +472,18 @@
 
     <div class="toolbar">
       <div id="summaryText"></div>
-      <div class="toolbar-btns">
-        <button id="expandAllBtn" class="btn" type="button">すべて開く</button>
-        <button id="collapseAllBtn" class="btn" type="button">すべて閉じる</button>
+      <div class="toolbar-right">
+        <div class="mode-switch-wrap">
+          <span class="mode-switch-label">表示切替:</span>
+          <div class="mode-switch" role="group" aria-label="表示スタイル切替">
+            <button id="modeGroupedBtn" class="mode-btn active" type="button">方角別セクション</button>
+            <button id="modeTabbedBtn" class="mode-btn" type="button">マップ内タブ</button>
+          </div>
+        </div>
+        <div class="toolbar-btns">
+          <button id="expandAllBtn" class="btn" type="button">すべて開く</button>
+          <button id="collapseAllBtn" class="btn" type="button">すべて閉じる</button>
+        </div>
       </div>
     </div>
 
@@ -403,6 +498,7 @@
 
     let viewMode = "grouped";
     const activeTabByMap = {};
+    const openMapKeys = new Set();
 
     const searchInput = document.getElementById("searchInput");
     const playerSelect = document.getElementById("playerSelect");
@@ -489,7 +585,7 @@
       btn.textContent = "閉じる";
     }
 
-    function buildMatchItem(m, showDirBadge, dirClass) {
+    function buildMatchItem(m, showDirBadge, dirClass, showRouteBadge = false) {
       const rowWrap = document.createElement("div");
       rowWrap.className = "match-item";
 
@@ -509,6 +605,13 @@
         bDir.className = `badge ${dirClass}`;
         bDir.textContent = m.spawn_label || "未判定";
         row.appendChild(bDir);
+      }
+
+      if (showRouteBadge && m.route) {
+        const bRoute = document.createElement("span");
+        bRoute.className = "badge badge-route";
+        bRoute.textContent = `↳ ${m.route}`;
+        row.appendChild(bRoute);
       }
 
       if (m.tier_roman) {
@@ -630,12 +733,22 @@
         const tocLink = document.createElement("a");
         tocLink.href = `#${anchorId}`;
         tocLink.innerHTML = `<span>${escapeHtml(first.map_ja)}</span><span class="count-badge">${items.length}</span>`;
+        tocLink.addEventListener("click", () => {
+          openMapKeys.add(mapKey);
+          const targetDetails = document.getElementById(anchorId);
+          if (targetDetails) targetDetails.open = true;
+        });
         tocEl.appendChild(tocLink);
 
         const details = document.createElement("details");
         details.className = "map-card";
         details.id = anchorId;
-        details.open = mapKeys.length <= 5 || Boolean(q);
+        details.dataset.mapKey = mapKey;
+        details.open = openMapKeys.has(mapKey) || mapKeys.length <= 5 || Boolean(q);
+        details.addEventListener("toggle", () => {
+          if (details.open) openMapKeys.add(mapKey);
+          else openMapKeys.delete(mapKey);
+        });
 
         const summary = document.createElement("summary");
         const dirParts = [];
@@ -655,6 +768,30 @@
         const body = document.createElement("div");
         body.className = "map-body";
 
+        function appendRouteTreeOrList(container, list, badgeCls) {
+          const hasRoutes = list.some(m => Boolean(m.route));
+          if (hasRoutes) {
+            const routeOrder = [...new Set(list.map(m => m.route || "その他"))];
+            const tree = document.createElement("div");
+            tree.className = "route-tree";
+            routeOrder.forEach(rt => {
+              const rMatches = list.filter(m => (m.route || "その他") === rt);
+              const grp = document.createElement("div");
+              grp.className = "route-group";
+              grp.innerHTML = `<div class="route-group-head"><span>↳ ${escapeHtml(rt)}</span><span class="route-group-count">(${rMatches.length})</span></div>`;
+              rMatches.forEach(m => grp.appendChild(buildMatchItem(m, false, badgeCls, false)));
+              tree.appendChild(grp);
+            });
+            container.appendChild(tree);
+            return routeOrder.length;
+          }
+          const listEl = document.createElement("div");
+          listEl.className = "match-list";
+          list.forEach(m => listEl.appendChild(buildMatchItem(m, false, badgeCls, false)));
+          container.appendChild(listEl);
+          return 0;
+        }
+
         if (viewMode === "grouped") {
           const sections = [];
           if (sp1) sections.push({ title: sp1.label, cls: "dir-1", badgeCls: "badge-dir-1", list: list1 });
@@ -665,36 +802,13 @@
             if (sec.list.length === 0) return;
             const box = document.createElement("div");
             box.className = "dir-section";
-            const hasRoutes = sec.list.some(m => Boolean(m.route));
-            if (hasRoutes) {
-              const routeOrder = [...new Set(sec.list.map(m => m.route || "その他"))];
-              const head = document.createElement("div");
-              head.className = "dir-section-head";
-              head.innerHTML = `<span class="${sec.cls}">${escapeHtml(sec.title)}</span><span class="dir-u">${sec.list.length} 試合 / ${routeOrder.length} ルート</span>`;
-              box.appendChild(head);
-
-              const tree = document.createElement("div");
-              tree.className = "route-tree";
-              routeOrder.forEach(rt => {
-                const rMatches = sec.list.filter(m => (m.route || "その他") === rt);
-                const grp = document.createElement("div");
-                grp.className = "route-group";
-                grp.innerHTML = `<div class="route-group-head"><span>↳ ${escapeHtml(rt)}</span><span class="route-group-count">(${rMatches.length})</span></div>`;
-                rMatches.forEach(m => grp.appendChild(buildMatchItem(m, false, sec.badgeCls)));
-                tree.appendChild(grp);
-              });
-              box.appendChild(tree);
-            } else {
-              const head = document.createElement("div");
-              head.className = "dir-section-head";
-              head.innerHTML = `<span class="${sec.cls}">${escapeHtml(sec.title)}</span><span class="dir-u">${sec.list.length} 試合</span>`;
-              box.appendChild(head);
-
-              const listEl = document.createElement("div");
-              listEl.className = "match-list";
-              sec.list.forEach(m => listEl.appendChild(buildMatchItem(m, false, sec.badgeCls)));
-              box.appendChild(listEl);
-            }
+            const head = document.createElement("div");
+            head.className = "dir-section-head";
+            box.appendChild(head);
+            const routeCount = appendRouteTreeOrList(box, sec.list, sec.badgeCls);
+            head.innerHTML = routeCount > 0
+              ? `<span class="${sec.cls}">${escapeHtml(sec.title)}</span><span class="dir-u">${sec.list.length} 試合 / ${routeCount} ルート</span>`
+              : `<span class="${sec.cls}">${escapeHtml(sec.title)}</span><span class="dir-u">${sec.list.length} 試合</span>`;
             body.appendChild(box);
           });
         } else {
@@ -702,46 +816,70 @@
           if (sp1) validKeys.push(sp1.direction);
           if (sp2) validKeys.push(sp2.direction);
           if (listU.length) validKeys.push("unknown");
-          const currentTab = validKeys.includes(activeTabByMap[mapKey]) ? activeTabByMap[mapKey] : "ALL";
 
-          const tabBar = document.createElement("div");
-          tabBar.className = "tab-bar";
-          const tabs = [{ key: "ALL", label: `すべて (${items.length})` }];
-          if (sp1) tabs.push({ key: sp1.direction, label: `${sp1.label} (${list1.length})` });
-          if (sp2) tabs.push({ key: sp2.direction, label: `${sp2.label} (${list2.length})` });
-          if (listU.length) tabs.push({ key: "unknown", label: `未判定 (${listU.length})` });
+          const tabs = [{ key: "ALL", label: "すべて", count: items.length, dotCls: "tab-dot-all", activeCls: "" }];
+          if (sp1) tabs.push({ key: sp1.direction, label: sp1.label, count: list1.length, dotCls: "tab-dot-1", activeCls: "tab-dir-1" });
+          if (sp2) tabs.push({ key: sp2.direction, label: sp2.label, count: list2.length, dotCls: "tab-dot-2", activeCls: "tab-dir-2" });
+          if (listU.length) tabs.push({ key: "unknown", label: "未判定", count: listU.length, dotCls: "tab-dot-u", activeCls: "" });
 
-          tabs.forEach(tb => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "tab-btn" + (currentTab === tb.key ? " active" : "");
-            btn.textContent = tb.label;
-            btn.addEventListener("click", () => {
-              activeTabByMap[mapKey] = tb.key;
-              render();
+          const panel = document.createElement("div");
+          panel.className = "tab-panel";
+
+          function renderTabPanel() {
+            const currentTab = validKeys.includes(activeTabByMap[mapKey]) ? activeTabByMap[mapKey] : "ALL";
+            panel.innerHTML = "";
+
+            const tabBar = document.createElement("div");
+            tabBar.className = "tab-bar";
+            tabBar.setAttribute("role", "tablist");
+
+            tabs.forEach(tb => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.setAttribute("role", "tab");
+              btn.setAttribute("aria-selected", currentTab === tb.key ? "true" : "false");
+              btn.className = "tab-btn" + (currentTab === tb.key ? ` active ${tb.activeCls}` : "");
+              btn.innerHTML = `<span class="tab-dot ${tb.dotCls}"></span><span>${escapeHtml(tb.label)}</span><span class="tab-count">${tb.count}</span>`;
+              btn.addEventListener("click", () => {
+                if (activeTabByMap[mapKey] === tb.key) return;
+                activeTabByMap[mapKey] = tb.key;
+                renderTabPanel();
+              });
+              tabBar.appendChild(btn);
             });
-            tabBar.appendChild(btn);
-          });
-          body.appendChild(tabBar);
+            panel.appendChild(tabBar);
 
-          const visible = currentTab === "ALL"
-            ? items
-            : currentTab === "unknown"
-              ? listU
-              : items.filter(m => m.spawn_dir === currentTab);
-          const listEl = document.createElement("div");
-          listEl.className = "match-list";
-          if (visible.length === 0) {
-            listEl.innerHTML = '<div class="empty">このスタート方角の試合はまだありません。</div>';
-          } else {
-            visible.forEach(m => {
+            const visible = currentTab === "ALL"
+              ? items
+              : currentTab === "unknown"
+                ? listU
+                : items.filter(m => m.spawn_dir === currentTab);
+
+            if (visible.length === 0) {
+              const emptyWrap = document.createElement("div");
+              emptyWrap.className = "match-list";
+              emptyWrap.innerHTML = '<div class="empty">このスタート方角の試合はまだありません。</div>';
+              panel.appendChild(emptyWrap);
+            } else if (currentTab === "ALL") {
+              const listEl = document.createElement("div");
+              listEl.className = "match-list";
+              visible.forEach(m => {
+                let bCls = "badge-dir-u";
+                if (sp1 && m.spawn_dir === sp1.direction) bCls = "badge-dir-1";
+                else if (sp2 && m.spawn_dir === sp2.direction) bCls = "badge-dir-2";
+                listEl.appendChild(buildMatchItem(m, true, bCls, true));
+              });
+              panel.appendChild(listEl);
+            } else {
               let bCls = "badge-dir-u";
-              if (sp1 && m.spawn_dir === sp1.direction) bCls = "badge-dir-1";
-              else if (sp2 && m.spawn_dir === sp2.direction) bCls = "badge-dir-2";
-              listEl.appendChild(buildMatchItem(m, currentTab === "ALL", bCls));
-            });
+              if (sp1 && currentTab === sp1.direction) bCls = "badge-dir-1";
+              else if (sp2 && currentTab === sp2.direction) bCls = "badge-dir-2";
+              appendRouteTreeOrList(panel, visible, bCls);
+            }
           }
-          body.appendChild(listEl);
+
+          renderTabPanel();
+          body.appendChild(panel);
         }
 
         details.appendChild(body);
@@ -752,9 +890,13 @@
     modeGroupedBtn.addEventListener("click", () => { viewMode = "grouped"; updateModeButtons(); render(); });
     modeTabbedBtn.addEventListener("click", () => { viewMode = "tabbed"; updateModeButtons(); render(); });
     document.getElementById("expandAllBtn").addEventListener("click", () => {
-      document.querySelectorAll("details.map-card").forEach(d => d.open = true);
+      document.querySelectorAll("details.map-card").forEach(d => {
+        d.open = true;
+        if (d.dataset.mapKey) openMapKeys.add(d.dataset.mapKey);
+      });
     });
     document.getElementById("collapseAllBtn").addEventListener("click", () => {
+      openMapKeys.clear();
       document.querySelectorAll("details.map-card").forEach(d => d.open = false);
     });
 
