@@ -1055,7 +1055,7 @@
     <header>
       <div>
         <h1>WoT マップ別 試合リンク集</h1>
-        <div class="header-sub">最終更新: 2026-12-31 18:56:05</div>
+        <div class="header-sub">最終更新: 2026-12-31 19:41:37</div>
       </div>
     </header>
 
@@ -1132,6 +1132,7 @@
 
   <script>
     const DIRECTION_ORDER = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+    const TYPE_ORDER = ["LT", "MT", "HT", "TD", "SPG"];
     const TIER_ROMAN = {
       1: "I", 2: "II", 3: "III", 4: "IV", 5: "V",
       6: "VI", 7: "VII", 8: "VIII", 9: "IX", 10: "X", 11: "XI",
@@ -1250,10 +1251,28 @@
             count: 0,
           };
           byTank.set(r.tank, info);
+        } else {
+          if (info.tier == null && r.tier != null) {
+            info.tier = r.tier;
+            info.tier_roman = r.tier_roman || String(r.tier);
+          }
+          if (!info.tank_type && r.tank_type) {
+            info.tank_type = r.tank_type;
+          }
         }
         info.count += 1;
       }
-      return [...byTank.values()].sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+      return [...byTank.values()].sort((a, b) => {
+        const tierA = a.tier != null ? Number(a.tier) : 999;
+        const tierB = b.tier != null ? Number(b.tier) : 999;
+        if (tierA !== tierB) return tierA - tierB;
+        const typeA = TYPE_ORDER.indexOf(a.tank_type);
+        const typeB = TYPE_ORDER.indexOf(b.tank_type);
+        const ordA = typeA >= 0 ? typeA : 99;
+        const ordB = typeB >= 0 ? typeB : 99;
+        if (ordA !== ordB) return ordA - ordB;
+        return a.name.localeCompare(b.name, "en", { sensitivity: "base" });
+      });
     }
 
     function syncTankFilterState(rebuildList = true) {
@@ -1263,7 +1282,7 @@
         if (!validNames.has(name)) selectedTanks.delete(name);
       }
 
-      const selList = [...selectedTanks].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }));
+      const selList = available.filter(t => selectedTanks.has(t.name)).map(t => t.name);
       if (selList.length === 0) {
         tankFilterLabel.textContent = available.length > 0 ? `全車両 (${available.length})` : "車両なし";
       } else if (selList.length === 1) {
@@ -1437,9 +1456,8 @@
         tierFiltersEl.appendChild(btn);
       });
 
-      const typeOrder = ["LT", "MT", "HT", "TD", "SPG"];
       const types = [...new Set(RECORDS.map(r => r.tank_type).filter(Boolean))]
-        .sort((a, b) => (typeOrder.indexOf(a) + 1 || 99) - (typeOrder.indexOf(b) + 1 || 99));
+        .sort((a, b) => (TYPE_ORDER.indexOf(a) + 1 || 99) - (TYPE_ORDER.indexOf(b) + 1 || 99));
       types.forEach(tp => {
         const btn = document.createElement("button");
         btn.type = "button";
