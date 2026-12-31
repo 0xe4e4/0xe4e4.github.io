@@ -764,7 +764,7 @@
     <header>
       <div>
         <h1>WoT マップ別 試合リンク集</h1>
-        <div class="header-sub">最終更新: 2026-12-31 17:20:47</div>
+        <div class="header-sub">最終更新: 2026-12-31 17:24:43</div>
       </div>
     </header>
 
@@ -925,10 +925,70 @@
       modeTabbedBtn.classList.toggle("active", viewMode === "tabbed");
     }
 
+    let ytApiPromise = null;
+    let ytPlayerSeq = 0;
+
+    function loadYouTubeIframeApi() {
+      if (window.YT && typeof window.YT.Player === "function") {
+        return Promise.resolve(window.YT);
+      }
+      if (ytApiPromise) return ytApiPromise;
+      ytApiPromise = new Promise((resolve, reject) => {
+        const prevReady = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => {
+          if (typeof prevReady === "function") prevReady();
+          resolve(window.YT);
+        };
+        const script = document.createElement("script");
+        script.src = "https://www.youtube.com/iframe_api";
+        script.async = true;
+        script.onerror = () => {
+          ytApiPromise = null;
+          reject(new Error("YouTube IFrame API failed to load"));
+        };
+        document.head.appendChild(script);
+      });
+      return ytApiPromise;
+    }
+
+    function applyInitialPlaybackPrefs(player) {
+      try {
+        if (typeof player.getAvailablePlaybackRates === "function") {
+          const rates = player.getAvailablePlaybackRates();
+          if (Array.isArray(rates) && rates.includes(2)) {
+            player.setPlaybackRate(2);
+          } else if (typeof player.setPlaybackRate === "function") {
+            player.setPlaybackRate(2);
+          }
+        } else if (typeof player.setPlaybackRate === "function") {
+          player.setPlaybackRate(2);
+        }
+      } catch (_) {}
+
+      // Best-effort quality hint: YouTube may ignore this depending on player policy.
+      try {
+        const levels = typeof player.getAvailableQualityLevels === "function"
+          ? player.getAvailableQualityLevels()
+          : [];
+        const preferred = Array.isArray(levels) && levels.length > 0
+          ? (levels.includes("large") ? "large" : (levels.includes("hd720") ? "hd720" : null))
+          : "large";
+        if (preferred && typeof player.setPlaybackQuality === "function") {
+          player.setPlaybackQuality(preferred);
+        }
+        if (typeof player.setPlaybackQualityRange === "function") {
+          player.setPlaybackQualityRange(preferred || "large", "hd720");
+        }
+      } catch (_) {}
+    }
+
     function toggleEmbed(btn, videoId, startSec) {
       const item = btn.closest(".match-item");
       const existing = item.querySelector(".embed-box");
       if (existing) {
+        if (existing._ytPlayer && typeof existing._ytPlayer.destroy === "function") {
+          try { existing._ytPlayer.destroy(); } catch (_) {}
+        }
         existing.remove();
         btn.textContent = "ここで再生";
         return;
@@ -938,7 +998,17 @@
       const wrap = document.createElement("div");
       wrap.className = "embed-frame-wrap";
       const iframe = document.createElement("iframe");
-      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?start=${Number(startSec) || 0}&autoplay=1`;
+      const iframeId = `yt-player-${++ytPlayerSeq}`;
+      iframe.id = iframeId;
+      const params = new URLSearchParams({
+        start: String(Number(startSec) || 0),
+        autoplay: "1",
+        enablejsapi: "1",
+      });
+      if (location.protocol === "http:" || location.protocol === "https:") {
+        params.set("origin", location.origin);
+      }
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?${params.toString()}`;
       iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
       iframe.allowFullscreen = true;
       iframe.loading = "lazy";
@@ -946,6 +1016,27 @@
       box.appendChild(wrap);
       item.appendChild(box);
       btn.textContent = "閉じる";
+
+      loadYouTubeIframeApi()
+        .then(YT => {
+          if (!box.isConnected) return;
+          let applied = false;
+          const player = new YT.Player(iframe, {
+            events: {
+              onReady: ev => {
+                applyInitialPlaybackPrefs(ev.target);
+              },
+              onStateChange: ev => {
+                if (!applied && ev.data === YT.PlayerState.PLAYING) {
+                  applied = true;
+                  applyInitialPlaybackPrefs(ev.target);
+                }
+              },
+            },
+          });
+          box._ytPlayer = player;
+        })
+        .catch(() => {});
     }
 
     function buildMatchItem(m, showDirBadge, dirClass, showRouteBadge = false) {
