@@ -30,12 +30,16 @@
       --repo-border: rgba(147, 161, 184, 0.30);
     }
     * { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+    }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      -webkit-tap-highlight-color: rgba(78, 161, 255, 0.18);
     }
     .container {
       max-width: 1120px;
@@ -122,6 +126,10 @@
       padding: 8px 10px;
       font-size: 0.9rem;
     }
+    .controls input, .controls select {
+      width: 100%;
+      min-width: 0;
+    }
     input:focus, select:focus {
       outline: 2px solid var(--accent);
       border-color: transparent;
@@ -156,11 +164,52 @@
       border-color: var(--accent);
       color: var(--accent-hover);
     }
+    .toc-details {
+      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .toc-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      user-select: none;
+    }
+    .toc-summary::-webkit-details-marker { display: none; }
+    .toc-summary:hover { color: var(--text); }
+    .toc-summary-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toc-chevron {
+      display: inline-block;
+      font-size: 0.75rem;
+      transition: transform 0.16s ease;
+    }
+    .toc-details[open] > .toc-summary .toc-chevron {
+      transform: rotate(90deg);
+    }
+    .toc-summary-hint {
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
     .toc {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 18px;
+      padding: 0 12px 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 10px;
     }
     .toc a {
       display: inline-flex;
@@ -168,7 +217,7 @@
       gap: 6px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: var(--surface);
+      background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
       text-decoration: none;
@@ -185,15 +234,16 @@
       padding: 1px 7px;
       font-size: 0.75rem;
       font-weight: 600;
+      flex-shrink: 0;
     }
     details.map-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
       margin-bottom: 12px;
-      overflow: hidden;
+      scroll-margin-top: 8px;
     }
-    details.map-card summary {
+    details.map-card > summary {
       list-style: none;
       cursor: pointer;
       padding: 12px 14px;
@@ -204,64 +254,116 @@
       gap: 8px;
       font-weight: 600;
       background: var(--surface);
+      border-radius: 9px;
+      user-select: none;
     }
-    details.map-card summary::-webkit-details-marker { display: none; }
-    details.map-card summary:hover { background: var(--surface-2); }
-    .map-head-left { display: flex; flex-direction: column; gap: 2px; }
+    details.map-card > summary::-webkit-details-marker { display: none; }
+    details.map-card > summary:hover { background: var(--surface-2); }
+    details.map-card[open] > summary {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(23, 28, 38, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      border-radius: 9px 9px 0 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    details.map-card[open] > summary:hover {
+      background: rgba(31, 38, 51, 0.98);
+    }
+    .map-head-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+    .map-head-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 6px;
+    }
+    .map-chevron {
+      display: inline-block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-right: 4px;
+      transition: transform 0.16s ease, color 0.16s ease;
+    }
+    details.map-card[open] > summary .map-chevron {
+      transform: rotate(90deg);
+      color: var(--accent);
+    }
     .map-en {
       color: var(--muted);
       font-weight: 400;
       font-size: 0.86rem;
-      margin-left: 6px;
     }
     .map-dir-summary {
       font-size: 0.8rem;
       font-weight: 600;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 4px 8px;
       align-items: center;
+      padding-left: 16px;
     }
     .dir-1 { color: var(--dir-1); }
     .dir-2 { color: var(--dir-2); }
     .dir-u { color: var(--muted); font-weight: 400; }
     .map-body {
-      border-top: 1px solid var(--border);
       padding: 10px 12px 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      border-radius: 0 0 9px 9px;
     }
     .dir-section {
       border: 1px solid var(--border);
       border-radius: 8px;
-      overflow: hidden;
       background: rgba(255, 255, 255, 0.015);
     }
     .dir-section-head {
+      position: sticky;
+      top: var(--map-summary-h, 58px);
+      z-index: 15;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 6px 12px;
+      gap: 8px;
+      padding: 7px 12px;
       font-size: 0.82rem;
       font-weight: 700;
       border-bottom: 1px solid var(--border);
-      background: var(--surface-2);
+      border-radius: 7px 7px 0 0;
+      background: rgba(31, 38, 51, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
     .tab-panel {
       border: 1px solid var(--border);
       border-radius: 8px;
-      overflow: hidden;
       background: rgba(255, 255, 255, 0.015);
     }
     .tab-bar {
+      position: sticky;
+      top: var(--map-summary-h, 58px);
+      z-index: 15;
       display: flex;
       flex-wrap: wrap;
       align-items: stretch;
       gap: 4px;
       padding: 8px 10px 0;
-      background: var(--surface-2);
+      background: rgba(31, 38, 51, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
+      border-radius: 7px 7px 0 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
     .tab-btn {
       display: inline-flex;
@@ -435,6 +537,9 @@
       color: var(--text);
       font-size: 0.9rem;
       flex: 1 1 220px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
     .embed-box { margin-top: 10px; }
     .embed-frame-wrap {
@@ -462,6 +567,196 @@
       border: 1px solid var(--border);
       border-radius: 10px;
     }
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(23, 28, 38, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.18s ease, transform 0.18s ease, background 0.15s ease;
+    }
+    .scroll-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .scroll-top-btn:hover {
+      background: var(--surface-2);
+      color: var(--accent-hover);
+    }
+    @media (max-width: 640px) {
+      .container {
+        padding: 12px 10px 76px;
+      }
+      header {
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+      }
+      h1 {
+        font-size: 1.18rem;
+      }
+      .header-sub {
+        font-size: 0.78rem;
+      }
+      .controls {
+        padding: 10px;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .controls input, .controls select {
+        font-size: 16px;
+        min-height: 42px;
+        padding: 8px 10px;
+      }
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 10px;
+        margin-bottom: 10px;
+        font-size: 0.82rem;
+      }
+      .toolbar-right {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .mode-switch-wrap {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .mode-switch {
+        flex: 1;
+      }
+      .mode-btn {
+        flex: 1;
+        text-align: center;
+        padding: 7px 8px;
+        min-height: 36px;
+        font-size: 0.8rem;
+      }
+      .toolbar-btns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .toolbar-btns .btn {
+        min-height: 38px;
+        text-align: center;
+      }
+      .toc-details {
+        margin-bottom: 12px;
+      }
+      .toc {
+        padding: 8px 10px 10px;
+        gap: 6px;
+      }
+      .toc a {
+        padding: 6px 10px;
+        font-size: 0.82rem;
+      }
+      details.map-card {
+        margin-bottom: 10px;
+      }
+      details.map-card > summary {
+        padding: 10px 12px;
+        flex-wrap: nowrap;
+        gap: 8px;
+      }
+      .map-head-title {
+        font-size: 0.95rem;
+      }
+      .map-en {
+        font-size: 0.76rem;
+      }
+      .map-dir-summary {
+        font-size: 0.74rem;
+        gap: 2px 6px;
+      }
+      .map-body {
+        padding: 8px;
+        gap: 8px;
+      }
+      .dir-section-head {
+        padding: 6px 10px;
+        font-size: 0.78rem;
+      }
+      .tab-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 6px 8px 0;
+        gap: 4px;
+      }
+      .tab-bar::-webkit-scrollbar {
+        display: none;
+      }
+      .tab-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 7px 10px;
+        min-height: 36px;
+        font-size: 0.78rem;
+      }
+      .match-list {
+        padding: 2px 8px 6px;
+      }
+      .route-tree {
+        padding: 6px 8px 8px;
+        gap: 6px;
+      }
+      .route-group {
+        padding: 6px 8px 4px;
+      }
+      .match-item {
+        padding: 10px 2px;
+      }
+      .match-row {
+        gap: 6px;
+      }
+      .time-link {
+        padding: 4px 8px;
+        font-size: 0.84rem;
+      }
+      .badge {
+        font-size: 0.74rem;
+        padding: 2px 6px;
+      }
+      .match-title {
+        flex: 1 0 100%;
+        font-size: 0.86rem;
+        line-height: 1.45;
+        margin-top: 2px;
+      }
+      .match-action {
+        margin-left: auto;
+        min-height: 34px;
+        padding: 6px 12px;
+        font-size: 0.8rem;
+      }
+      .scroll-top-btn {
+        right: 12px;
+        bottom: 14px;
+        padding: 9px 13px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -469,7 +764,7 @@
     <header>
       <div>
         <h1>WoT マップ別 試合リンク集</h1>
-        <div class="header-sub">最終更新: 2026-12-31 16:57:18</div>
+        <div class="header-sub">最終更新: 2026-12-31 17:20:47</div>
       </div>
     </header>
 
@@ -507,9 +802,20 @@
       </div>
     </div>
 
-    <nav id="toc" class="toc" aria-label="マップ目次"></nav>
+    <details id="tocDetails" class="toc-details">
+      <summary class="toc-summary">
+        <span class="toc-summary-left">
+          <span class="toc-chevron" aria-hidden="true">▸</span>
+          <span>マップ目次</span>
+          <span id="tocCount" class="count-badge">0</span>
+        </span>
+        <span class="toc-summary-hint">タップで開閉</span>
+      </summary>
+      <nav id="toc" class="toc" aria-label="マップ目次"></nav>
+    </details>
     <main id="content"></main>
   </div>
+  <button id="scrollTopBtn" class="scroll-top-btn" type="button" aria-label="ページ上部へ戻る">↑ 上へ</button>
 
   <script>
     const DIRECTION_ORDER = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
@@ -526,10 +832,47 @@
     const typeSelect = document.getElementById("typeSelect");
     const sortSelect = document.getElementById("sortSelect");
     const summaryText = document.getElementById("summaryText");
+    const tocDetails = document.getElementById("tocDetails");
+    const tocCount = document.getElementById("tocCount");
     const tocEl = document.getElementById("toc");
     const contentEl = document.getElementById("content");
     const modeGroupedBtn = document.getElementById("modeGroupedBtn");
     const modeTabbedBtn = document.getElementById("modeTabbedBtn");
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+    if (window.innerWidth > 640) {
+      tocDetails.open = true;
+    }
+
+    function syncSummaryHeight(detailsEl) {
+      const sum = detailsEl.querySelector(":scope > summary");
+      if (!sum) return;
+      const h = Math.floor(sum.getBoundingClientRect().height);
+      if (h > 0) {
+        detailsEl.style.setProperty("--map-summary-h", `${h}px`);
+      }
+    }
+
+    const summaryResizeObserver = typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(entries => {
+          for (const entry of entries) {
+            const detailsEl = entry.target.closest("details.map-card");
+            if (detailsEl) syncSummaryHeight(detailsEl);
+          }
+        })
+      : null;
+
+    window.addEventListener("resize", () => {
+      document.querySelectorAll("details.map-card[open]").forEach(syncSummaryHeight);
+    }, { passive: true });
+
+    function updateScrollTopBtn() {
+      scrollTopBtn.classList.toggle("visible", window.scrollY > 360);
+    }
+    window.addEventListener("scroll", updateScrollTopBtn, { passive: true });
+    scrollTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
     function getOrderedSpawns(mapName) {
       const meta = MAP_META[mapName];
@@ -678,7 +1021,7 @@
 
       if (m.source === "twitch" || !m.video_id) {
         const twitchBtn = document.createElement("a");
-        twitchBtn.className = "btn btn-twitch";
+        twitchBtn.className = "btn-twitch match-action";
         twitchBtn.href = m.jump_url;
         twitchBtn.target = "_blank";
         twitchBtn.rel = "noopener noreferrer";
@@ -686,7 +1029,7 @@
         row.appendChild(twitchBtn);
       } else {
         const embedBtn = document.createElement("button");
-        embedBtn.className = "btn";
+        embedBtn.className = "btn match-action";
         embedBtn.type = "button";
         embedBtn.textContent = "ここで再生";
         embedBtn.addEventListener("click", () => toggleEmbed(embedBtn, m.video_id, m.start_sec));
@@ -736,6 +1079,9 @@
 
       const cntU = filtered.filter(r => !r.spawn_dir || r.spawn_dir === "unknown").length;
       summaryText.textContent = `表示中: ${filtered.length} 試合 / ${mapKeys.length} マップ${cntU ? `（うち未判定: ${cntU}）` : ""}（全 ${RECORDS.length} 試合）`;
+      tocCount.textContent = String(mapKeys.length);
+      tocDetails.hidden = mapKeys.length === 0;
+      if (summaryResizeObserver) summaryResizeObserver.disconnect();
       tocEl.innerHTML = "";
       contentEl.innerHTML = "";
 
@@ -769,8 +1115,15 @@
         details.dataset.mapKey = mapKey;
         details.open = openMapKeys.has(mapKey) || mapKeys.length <= 5 || Boolean(q);
         details.addEventListener("toggle", () => {
-          if (details.open) openMapKeys.add(mapKey);
-          else openMapKeys.delete(mapKey);
+          if (details.open) {
+            openMapKeys.add(mapKey);
+            syncSummaryHeight(details);
+          } else {
+            openMapKeys.delete(mapKey);
+            if (details.getBoundingClientRect().top < 0) {
+              details.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
         });
 
         const summary = document.createElement("summary");
@@ -781,12 +1134,13 @@
 
         summary.innerHTML = `
           <div class="map-head-left">
-            <div>${escapeHtml(first.map_ja)}<span class="map-en">${escapeHtml(first.map)}</span></div>
+            <div class="map-head-title"><span class="map-chevron" aria-hidden="true">▸</span><span>${escapeHtml(first.map_ja)}</span><span class="map-en">${escapeHtml(first.map)}</span></div>
             <div class="map-dir-summary">${dirParts.join('<span class="dir-u">/</span>')}</div>
           </div>
           <span class="count-badge">${items.length}</span>
         `;
         details.appendChild(summary);
+        if (summaryResizeObserver) summaryResizeObserver.observe(summary);
 
         const body = document.createElement("div");
         body.className = "map-body";
@@ -867,6 +1221,9 @@
                 if (activeTabByMap[mapKey] === tb.key) return;
                 activeTabByMap[mapKey] = tb.key;
                 renderTabPanel();
+                if (details.getBoundingClientRect().top < 0) {
+                  details.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
               });
               tabBar.appendChild(btn);
             });
@@ -907,6 +1264,7 @@
 
         details.appendChild(body);
         contentEl.appendChild(details);
+        if (details.open) syncSummaryHeight(details);
       });
     }
 
