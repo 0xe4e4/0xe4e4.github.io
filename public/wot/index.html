@@ -449,13 +449,23 @@
       padding: 6px 10px 4px;
     }
     .route-group-head {
+      position: sticky;
+      top: calc(var(--map-summary-h, 58px) + var(--subhead-h, 36px));
+      z-index: 10;
       display: flex;
       align-items: center;
       gap: 8px;
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--route-fg);
-      margin-bottom: 4px;
+      margin: -6px -10px 4px;
+      padding: 5px 10px;
+      background: rgba(25, 31, 42, 0.96);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(255, 190, 118, 0.22);
+      border-radius: 0 5px 0 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
     }
     .route-group-count {
       color: var(--muted);
@@ -725,6 +735,11 @@
       .route-group {
         padding: 6px 8px 4px;
       }
+      .route-group-head {
+        margin: -6px -8px 4px;
+        padding: 5px 8px;
+        font-size: 0.76rem;
+      }
       .match-item {
         padding: 10px 2px;
       }
@@ -764,7 +779,7 @@
     <header>
       <div>
         <h1>WoT マップ別 試合リンク集</h1>
-        <div class="header-sub">最終更新: 2026-12-31 17:24:43</div>
+        <div class="header-sub">最終更新: 2026-12-31 17:27:02</div>
       </div>
     </header>
 
@@ -844,26 +859,37 @@
       tocDetails.open = true;
     }
 
-    function syncSummaryHeight(detailsEl) {
+    function syncStickyHeights(detailsEl) {
       const sum = detailsEl.querySelector(":scope > summary");
-      if (!sum) return;
-      const h = Math.floor(sum.getBoundingClientRect().height);
-      if (h > 0) {
-        detailsEl.style.setProperty("--map-summary-h", `${h}px`);
+      if (sum) {
+        const h = Math.floor(sum.getBoundingClientRect().height);
+        if (h > 0) detailsEl.style.setProperty("--map-summary-h", `${h}px`);
       }
+      detailsEl.querySelectorAll(".dir-section").forEach(sec => {
+        const head = sec.querySelector(":scope > .dir-section-head");
+        if (!head) return;
+        const h = Math.floor(head.getBoundingClientRect().height);
+        if (h > 0) sec.style.setProperty("--subhead-h", `${h}px`);
+      });
+      detailsEl.querySelectorAll(".tab-panel").forEach(panel => {
+        const bar = panel.querySelector(":scope > .tab-bar");
+        if (!bar) return;
+        const h = Math.floor(bar.getBoundingClientRect().height);
+        if (h > 0) panel.style.setProperty("--subhead-h", `${h}px`);
+      });
     }
 
-    const summaryResizeObserver = typeof ResizeObserver !== "undefined"
+    const stickyResizeObserver = typeof ResizeObserver !== "undefined"
       ? new ResizeObserver(entries => {
           for (const entry of entries) {
             const detailsEl = entry.target.closest("details.map-card");
-            if (detailsEl) syncSummaryHeight(detailsEl);
+            if (detailsEl) syncStickyHeights(detailsEl);
           }
         })
       : null;
 
     window.addEventListener("resize", () => {
-      document.querySelectorAll("details.map-card[open]").forEach(syncSummaryHeight);
+      document.querySelectorAll("details.map-card[open]").forEach(syncStickyHeights);
     }, { passive: true });
 
     function updateScrollTopBtn() {
@@ -1172,7 +1198,7 @@
       summaryText.textContent = `表示中: ${filtered.length} 試合 / ${mapKeys.length} マップ${cntU ? `（うち未判定: ${cntU}）` : ""}（全 ${RECORDS.length} 試合）`;
       tocCount.textContent = String(mapKeys.length);
       tocDetails.hidden = mapKeys.length === 0;
-      if (summaryResizeObserver) summaryResizeObserver.disconnect();
+      if (stickyResizeObserver) stickyResizeObserver.disconnect();
       tocEl.innerHTML = "";
       contentEl.innerHTML = "";
 
@@ -1208,7 +1234,7 @@
         details.addEventListener("toggle", () => {
           if (details.open) {
             openMapKeys.add(mapKey);
-            syncSummaryHeight(details);
+            syncStickyHeights(details);
           } else {
             openMapKeys.delete(mapKey);
             if (details.getBoundingClientRect().top < 0) {
@@ -1231,7 +1257,7 @@
           <span class="count-badge">${items.length}</span>
         `;
         details.appendChild(summary);
-        if (summaryResizeObserver) summaryResizeObserver.observe(summary);
+        if (stickyResizeObserver) stickyResizeObserver.observe(summary);
 
         const body = document.createElement("div");
         body.className = "map-body";
@@ -1278,6 +1304,7 @@
               ? `<span class="${sec.cls}">${escapeHtml(sec.title)}</span><span class="dir-u">${sec.list.length} 試合 / ${routeCount} ルート</span>`
               : `<span class="${sec.cls}">${escapeHtml(sec.title)}</span><span class="dir-u">${sec.list.length} 試合</span>`;
             body.appendChild(box);
+            if (stickyResizeObserver) stickyResizeObserver.observe(head);
           });
         } else {
           const validKeys = ["ALL"];
@@ -1319,6 +1346,7 @@
               tabBar.appendChild(btn);
             });
             panel.appendChild(tabBar);
+            if (stickyResizeObserver) stickyResizeObserver.observe(tabBar);
 
             const visible = currentTab === "ALL"
               ? items
@@ -1347,6 +1375,7 @@
               else if (sp2 && currentTab === sp2.direction) bCls = "badge-dir-2";
               appendRouteTreeOrList(panel, visible, bCls);
             }
+            if (details.open) syncStickyHeights(details);
           }
 
           renderTabPanel();
@@ -1355,7 +1384,7 @@
 
         details.appendChild(body);
         contentEl.appendChild(details);
-        if (details.open) syncSummaryHeight(details);
+        if (details.open) syncStickyHeights(details);
       });
     }
 
