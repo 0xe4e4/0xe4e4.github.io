@@ -1055,7 +1055,7 @@
     <header>
       <div>
         <h1>WoT マップ別 試合リンク集</h1>
-        <div class="header-sub">最終更新: 2026-12-31 18:32:31</div>
+        <div class="header-sub">最終更新: 2026-12-31 18:56:05</div>
       </div>
     </header>
 
@@ -1579,6 +1579,32 @@
         .catch(() => {});
     }
 
+    function isDesktopBrowser() {
+      const coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+      const mobileUa = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
+      return !coarse && !mobileUa && window.innerWidth > 640;
+    }
+
+    function openExternalVideoWindow(ev, url) {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+      if (!isDesktopBrowser()) return;
+      ev.preventDefault();
+      const availW = (window.screen && window.screen.availWidth) || 1280;
+      const availH = (window.screen && window.screen.availHeight) || 800;
+      const w = Math.min(1280, Math.max(800, Math.round(availW * 0.72)));
+      const h = Math.min(820, Math.max(540, Math.round(availH * 0.78)));
+      const left = Math.max(0, Math.round((availW - w) / 2));
+      const top = Math.max(0, Math.round((availH - h) / 2));
+      const features = `popup=yes,width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes`;
+      const win = window.open(url, "_blank", features);
+      if (win) {
+        try { win.opener = null; } catch (_) {}
+        try { win.focus(); } catch (_) {}
+      } else {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    }
+
     function buildMatchItem(m, showDirBadge, dirClass, showRouteBadge = false) {
       const rowWrap = document.createElement("div");
       rowWrap.className = "match-item";
@@ -1592,6 +1618,7 @@
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.textContent = m.start_hms;
+      link.addEventListener("click", ev => openExternalVideoWindow(ev, m.jump_url));
       row.appendChild(link);
 
       if (showDirBadge) {
@@ -1657,6 +1684,7 @@
         twitchBtn.target = "_blank";
         twitchBtn.rel = "noopener noreferrer";
         twitchBtn.textContent = "Twitch ↗";
+        twitchBtn.addEventListener("click", ev => openExternalVideoWindow(ev, m.jump_url));
         row.appendChild(twitchBtn);
       } else {
         const embedBtn = document.createElement("button");
