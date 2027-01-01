@@ -167,6 +167,10 @@ const STRUCTURE_GROUP_OPTIONS = ['鉄筋系', '鉄骨系', 'その他'];
 const structureDetailOptions = [
 	...new Set(listings.map((l) => l.structure).filter(Boolean)),
 ].sort((a, b) => a.localeCompare(b, 'ja'));
+const maxBuiltAge = Math.max(
+	45,
+	new Date().getFullYear() - data.criteria.minBuiltYear,
+);
 ---
 
 <!doctype html>
@@ -681,7 +685,9 @@ const structureDetailOptions = [
 									<option value="15">15年</option>
 									<option value="20">20年</option>
 									<option value="30">30年</option>
-									<option value="45">45年（目安:1981〜）</option>
+									<option value={String(maxBuiltAge)}>
+										{maxBuiltAge}年（目安:{data.criteria.minBuiltYear}〜）
+									</option>
 								</select>
 							</label>
 							<label>

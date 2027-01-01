@@ -76,8 +76,7 @@ const delayMs = Number(
 	args.find((a) => a.startsWith('--delay='))?.split('=')[1] ?? 1800,
 );
 const sourcesArg =
-	args.find((a) => a.startsWith('--sources='))?.split('=')[1] ??
-	'suumo,yahoo,athome';
+	args.find((a) => a.startsWith('--sources='))?.split('=')[1] ?? 'suumo,yahoo';
 const enabledSources = new Set(sourcesArg.split(',').map((s) => s.trim()));
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -102,7 +101,10 @@ function cookieHeader() {
 }
 
 function isCaptchaHtml(html) {
-	return /initGeetest|geetest|solvedCaptcha/i.test(html) && html.length < 40000;
+	return (
+		/initGeetest|geetest|solvedCaptcha|認証中/i.test(html) &&
+		html.length < 40000
+	);
 }
 
 async function fetchText(url, referer) {
