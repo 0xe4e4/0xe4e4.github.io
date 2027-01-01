@@ -1221,7 +1221,7 @@
       <div>
         <nav class="breadcrumb"><a href="../../">トップ</a> / <a href="../">車両一覧</a> / <span>Ziqiang</span></nav>
         <h1>Ziqiang | WoT マップ別 試合リンク集</h1>
-        <div class="header-sub">最終更新: 2027-01-01 15:33:55</div>
+        <div class="header-sub">最終更新: 2027-01-01 23:36:52</div>
       </div>
       <nav class="page-nav"><a href="../../">全体検索</a><a href="../../maps/">マップ一覧</a><a href="../">車両一覧</a></nav>
     </header>
@@ -1229,9 +1229,20 @@
     <section class="controls" aria-label="検索・フィルタ">
       <div class="controls-top">
         <input id="searchInput" class="search-wrap" type="search" placeholder="マップ名（日/英）・方角（北/東/北西など）・車両名・タイトル・配信者で検索...">
-        <select id="playerSelect" aria-label="配信者フィルタ">
-          <option value="">全配信者</option>
-        </select>
+        <div id="playerDropdown" class="tank-dropdown">
+          <button id="playerFilterBtn" class="tank-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="playerFilterMenu">
+            <span id="playerFilterLabel" class="tank-trigger-label">全配信者</span>
+            <span class="tank-trigger-caret" aria-hidden="true">▼</span>
+          </button>
+          <div id="playerFilterMenu" class="tank-menu" role="region" aria-label="配信者フィルタ" hidden>
+            <input id="playerSearchInput" class="tank-menu-search" type="search" placeholder="配信者名で絞り込み..." aria-label="配信者名で絞り込み">
+            <div class="tank-menu-head">
+              <span id="playerMenuMeta">対象: 0名</span>
+              <button id="playerClearBtn" class="tank-menu-clear" type="button">選択解除</button>
+            </div>
+            <div id="playerOptionList" class="tank-menu-list" role="listbox" aria-multiselectable="true"></div>
+          </div>
+        </div>
         <div id="tankDropdown" class="tank-dropdown">
           <button id="tankFilterBtn" class="tank-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="tankFilterMenu">
             <span id="tankFilterLabel" class="tank-trigger-label">全車両</span>
@@ -1262,6 +1273,7 @@
         </div>
         <button id="resetFiltersBtn" class="filter-reset-btn" type="button" hidden>条件リセット</button>
       </div>
+      <div id="selectedPlayersBar" class="selected-tanks-bar" hidden></div>
       <div id="selectedTanksBar" class="selected-tanks-bar" hidden></div>
     </section>
 
@@ -1305,13 +1317,23 @@
     const activeTabByMap = {};
     const openMapKeys = new Set();
     const showDetailsMapKeys = new Set();
+    const selectedPlayers = new Set();
     const selectedTiers = new Set();
     const selectedTypes = new Set();
     const selectedTanks = new Set();
+    let playerMenuOpen = false;
     let tankMenuOpen = false;
 
     const searchInput = document.getElementById("searchInput");
-    const playerSelect = document.getElementById("playerSelect");
+    const playerDropdown = document.getElementById("playerDropdown");
+    const playerFilterBtn = document.getElementById("playerFilterBtn");
+    const playerFilterLabel = document.getElementById("playerFilterLabel");
+    const playerFilterMenu = document.getElementById("playerFilterMenu");
+    const playerSearchInput = document.getElementById("playerSearchInput");
+    const playerMenuMeta = document.getElementById("playerMenuMeta");
+    const playerClearBtn = document.getElementById("playerClearBtn");
+    const playerOptionList = document.getElementById("playerOptionList");
+    const selectedPlayersBar = document.getElementById("selectedPlayersBar");
     const tierFiltersEl = document.getElementById("tierFilters");
     const typeFiltersEl = document.getElementById("typeFilters");
     const tankDropdown = document.getElementById("tankDropdown");
@@ -1387,12 +1409,157 @@
         .replace(/"/g, "&quot;");
     }
 
+    function getAvailablePlayers() {
+      const byPlayer = new Map();
+      for (const r of RECORDS) {
+        if (!r.player) continue;
+        let info = byPlayer.get(r.player);
+        if (!info) {
+          info = {
+            name: r.player,
+            display: r.player_display || r.player,
+            badge: r.player_badge || "",
+            count: 0,
+          };
+          byPlayer.set(r.player, info);
+        }
+        info.count += 1;
+      }
+      return [...byPlayer.values()].sort((a, b) =>
+        a.display.localeCompare(b.display, "en", { sensitivity: "base" })
+      );
+    }
+
+    function syncPlayerFilterState(rebuildList = true) {
+      const available = getAvailablePlayers();
+      const validNames = new Set(available.map(p => p.name));
+      for (const name of [...selectedPlayers]) {
+        if (!validNames.has(name)) selectedPlayers.delete(name);
+      }
+
+      const selList = available.filter(p => selectedPlayers.has(p.name));
+      if (selList.length === 0) {
+        playerFilterLabel.textContent = available.length > 0 ? `全配信者 (${available.length})` : "配信者なし";
+      } else if (selList.length === 1) {
+        playerFilterLabel.textContent = selList[0].display;
+      } else if (selList.length === 2) {
+        playerFilterLabel.textContent = `${selList[0].display}, ${selList[1].display}`;
+      } else {
+        playerFilterLabel.textContent = `配信者: ${selList.length}名選択`;
+      }
+      playerFilterBtn.classList.toggle("has-selection", selList.length > 0);
+      playerFilterBtn.disabled = available.length === 0;
+      if (available.length === 0 && playerMenuOpen) {
+        setPlayerMenuOpen(false);
+      }
+
+      selectedPlayersBar.innerHTML = "";
+      if (selList.length > 0) {
+        const lbl = document.createElement("span");
+        lbl.className = "filter-group-label";
+        lbl.textContent = "配信者";
+        selectedPlayersBar.appendChild(lbl);
+        selList.forEach(p => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "selected-tank-chip";
+          chip.innerHTML = `<span>${escapeHtml(p.display)}</span><span class="chip-x" aria-hidden="true">×</span>`;
+          chip.setAttribute("aria-label", `${p.display} の選択を解除`);
+          chip.addEventListener("click", () => {
+            selectedPlayers.delete(p.name);
+            syncPlayerFilterState();
+            syncTankFilterState();
+            render();
+          });
+          selectedPlayersBar.appendChild(chip);
+        });
+        selectedPlayersBar.hidden = false;
+      } else {
+        selectedPlayersBar.hidden = true;
+      }
+
+      if (playerMenuOpen) {
+        if (rebuildList) {
+          renderPlayerOptions(available);
+        } else {
+          playerMenuMeta.textContent = selectedPlayers.size > 0
+            ? `対象: ${available.length}名 / 選択中: ${selectedPlayers.size}名`
+            : `対象: ${available.length}名`;
+          playerClearBtn.disabled = selectedPlayers.size === 0;
+        }
+      }
+    }
+
+    function renderPlayerOptions(availableOpt) {
+      const available = availableOpt || getAvailablePlayers();
+      const q = playerSearchInput.value.trim().toLowerCase();
+      const shown = q
+        ? available.filter(p => p.display.toLowerCase().includes(q) || p.name.toLowerCase().includes(q))
+        : available;
+
+      playerMenuMeta.textContent = selectedPlayers.size > 0
+        ? `対象: ${available.length}名 / 選択中: ${selectedPlayers.size}名`
+        : `対象: ${available.length}名`;
+      playerClearBtn.disabled = selectedPlayers.size === 0;
+
+      const prevScrollTop = playerOptionList.scrollTop;
+      playerOptionList.innerHTML = "";
+      if (shown.length === 0) {
+        playerOptionList.innerHTML = '<div class="tank-menu-empty">該当する配信者がいません</div>';
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      shown.forEach(p => {
+        const label = document.createElement("label");
+        label.className = "tank-option";
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.value = p.name;
+        cb.checked = selectedPlayers.has(p.name);
+        cb.addEventListener("change", () => {
+          if (cb.checked) selectedPlayers.add(p.name);
+          else selectedPlayers.delete(p.name);
+          syncPlayerFilterState(false);
+          syncTankFilterState();
+          render();
+        });
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "tank-option-name";
+        nameSpan.textContent = p.display;
+
+        const metaSpan = document.createElement("span");
+        metaSpan.className = "tank-option-meta";
+        metaSpan.textContent = `(${p.count})`;
+
+        label.appendChild(cb);
+        label.appendChild(nameSpan);
+        label.appendChild(metaSpan);
+        frag.appendChild(label);
+      });
+      playerOptionList.appendChild(frag);
+      playerOptionList.scrollTop = prevScrollTop;
+    }
+
+    function setPlayerMenuOpen(open) {
+      playerMenuOpen = open;
+      playerDropdown.classList.toggle("open", open);
+      playerFilterBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      playerFilterMenu.hidden = !open;
+      if (open) {
+        if (tankMenuOpen) setTankMenuOpen(false);
+        renderPlayerOptions();
+        playerSearchInput.focus();
+      }
+    }
+
     function getAvailableTanks() {
-      const player = playerSelect.value;
       const byTank = new Map();
       for (const r of RECORDS) {
         if (!r.tank) continue;
-        if (player && r.player !== player) continue;
+        if (selectedPlayers.size > 0 && !selectedPlayers.has(r.player)) continue;
         if (selectedTiers.size > 0 && (r.tier === null || r.tier === undefined || !selectedTiers.has(String(r.tier)))) continue;
         if (selectedTypes.size > 0 && (!r.tank_type || !selectedTypes.has(r.tank_type))) continue;
         let info = byTank.get(r.tank);
@@ -1567,7 +1734,7 @@
       });
       const hasAnyFilter = Boolean(
         searchInput.value.trim() ||
-        playerSelect.value ||
+        selectedPlayers.size > 0 ||
         selectedTiers.size > 0 ||
         selectedTypes.size > 0 ||
         selectedTanks.size > 0
@@ -1576,13 +1743,7 @@
     }
 
     function populateFilters() {
-      const players = [...new Set(RECORDS.map(r => r.player).filter(Boolean))].sort();
-      players.forEach(p => {
-        const opt = document.createElement("option");
-        opt.value = p;
-        opt.textContent = p;
-        playerSelect.appendChild(opt);
-      });
+      syncPlayerFilterState();
 
       const tierSet = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
       RECORDS.forEach(r => {
@@ -1900,11 +2061,10 @@
     function render() {
       updateFilterButtonsState();
       const q = searchInput.value.trim().toLowerCase();
-      const player = playerSelect.value;
       const order = sortSelect.value;
 
       const filtered = RECORDS.filter(r => {
-        if (player && r.player !== player) return false;
+        if (selectedPlayers.size > 0 && !selectedPlayers.has(r.player)) return false;
         if (selectedTiers.size > 0 && (r.tier === null || r.tier === undefined || !selectedTiers.has(String(r.tier)))) return false;
         if (selectedTypes.size > 0 && (!r.tank_type || !selectedTypes.has(r.tank_type))) return false;
         if (selectedTanks.size > 0 && (!r.tank || !selectedTanks.has(r.tank))) return false;
@@ -2145,7 +2305,20 @@
       document.querySelectorAll("details.map-card").forEach(d => d.open = false);
     });
 
+    playerFilterBtn.addEventListener("click", () => {
+      setPlayerMenuOpen(!playerMenuOpen);
+    });
+    playerSearchInput.addEventListener("input", () => {
+      if (playerMenuOpen) renderPlayerOptions();
+    });
+    playerClearBtn.addEventListener("click", () => {
+      selectedPlayers.clear();
+      syncPlayerFilterState();
+      syncTankFilterState();
+      render();
+    });
     tankFilterBtn.addEventListener("click", () => {
+      if (!tankMenuOpen && playerMenuOpen) setPlayerMenuOpen(false);
       setTankMenuOpen(!tankMenuOpen);
     });
     tankSearchInput.addEventListener("input", () => {
@@ -2157,34 +2330,42 @@
       render();
     });
     document.addEventListener("click", ev => {
+      if (playerMenuOpen && !playerDropdown.contains(ev.target)) {
+        setPlayerMenuOpen(false);
+      }
       if (tankMenuOpen && !tankDropdown.contains(ev.target)) {
         setTankMenuOpen(false);
       }
     });
     document.addEventListener("keydown", ev => {
-      if (ev.key === "Escape" && tankMenuOpen) {
-        setTankMenuOpen(false);
-        tankFilterBtn.focus();
+      if (ev.key === "Escape") {
+        if (playerMenuOpen) {
+          setPlayerMenuOpen(false);
+          playerFilterBtn.focus();
+        }
+        if (tankMenuOpen) {
+          setTankMenuOpen(false);
+          tankFilterBtn.focus();
+        }
       }
     });
     resetFiltersBtn.addEventListener("click", () => {
       searchInput.value = "";
-      playerSelect.value = "";
+      selectedPlayers.clear();
+      playerSearchInput.value = "";
+      if (playerMenuOpen) setPlayerMenuOpen(false);
       selectedTiers.clear();
       selectedTypes.clear();
       selectedTanks.clear();
       tankSearchInput.value = "";
       if (tankMenuOpen) setTankMenuOpen(false);
+      syncPlayerFilterState();
       syncTankFilterState();
       render();
     });
 
     searchInput.addEventListener("input", render);
     searchInput.addEventListener("change", render);
-    playerSelect.addEventListener("change", () => {
-      syncTankFilterState();
-      render();
-    });
     sortSelect.addEventListener("change", render);
 
     populateFilters();

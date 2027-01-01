@@ -1221,7 +1221,7 @@
       <div>
         <nav class="breadcrumb"><a href="../../">トップ</a> / <a href="../">マップ一覧</a> / <span>エル・ハルフ</span></nav>
         <h1>エル・ハルフ（El Halluf） | WoT マップ別 試合リンク集</h1>
-        <div class="header-sub">最終更新: 2027-01-01 15:33:55</div>
+        <div class="header-sub">最終更新: 2027-01-01 23:36:52</div>
       </div>
       <nav class="page-nav"><a href="../../">全体検索</a><a href="../">マップ一覧</a><a href="../../tanks/">車両一覧</a></nav>
     </header>
@@ -1229,9 +1229,20 @@
     <section class="controls" aria-label="検索・フィルタ">
       <div class="controls-top">
         <input id="searchInput" class="search-wrap" type="search" placeholder="マップ名（日/英）・方角（北/東/北西など）・車両名・タイトル・配信者で検索...">
-        <select id="playerSelect" aria-label="配信者フィルタ">
-          <option value="">全配信者</option>
-        </select>
+        <div id="playerDropdown" class="tank-dropdown">
+          <button id="playerFilterBtn" class="tank-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="playerFilterMenu">
+            <span id="playerFilterLabel" class="tank-trigger-label">全配信者</span>
+            <span class="tank-trigger-caret" aria-hidden="true">▼</span>
+          </button>
+          <div id="playerFilterMenu" class="tank-menu" role="region" aria-label="配信者フィルタ" hidden>
+            <input id="playerSearchInput" class="tank-menu-search" type="search" placeholder="配信者名で絞り込み..." aria-label="配信者名で絞り込み">
+            <div class="tank-menu-head">
+              <span id="playerMenuMeta">対象: 0名</span>
+              <button id="playerClearBtn" class="tank-menu-clear" type="button">選択解除</button>
+            </div>
+            <div id="playerOptionList" class="tank-menu-list" role="listbox" aria-multiselectable="true"></div>
+          </div>
+        </div>
         <div id="tankDropdown" class="tank-dropdown">
           <button id="tankFilterBtn" class="tank-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="tankFilterMenu">
             <span id="tankFilterLabel" class="tank-trigger-label">全車両</span>
@@ -1262,6 +1273,7 @@
         </div>
         <button id="resetFiltersBtn" class="filter-reset-btn" type="button" hidden>条件リセット</button>
       </div>
+      <div id="selectedPlayersBar" class="selected-tanks-bar" hidden></div>
       <div id="selectedTanksBar" class="selected-tanks-bar" hidden></div>
     </section>
 
@@ -1299,19 +1311,29 @@
       6: "VI", 7: "VII", 8: "VIII", 9: "IX", 10: "X", 11: "XI",
     };
     const MAP_META = {"El Halluf": {"ja": "エル・ハルフ", "size": "1000x1000", "spawns": {"A": {"direction": "NE", "label": "北東スタート"}, "B": {"direction": "SW", "label": "南西スタート"}}}};
-    const RECORDS = [{"game_id": "wot", "vod_id": "2953437921", "video_id": "QdlN7oBXCUg", "title": "ゆきぶね Belier マイクなし (2026-12-09)", "player": "ゆきぶね", "player_display": "ゆきぶね", "player_url": "", "player_badge": "", "stream_date": "2026-12-09", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "FV4602 Victorious", "tank_slug": "fv4602-victorious", "tier": 10, "tier_roman": "X", "tank_type": "HT", "start_sec": 6807, "start_hms": "01:53:27", "jump_url": "https://www.youtube.com/watch?v=QdlN7oBXCUg&t=6807", "source": "youtube", "yt_source": "archive", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-29T18:39:55"}, {"game_id": "wot", "vod_id": "2970015489", "video_id": "byErXIhi8ZU", "title": "youhey_k 【JP/ASIA】 Canopener,SU-152 (2026-12-27)", "player": "youhey_k", "player_display": "youhey_k", "player_url": "", "player_badge": "", "stream_date": "2026-12-27", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "FV230 Canopener", "tank_slug": "fv230-canopener", "tier": 10, "tier_roman": "X", "tank_type": "HT", "start_sec": 10860, "start_hms": "03:01:00", "jump_url": "https://www.youtube.com/watch?v=byErXIhi8ZU&t=10860", "source": "youtube", "yt_source": "archive", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-29T19:51:08"}, {"game_id": "wot", "vod_id": "2969093415", "video_id": "jg31vAqCSvs", "title": "sambar_nori 炊かないキレない怒らない義務ホリデー作戦配信 (2026-12-26)", "player": "sambar_nori", "player_display": "sambar_nori", "player_url": "", "player_badge": "", "stream_date": "2026-12-26", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Progetto M35 mod. 46", "tank_slug": "progetto-m35-mod-46", "tier": 8, "tier_roman": "VIII", "tank_type": "MT", "start_sec": 2880, "start_hms": "00:48:00", "jump_url": "https://www.youtube.com/watch?v=jg31vAqCSvs&t=2880", "source": "youtube", "yt_source": "archive", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "南東・谷/海岸", "route_reposition": "", "uploaded_at": "2026-12-29T21:11:28"}, {"game_id": "wot", "vod_id": "2949653063", "video_id": "MwEq9ufrDqE", "title": "youhey_k 【JP/ASIA】ランダム戦 (2026-12-05)", "player": "youhey_k", "player_display": "youhey_k", "player_url": "", "player_badge": "", "stream_date": "2026-12-05", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "AMX 29 Bélier", "tank_slug": "amx-29-belier", "tier": 10, "tier_roman": "X", "tank_type": "MT", "start_sec": 10755, "start_hms": "02:59:15", "jump_url": "https://www.youtube.com/watch?v=MwEq9ufrDqE&t=10755", "source": "youtube", "yt_source": "archive", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-29T22:11:45"}, {"game_id": "wot", "vod_id": "2947830174", "video_id": "emFa8Uaxk3A", "title": "ぽんすきー ARES90 (2026-12-03)", "player": "ぽんすきー", "player_display": "ぽんすきー", "player_url": "", "player_badge": "", "stream_date": "2026-12-03", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Ares 90", "tank_slug": "ares-90", "tier": 10, "tier_roman": "X", "tank_type": "MT", "start_sec": 4042, "start_hms": "01:07:22", "jump_url": "https://www.youtube.com/watch?v=emFa8Uaxk3A&t=4042", "source": "youtube", "yt_source": "archive", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-29T23:20:30"}, {"game_id": "wot", "vod_id": "2970150290", "video_id": "qObtjyU7hKA", "title": "purple67a Drops🚩【WG公認CC】軽戦車に乗ります【全LT3優等達成まで79/83】 (2026-12-27)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-27", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Donnola", "tank_slug": "donnola", "tier": 9, "tier_roman": "IX", "tank_type": "LT", "start_sec": 1675, "start_hms": "00:27:55", "jump_url": "https://www.youtube.com/watch?v=qObtjyU7hKA&t=1675", "source": "youtube", "yt_source": "archive", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "南東・谷/海岸", "route_reposition": "", "uploaded_at": "2026-12-29T23:35:34"}, {"game_id": "wot", "vod_id": "2967658265", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】残業が充実してるので軽戦車に乗ります（ ）【全LT3優等達成まで79/83】 (2026-12-24)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-24", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Donnola", "tank_slug": "donnola", "tier": 9, "tier_roman": "IX", "tank_type": "LT", "start_sec": 5338, "start_hms": "01:28:58", "jump_url": "https://www.twitch.tv/videos/2967658265?t=1h28m58s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北東・高台", "route_reposition": "", "uploaded_at": "2026-12-30T23:50:48"}, {"game_id": "wot", "vod_id": "2955986509", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】おはようございます【全LT3優等達成まで79/82】 (2026-12-12)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-12", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "AMX 29 Bélier", "tank_slug": "amx-29-belier", "tier": 10, "tier_roman": "X", "tank_type": "MT", "start_sec": 5427, "start_hms": "01:30:27", "jump_url": "https://www.twitch.tv/videos/2955986509?t=1h30m27s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T00:19:56"}, {"game_id": "wot", "vod_id": "2954703121", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】体力ギリギリ戦車【全LT3優等達成まで79/82】 (2026-12-10)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-10", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Kolczatka", "tank_slug": "kolczatka", "tier": 9, "tier_roman": "IX", "tank_type": "TD", "start_sec": 3404, "start_hms": "00:56:44", "jump_url": "https://www.twitch.tv/videos/2954703121?t=0h56m44s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T00:19:56"}, {"game_id": "wot", "vod_id": "2967585843", "video_id": "", "title": "youhey_k 【JP/ASIA】T-150, Canopener (2026-12-24)", "player": "youhey_k", "player_display": "youhey_k", "player_url": "", "player_badge": "", "stream_date": "2026-12-24", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "T-150", "tank_slug": "t-150", "tier": 6, "tier_roman": "VI", "tank_type": "HT", "start_sec": 6639, "start_hms": "01:50:39", "jump_url": "https://www.twitch.tv/videos/2967585843?t=1h50m39s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:05"}, {"game_id": "wot", "vod_id": "2964809392", "video_id": "", "title": "youhey_k 【JP/ASIA】T-150, Canopener (2026-12-21)", "player": "youhey_k", "player_display": "youhey_k", "player_url": "", "player_badge": "", "stream_date": "2026-12-21", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "T-150", "tank_slug": "t-150", "tier": 6, "tier_roman": "VI", "tank_type": "HT", "start_sec": 7768, "start_hms": "02:09:28", "jump_url": "https://www.twitch.tv/videos/2964809392?t=2h09m28s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:05"}, {"game_id": "wot", "vod_id": "2963737535", "video_id": "", "title": "youhey_k 【JP/ASIA】ランダム戦 (2026-12-20)", "player": "youhey_k", "player_display": "youhey_k", "player_url": "", "player_badge": "", "stream_date": "2026-12-20", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "FV230 Canopener", "tank_slug": "fv230-canopener", "tier": 10, "tier_roman": "X", "tank_type": "HT", "start_sec": 6238, "start_hms": "01:43:58", "jump_url": "https://www.twitch.tv/videos/2963737535?t=1h43m58s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:05"}, {"game_id": "wot", "vod_id": "2958585244", "video_id": "", "title": "ぽんすきー FOCH Bに3優等を付けたい (2026-12-15)", "player": "ぽんすきー", "player_display": "ぽんすきー", "player_url": "", "player_badge": "", "stream_date": "2026-12-15", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "K-91", "tank_slug": "k-91", "tier": 10, "tier_roman": "X", "tank_type": "MT", "start_sec": 2518, "start_hms": "00:41:58", "jump_url": "https://www.twitch.tv/videos/2958585244?t=0h41m58s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北東・高台", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:05"}, {"game_id": "wot", "vod_id": "2957399262", "video_id": "", "title": "youhey_k 【JP/ASIA】ランダム戦 (2026-12-13)", "player": "youhey_k", "player_display": "youhey_k", "player_url": "", "player_badge": "", "stream_date": "2026-12-13", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Vz. 71 Tesák", "tank_slug": "vz-71-tesak", "tier": 10, "tier_roman": "X", "tank_type": "LT", "start_sec": 3897, "start_hms": "01:04:57", "jump_url": "https://www.twitch.tv/videos/2957399262?t=1h04m57s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "南東・谷/海岸", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:05"}, {"game_id": "wot", "vod_id": "2951937488", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】Kolczatka が面白すぎる【全LT3優等達成まで79/82】 (2026-12-07)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-07", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Kolczatka", "tank_slug": "kolczatka", "tier": 9, "tier_roman": "IX", "tank_type": "TD", "start_sec": 5020, "start_hms": "01:23:40", "jump_url": "https://www.twitch.tv/videos/2951937488?t=1h23m40s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北東・高台", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2950530530", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】少しだけBOX車両を楽しむ 【全LT3優等達成まで79/82】 (2026-12-06)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-06", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "AMX 29 Bélier", "tank_slug": "amx-29-belier", "tier": 10, "tier_roman": "X", "tank_type": "MT", "start_sec": 6816, "start_hms": "01:53:36", "jump_url": "https://www.twitch.tv/videos/2950530530?t=1h53m36s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北東・高台", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2949617063", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】気ままに戦車🟣🟢🐰 【全LT3優等達成まで79/82】 @yomogi_00 @usg_00 (2026-12-05)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-05", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "AMX 29 Bélier", "tank_slug": "amx-29-belier", "tier": 10, "tier_roman": "X", "tank_type": "MT", "start_sec": 3843, "start_hms": "01:04:03", "jump_url": "https://www.twitch.tv/videos/2949617063?t=1h04m03s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "南東・谷/海岸", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2949617063", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】気ままに戦車🟣🟢🐰 【全LT3優等達成まで79/82】 @yomogi_00 @usg_00 (2026-12-05)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-05", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "AMX 50 Foch B", "tank_slug": "amx-50-foch-b", "tier": 10, "tier_roman": "X", "tank_type": "TD", "start_sec": 9223, "start_hms": "02:33:43", "jump_url": "https://www.twitch.tv/videos/2949617063?t=2h33m43s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2949811619", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】気ままに夜の部 【全LT3優等達成まで79/82】 (2026-12-05)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-05", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Kolczatka", "tank_slug": "kolczatka", "tier": 9, "tier_roman": "IX", "tank_type": "TD", "start_sec": 15066, "start_hms": "04:11:06", "jump_url": "https://www.twitch.tv/videos/2949811619?t=4h11m06s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2948054012", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】BOX車両に乗ってみよう (2026-12-04)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-04", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "AMX 29 Bélier", "tank_slug": "amx-29-belier", "tier": 10, "tier_roman": "X", "tank_type": "MT", "start_sec": 7407, "start_hms": "02:03:27", "jump_url": "https://www.twitch.tv/videos/2948054012?t=2h03m27s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2946264859", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】遅刻戦車 (2026-12-02)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-02", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "AHT-7", "tank_slug": "aht-7", "tier": 10, "tier_roman": "X", "tank_type": "TD", "start_sec": 2272, "start_hms": "00:37:52", "jump_url": "https://www.twitch.tv/videos/2946264859?t=0h37m52s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2935490190", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】うまく立ち回りたい日々 (2026-11-21)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-11-21", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "ISU-122-2", "tank_slug": "isu-122-2", "tier": 8, "tier_roman": "VIII", "tank_type": "TD", "start_sec": 9000, "start_hms": "02:30:00", "jump_url": "https://www.twitch.tv/videos/2935490190?t=2h30m00s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2935490190", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】うまく立ち回りたい日々 (2026-11-21)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-11-21", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "SPHT", "tank_slug": "spht", "tier": 9, "tier_roman": "IX", "tank_type": "HT", "start_sec": 17062, "start_hms": "04:44:22", "jump_url": "https://www.twitch.tv/videos/2935490190?t=4h44m22s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2934429978", "video_id": "", "title": "ゆきぶね 𓂀𓆣𓃹𓅓𓇳𓂋𓆑𓃠𓂀 (2026-11-20)", "player": "ゆきぶね", "player_display": "ゆきぶね", "player_url": "", "player_badge": "", "stream_date": "2026-11-20", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Pz.Kpfw. 55", "tank_slug": "pz-kpfw-55", "tier": 8, "tier_roman": "VIII", "tank_type": "HT", "start_sec": 7071, "start_hms": "01:57:51", "jump_url": "https://www.twitch.tv/videos/2934429978?t=1h57m51s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2932346204", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】うまく立ち回りたい日々 (2026-11-18)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-11-18", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Serpente", "tank_slug": "serpente", "tier": 9, "tier_roman": "IX", "tank_type": "MT", "start_sec": 8339, "start_hms": "02:18:59", "jump_url": "https://www.twitch.tv/videos/2932346204?t=2h18m59s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2929356530", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】まったり戦車 @usg_00 (2026-11-15)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-11-15", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Jezevec", "tank_slug": "jezevec", "tier": 9, "tier_roman": "IX", "tank_type": "MT", "start_sec": 6525, "start_hms": "01:48:45", "jump_url": "https://www.twitch.tv/videos/2929356530?t=1h48m45s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2927240474", "video_id": "", "title": "ゆきぶね 午後からキャンプ (2026-11-13)", "player": "ゆきぶね", "player_display": "ゆきぶね", "player_url": "", "player_badge": "", "stream_date": "2026-11-13", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Sturer Emil", "tank_slug": "sturer-emil", "tier": 7, "tier_roman": "VII", "tank_type": "TD", "start_sec": 3729, "start_hms": "01:02:09", "jump_url": "https://www.twitch.tv/videos/2927240474?t=1h02m09s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2925828784", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】 63TP Krazownik Jezevec Jasan  【全LT３優等まで79/81】 (2026-11-11)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-11-11", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "63TP Rycerski", "tank_slug": "63tp-rycerski", "tier": 9, "tier_roman": "IX", "tank_type": "HT", "start_sec": 2297, "start_hms": "00:38:17", "jump_url": "https://www.twitch.tv/videos/2925828784?t=0h38m17s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2960824869", "video_id": "TiyyadGfBIw", "title": "ゆきぶね スノボいけなくてしくしく (2026-12-17)", "player": "ゆきぶね", "player_display": "ゆきぶね", "player_url": "", "player_badge": "", "stream_date": "2026-12-17", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Kampfpanzer 67", "tank_slug": "kampfpanzer-67", "tier": 10, "tier_roman": "X", "tank_type": "HT", "start_sec": 3326, "start_hms": "00:55:26", "jump_url": "https://www.youtube.com/watch?v=TiyyadGfBIw&t=3326", "source": "youtube", "yt_source": "archive", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T13:10:41"}, {"game_id": "wot", "vod_id": "2948741548", "video_id": "p0uoRg5FObE", "title": "ゆきぶね WoTホリデー作戦2027！しばらくやったらガチャ！ (2026-12-04)", "player": "ゆきぶね", "player_display": "ゆきぶね", "player_url": "", "player_badge": "", "stream_date": "2026-12-04", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Kolczatka", "tank_slug": "kolczatka", "tier": 9, "tier_roman": "IX", "tank_type": "TD", "start_sec": 10445, "start_hms": "02:54:05", "jump_url": "https://www.youtube.com/watch?v=p0uoRg5FObE&t=10445", "source": "youtube", "yt_source": "archive", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T13:22:12"}, {"game_id": "wot", "vod_id": "2944207163", "video_id": "6Fp4TwOw_qs", "title": "ゆきぶね 激レアお絵描き配信 (2026-11-29)", "player": "ゆきぶね", "player_display": "ゆきぶね", "player_url": "", "player_badge": "", "stream_date": "2026-11-29", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "E 50 Ausf. M", "tank_slug": "e-50-ausf-m", "tier": 10, "tier_roman": "X", "tank_type": "MT", "start_sec": 8710, "start_hms": "02:25:10", "jump_url": "https://www.youtube.com/watch?v=6Fp4TwOw_qs&t=8710", "source": "youtube", "yt_source": "archive", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T16:41:36"}, {"game_id": "wot", "vod_id": "2953548289", "video_id": "", "title": "ぽんすきー WCI出場者バッジとDream chaserバンドル貰いました (2026-12-09)", "player": "ぽんすきー", "player_display": "ぽんすきー", "player_url": "", "player_badge": "", "stream_date": "2026-12-09", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Type 5 Ka-Ri", "tank_slug": "type-5-ka-ri", "tier": 8, "tier_roman": "VIII", "tank_type": "TD", "start_sec": 13910, "start_hms": "03:51:50", "jump_url": "https://www.twitch.tv/videos/2953548289?t=3h51m50s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T16:57:18"}, {"game_id": "wot", "vod_id": "2953548289", "video_id": "", "title": "ぽんすきー WCI出場者バッジとDream chaserバンドル貰いました (2026-12-09)", "player": "ぽんすきー", "player_display": "ぽんすきー", "player_url": "", "player_badge": "", "stream_date": "2026-12-09", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Dream Chaser", "tank_slug": "dream-chaser", "tier": 8, "tier_roman": "VIII", "tank_type": "TD", "start_sec": 21977, "start_hms": "06:06:17", "jump_url": "https://www.twitch.tv/videos/2953548289?t=6h06m17s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T16:57:18"}, {"game_id": "wot", "vod_id": "2928358629", "video_id": "", "title": "youhey_k 【JP/ASIA】Pz.55 Selma (2026-11-14)", "player": "youhey_k", "player_display": "youhey_k", "player_url": "", "player_badge": "", "stream_date": "2026-11-14", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Pz.Kpfw. 55", "tank_slug": "pz-kpfw-55", "tier": 8, "tier_roman": "VIII", "tank_type": "HT", "start_sec": 5579, "start_hms": "01:32:59", "jump_url": "https://www.twitch.tv/videos/2928358629?t=1h32m59s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T17:34:39"}, {"game_id": "wot", "vod_id": "2926685508", "video_id": "", "title": "ぽんすきー Kpz67 (2026-11-12)", "player": "ぽんすきー", "player_display": "ぽんすきー", "player_url": "", "player_badge": "", "stream_date": "2026-11-12", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Kampfpanzer 67", "tank_slug": "kampfpanzer-67", "tier": 10, "tier_roman": "X", "tank_type": "HT", "start_sec": 3031, "start_hms": "00:50:31", "jump_url": "https://www.twitch.tv/videos/2926685508?t=0h50m31s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "防衛", "route_reposition": "", "uploaded_at": "2026-12-31T17:34:39"}];
+    const RECORDS = [{"game_id": "wot", "vod_id": "2953437921", "video_id": "QdlN7oBXCUg", "title": "ゆきぶね Belier マイクなし (2026-12-09)", "player": "ゆきぶね", "player_display": "ゆきぶね", "player_url": "", "player_badge": "", "stream_date": "2026-12-09", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "FV4602 Victorious", "tank_slug": "fv4602-victorious", "tier": 10, "tier_roman": "X", "tank_type": "HT", "start_sec": 6807, "start_hms": "01:53:27", "jump_url": "https://www.youtube.com/watch?v=QdlN7oBXCUg&t=6807", "source": "youtube", "yt_source": "archive", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-29T18:39:55"}, {"game_id": "wot", "vod_id": "2970015489", "video_id": "byErXIhi8ZU", "title": "youhey_k 【JP/ASIA】 Canopener,SU-152 (2026-12-27)", "player": "youhey_k", "player_display": "youhey_k", "player_url": "", "player_badge": "", "stream_date": "2026-12-27", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "FV230 Canopener", "tank_slug": "fv230-canopener", "tier": 10, "tier_roman": "X", "tank_type": "HT", "start_sec": 10860, "start_hms": "03:01:00", "jump_url": "https://www.youtube.com/watch?v=byErXIhi8ZU&t=10860", "source": "youtube", "yt_source": "archive", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-29T19:51:08"}, {"game_id": "wot", "vod_id": "2969093415", "video_id": "jg31vAqCSvs", "title": "sambar_nori 炊かないキレない怒らない義務ホリデー作戦配信 (2026-12-26)", "player": "sambar_nori", "player_display": "sambar_nori", "player_url": "", "player_badge": "", "stream_date": "2026-12-26", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Progetto M35 mod. 46", "tank_slug": "progetto-m35-mod-46", "tier": 8, "tier_roman": "VIII", "tank_type": "MT", "start_sec": 2880, "start_hms": "00:48:00", "jump_url": "https://www.youtube.com/watch?v=jg31vAqCSvs&t=2880", "source": "youtube", "yt_source": "archive", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "南東・谷/海岸", "route_reposition": "", "uploaded_at": "2026-12-29T21:11:28"}, {"game_id": "wot", "vod_id": "2949653063", "video_id": "MwEq9ufrDqE", "title": "youhey_k 【JP/ASIA】ランダム戦 (2026-12-05)", "player": "youhey_k", "player_display": "youhey_k", "player_url": "", "player_badge": "", "stream_date": "2026-12-05", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "AMX 29 Bélier", "tank_slug": "amx-29-belier", "tier": 10, "tier_roman": "X", "tank_type": "MT", "start_sec": 10755, "start_hms": "02:59:15", "jump_url": "https://www.youtube.com/watch?v=MwEq9ufrDqE&t=10755", "source": "youtube", "yt_source": "archive", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-29T22:11:45"}, {"game_id": "wot", "vod_id": "2947830174", "video_id": "emFa8Uaxk3A", "title": "ぽんすきー ARES90 (2026-12-03)", "player": "ぽんすきー", "player_display": "ぽんすきー", "player_url": "", "player_badge": "", "stream_date": "2026-12-03", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Ares 90", "tank_slug": "ares-90", "tier": 10, "tier_roman": "X", "tank_type": "MT", "start_sec": 4042, "start_hms": "01:07:22", "jump_url": "https://www.youtube.com/watch?v=emFa8Uaxk3A&t=4042", "source": "youtube", "yt_source": "archive", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-29T23:20:30"}, {"game_id": "wot", "vod_id": "2970150290", "video_id": "qObtjyU7hKA", "title": "purple67a Drops🚩【WG公認CC】軽戦車に乗ります【全LT3優等達成まで79/83】 (2026-12-27)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-27", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Donnola", "tank_slug": "donnola", "tier": 9, "tier_roman": "IX", "tank_type": "LT", "start_sec": 1675, "start_hms": "00:27:55", "jump_url": "https://www.youtube.com/watch?v=qObtjyU7hKA&t=1675", "source": "youtube", "yt_source": "archive", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "南東・谷/海岸", "route_reposition": "", "uploaded_at": "2026-12-29T23:35:34"}, {"game_id": "wot", "vod_id": "2967658265", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】残業が充実してるので軽戦車に乗ります（ ）【全LT3優等達成まで79/83】 (2026-12-24)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-24", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Donnola", "tank_slug": "donnola", "tier": 9, "tier_roman": "IX", "tank_type": "LT", "start_sec": 5338, "start_hms": "01:28:58", "jump_url": "https://www.twitch.tv/videos/2967658265?t=1h28m58s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北東・高台", "route_reposition": "", "uploaded_at": "2026-12-30T23:50:48"}, {"game_id": "wot", "vod_id": "2955986509", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】おはようございます【全LT3優等達成まで79/82】 (2026-12-12)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-12", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "AMX 29 Bélier", "tank_slug": "amx-29-belier", "tier": 10, "tier_roman": "X", "tank_type": "MT", "start_sec": 5427, "start_hms": "01:30:27", "jump_url": "https://www.twitch.tv/videos/2955986509?t=1h30m27s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T00:19:56"}, {"game_id": "wot", "vod_id": "2954703121", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】体力ギリギリ戦車【全LT3優等達成まで79/82】 (2026-12-10)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-10", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Kolczatka", "tank_slug": "kolczatka", "tier": 9, "tier_roman": "IX", "tank_type": "TD", "start_sec": 3404, "start_hms": "00:56:44", "jump_url": "https://www.twitch.tv/videos/2954703121?t=0h56m44s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T00:19:56"}, {"game_id": "wot", "vod_id": "2967585843", "video_id": "", "title": "youhey_k 【JP/ASIA】T-150, Canopener (2026-12-24)", "player": "youhey_k", "player_display": "youhey_k", "player_url": "", "player_badge": "", "stream_date": "2026-12-24", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "T-150", "tank_slug": "t-150", "tier": 6, "tier_roman": "VI", "tank_type": "HT", "start_sec": 6639, "start_hms": "01:50:39", "jump_url": "https://www.twitch.tv/videos/2967585843?t=1h50m39s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:05"}, {"game_id": "wot", "vod_id": "2964809392", "video_id": "", "title": "youhey_k 【JP/ASIA】T-150, Canopener (2026-12-21)", "player": "youhey_k", "player_display": "youhey_k", "player_url": "", "player_badge": "", "stream_date": "2026-12-21", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "T-150", "tank_slug": "t-150", "tier": 6, "tier_roman": "VI", "tank_type": "HT", "start_sec": 7768, "start_hms": "02:09:28", "jump_url": "https://www.twitch.tv/videos/2964809392?t=2h09m28s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:05"}, {"game_id": "wot", "vod_id": "2963737535", "video_id": "", "title": "youhey_k 【JP/ASIA】ランダム戦 (2026-12-20)", "player": "youhey_k", "player_display": "youhey_k", "player_url": "", "player_badge": "", "stream_date": "2026-12-20", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "FV230 Canopener", "tank_slug": "fv230-canopener", "tier": 10, "tier_roman": "X", "tank_type": "HT", "start_sec": 6238, "start_hms": "01:43:58", "jump_url": "https://www.twitch.tv/videos/2963737535?t=1h43m58s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:05"}, {"game_id": "wot", "vod_id": "2958585244", "video_id": "", "title": "ぽんすきー FOCH Bに3優等を付けたい (2026-12-15)", "player": "ぽんすきー", "player_display": "ぽんすきー", "player_url": "", "player_badge": "", "stream_date": "2026-12-15", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "K-91", "tank_slug": "k-91", "tier": 10, "tier_roman": "X", "tank_type": "MT", "start_sec": 2518, "start_hms": "00:41:58", "jump_url": "https://www.twitch.tv/videos/2958585244?t=0h41m58s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北東・高台", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:05"}, {"game_id": "wot", "vod_id": "2957399262", "video_id": "", "title": "youhey_k 【JP/ASIA】ランダム戦 (2026-12-13)", "player": "youhey_k", "player_display": "youhey_k", "player_url": "", "player_badge": "", "stream_date": "2026-12-13", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Vz. 71 Tesák", "tank_slug": "vz-71-tesak", "tier": 10, "tier_roman": "X", "tank_type": "LT", "start_sec": 3897, "start_hms": "01:04:57", "jump_url": "https://www.twitch.tv/videos/2957399262?t=1h04m57s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "南東・谷/海岸", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:05"}, {"game_id": "wot", "vod_id": "2951937488", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】Kolczatka が面白すぎる【全LT3優等達成まで79/82】 (2026-12-07)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-07", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Kolczatka", "tank_slug": "kolczatka", "tier": 9, "tier_roman": "IX", "tank_type": "TD", "start_sec": 5020, "start_hms": "01:23:40", "jump_url": "https://www.twitch.tv/videos/2951937488?t=1h23m40s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北東・高台", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2950530530", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】少しだけBOX車両を楽しむ 【全LT3優等達成まで79/82】 (2026-12-06)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-06", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "AMX 29 Bélier", "tank_slug": "amx-29-belier", "tier": 10, "tier_roman": "X", "tank_type": "MT", "start_sec": 6816, "start_hms": "01:53:36", "jump_url": "https://www.twitch.tv/videos/2950530530?t=1h53m36s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北東・高台", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2949617063", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】気ままに戦車🟣🟢🐰 【全LT3優等達成まで79/82】 @yomogi_00 @usg_00 (2026-12-05)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-05", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "AMX 29 Bélier", "tank_slug": "amx-29-belier", "tier": 10, "tier_roman": "X", "tank_type": "MT", "start_sec": 3843, "start_hms": "01:04:03", "jump_url": "https://www.twitch.tv/videos/2949617063?t=1h04m03s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "南東・谷/海岸", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2949617063", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】気ままに戦車🟣🟢🐰 【全LT3優等達成まで79/82】 @yomogi_00 @usg_00 (2026-12-05)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-05", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "AMX 50 Foch B", "tank_slug": "amx-50-foch-b", "tier": 10, "tier_roman": "X", "tank_type": "TD", "start_sec": 9223, "start_hms": "02:33:43", "jump_url": "https://www.twitch.tv/videos/2949617063?t=2h33m43s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2949811619", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】気ままに夜の部 【全LT3優等達成まで79/82】 (2026-12-05)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-05", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Kolczatka", "tank_slug": "kolczatka", "tier": 9, "tier_roman": "IX", "tank_type": "TD", "start_sec": 15066, "start_hms": "04:11:06", "jump_url": "https://www.twitch.tv/videos/2949811619?t=4h11m06s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2948054012", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】BOX車両に乗ってみよう (2026-12-04)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-04", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "AMX 29 Bélier", "tank_slug": "amx-29-belier", "tier": 10, "tier_roman": "X", "tank_type": "MT", "start_sec": 7407, "start_hms": "02:03:27", "jump_url": "https://www.twitch.tv/videos/2948054012?t=2h03m27s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2946264859", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】遅刻戦車 (2026-12-02)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-02", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "AHT-7", "tank_slug": "aht-7", "tier": 10, "tier_roman": "X", "tank_type": "TD", "start_sec": 2272, "start_hms": "00:37:52", "jump_url": "https://www.twitch.tv/videos/2946264859?t=0h37m52s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2935490190", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】うまく立ち回りたい日々 (2026-11-21)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-11-21", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "ISU-122-2", "tank_slug": "isu-122-2", "tier": 8, "tier_roman": "VIII", "tank_type": "TD", "start_sec": 9000, "start_hms": "02:30:00", "jump_url": "https://www.twitch.tv/videos/2935490190?t=2h30m00s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2935490190", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】うまく立ち回りたい日々 (2026-11-21)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-11-21", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "SPHT", "tank_slug": "spht", "tier": 9, "tier_roman": "IX", "tank_type": "HT", "start_sec": 17062, "start_hms": "04:44:22", "jump_url": "https://www.twitch.tv/videos/2935490190?t=4h44m22s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2934429978", "video_id": "", "title": "ゆきぶね 𓂀𓆣𓃹𓅓𓇳𓂋𓆑𓃠𓂀 (2026-11-20)", "player": "ゆきぶね", "player_display": "ゆきぶね", "player_url": "", "player_badge": "", "stream_date": "2026-11-20", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Pz.Kpfw. 55", "tank_slug": "pz-kpfw-55", "tier": 8, "tier_roman": "VIII", "tank_type": "HT", "start_sec": 7071, "start_hms": "01:57:51", "jump_url": "https://www.twitch.tv/videos/2934429978?t=1h57m51s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2932346204", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】うまく立ち回りたい日々 (2026-11-18)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-11-18", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Serpente", "tank_slug": "serpente", "tier": 9, "tier_roman": "IX", "tank_type": "MT", "start_sec": 8339, "start_hms": "02:18:59", "jump_url": "https://www.twitch.tv/videos/2932346204?t=2h18m59s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2929356530", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】まったり戦車 @usg_00 (2026-11-15)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-11-15", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Jezevec", "tank_slug": "jezevec", "tier": 9, "tier_roman": "IX", "tank_type": "MT", "start_sec": 6525, "start_hms": "01:48:45", "jump_url": "https://www.twitch.tv/videos/2929356530?t=1h48m45s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2925828784", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】 63TP Krazownik Jezevec Jasan  【全LT３優等まで79/81】 (2026-11-11)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-11-11", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "63TP Rycerski", "tank_slug": "63tp-rycerski", "tier": 9, "tier_roman": "IX", "tank_type": "HT", "start_sec": 2297, "start_hms": "00:38:17", "jump_url": "https://www.twitch.tv/videos/2925828784?t=0h38m17s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2960824869", "video_id": "TiyyadGfBIw", "title": "ゆきぶね スノボいけなくてしくしく (2026-12-17)", "player": "ゆきぶね", "player_display": "ゆきぶね", "player_url": "", "player_badge": "", "stream_date": "2026-12-17", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Kampfpanzer 67", "tank_slug": "kampfpanzer-67", "tier": 10, "tier_roman": "X", "tank_type": "HT", "start_sec": 3326, "start_hms": "00:55:26", "jump_url": "https://www.youtube.com/watch?v=TiyyadGfBIw&t=3326", "source": "youtube", "yt_source": "archive", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T13:10:41"}, {"game_id": "wot", "vod_id": "2948741548", "video_id": "p0uoRg5FObE", "title": "ゆきぶね WoTホリデー作戦2027！しばらくやったらガチャ！ (2026-12-04)", "player": "ゆきぶね", "player_display": "ゆきぶね", "player_url": "", "player_badge": "", "stream_date": "2026-12-04", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Kolczatka", "tank_slug": "kolczatka", "tier": 9, "tier_roman": "IX", "tank_type": "TD", "start_sec": 10445, "start_hms": "02:54:05", "jump_url": "https://www.youtube.com/watch?v=p0uoRg5FObE&t=10445", "source": "youtube", "yt_source": "archive", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T13:22:12"}, {"game_id": "wot", "vod_id": "2944207163", "video_id": "6Fp4TwOw_qs", "title": "ゆきぶね 激レアお絵描き配信 (2026-11-29)", "player": "ゆきぶね", "player_display": "ゆきぶね", "player_url": "", "player_badge": "", "stream_date": "2026-11-29", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "E 50 Ausf. M", "tank_slug": "e-50-ausf-m", "tier": 10, "tier_roman": "X", "tank_type": "MT", "start_sec": 8710, "start_hms": "02:25:10", "jump_url": "https://www.youtube.com/watch?v=6Fp4TwOw_qs&t=8710", "source": "youtube", "yt_source": "archive", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T16:41:36"}, {"game_id": "wot", "vod_id": "2953548289", "video_id": "", "title": "ぽんすきー WCI出場者バッジとDream chaserバンドル貰いました (2026-12-09)", "player": "ぽんすきー", "player_display": "ぽんすきー", "player_url": "", "player_badge": "", "stream_date": "2026-12-09", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Type 5 Ka-Ri", "tank_slug": "type-5-ka-ri", "tier": 8, "tier_roman": "VIII", "tank_type": "TD", "start_sec": 13910, "start_hms": "03:51:50", "jump_url": "https://www.twitch.tv/videos/2953548289?t=3h51m50s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T16:57:18"}, {"game_id": "wot", "vod_id": "2953548289", "video_id": "", "title": "ぽんすきー WCI出場者バッジとDream chaserバンドル貰いました (2026-12-09)", "player": "ぽんすきー", "player_display": "ぽんすきー", "player_url": "", "player_badge": "", "stream_date": "2026-12-09", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Dream Chaser", "tank_slug": "dream-chaser", "tier": 8, "tier_roman": "VIII", "tank_type": "TD", "start_sec": 21977, "start_hms": "06:06:17", "jump_url": "https://www.twitch.tv/videos/2953548289?t=6h06m17s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T16:57:18"}, {"game_id": "wot", "vod_id": "2928358629", "video_id": "", "title": "youhey_k 【JP/ASIA】Pz.55 Selma (2026-11-14)", "player": "youhey_k", "player_display": "youhey_k", "player_url": "", "player_badge": "", "stream_date": "2026-11-14", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Pz.Kpfw. 55", "tank_slug": "pz-kpfw-55", "tier": 8, "tier_roman": "VIII", "tank_type": "HT", "start_sec": 5579, "start_hms": "01:32:59", "jump_url": "https://www.twitch.tv/videos/2928358629?t=1h32m59s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2026-12-31T17:34:39"}, {"game_id": "wot", "vod_id": "2926685508", "video_id": "", "title": "ぽんすきー Kpz67 (2026-11-12)", "player": "ぽんすきー", "player_display": "ぽんすきー", "player_url": "", "player_badge": "", "stream_date": "2026-11-12", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Kampfpanzer 67", "tank_slug": "kampfpanzer-67", "tier": 10, "tier_roman": "X", "tank_type": "HT", "start_sec": 3031, "start_hms": "00:50:31", "jump_url": "https://www.twitch.tv/videos/2926685508?t=0h50m31s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "防衛", "route_reposition": "", "uploaded_at": "2026-12-31T17:34:39"}, {"game_id": "wot", "vod_id": "2927240474", "video_id": "svwPq9HFM4k", "title": "ゆきぶね 午後からキャンプ (2026-11-13)", "player": "ゆきぶね", "player_display": "ゆきぶね", "player_url": "", "player_badge": "", "stream_date": "2026-11-13", "map": "El Halluf", "map_slug": "el-halluf", "map_ja": "エル・ハルフ", "map_label": "エル・ハルフ（El Halluf）", "tank": "Sturer Emil", "tank_slug": "sturer-emil", "tier": 7, "tier_roman": "VII", "tank_type": "TD", "start_sec": 3729, "start_hms": "01:02:09", "jump_url": "https://www.youtube.com/watch?v=svwPq9HFM4k&t=3729", "source": "youtube", "yt_source": "archive", "spawn": "B", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西・重戦車", "route_reposition": "", "uploaded_at": "2027-01-01T23:36:52"}];
     const PAGE_MODE = {"mode": "map", "autoExpand": true, "splitPages": true, "basePath": "../../"};
 
     const activeTabByMap = {};
     const openMapKeys = new Set();
     const showDetailsMapKeys = new Set();
+    const selectedPlayers = new Set();
     const selectedTiers = new Set();
     const selectedTypes = new Set();
     const selectedTanks = new Set();
+    let playerMenuOpen = false;
     let tankMenuOpen = false;
 
     const searchInput = document.getElementById("searchInput");
-    const playerSelect = document.getElementById("playerSelect");
+    const playerDropdown = document.getElementById("playerDropdown");
+    const playerFilterBtn = document.getElementById("playerFilterBtn");
+    const playerFilterLabel = document.getElementById("playerFilterLabel");
+    const playerFilterMenu = document.getElementById("playerFilterMenu");
+    const playerSearchInput = document.getElementById("playerSearchInput");
+    const playerMenuMeta = document.getElementById("playerMenuMeta");
+    const playerClearBtn = document.getElementById("playerClearBtn");
+    const playerOptionList = document.getElementById("playerOptionList");
+    const selectedPlayersBar = document.getElementById("selectedPlayersBar");
     const tierFiltersEl = document.getElementById("tierFilters");
     const typeFiltersEl = document.getElementById("typeFilters");
     const tankDropdown = document.getElementById("tankDropdown");
@@ -1387,12 +1409,157 @@
         .replace(/"/g, "&quot;");
     }
 
+    function getAvailablePlayers() {
+      const byPlayer = new Map();
+      for (const r of RECORDS) {
+        if (!r.player) continue;
+        let info = byPlayer.get(r.player);
+        if (!info) {
+          info = {
+            name: r.player,
+            display: r.player_display || r.player,
+            badge: r.player_badge || "",
+            count: 0,
+          };
+          byPlayer.set(r.player, info);
+        }
+        info.count += 1;
+      }
+      return [...byPlayer.values()].sort((a, b) =>
+        a.display.localeCompare(b.display, "en", { sensitivity: "base" })
+      );
+    }
+
+    function syncPlayerFilterState(rebuildList = true) {
+      const available = getAvailablePlayers();
+      const validNames = new Set(available.map(p => p.name));
+      for (const name of [...selectedPlayers]) {
+        if (!validNames.has(name)) selectedPlayers.delete(name);
+      }
+
+      const selList = available.filter(p => selectedPlayers.has(p.name));
+      if (selList.length === 0) {
+        playerFilterLabel.textContent = available.length > 0 ? `全配信者 (${available.length})` : "配信者なし";
+      } else if (selList.length === 1) {
+        playerFilterLabel.textContent = selList[0].display;
+      } else if (selList.length === 2) {
+        playerFilterLabel.textContent = `${selList[0].display}, ${selList[1].display}`;
+      } else {
+        playerFilterLabel.textContent = `配信者: ${selList.length}名選択`;
+      }
+      playerFilterBtn.classList.toggle("has-selection", selList.length > 0);
+      playerFilterBtn.disabled = available.length === 0;
+      if (available.length === 0 && playerMenuOpen) {
+        setPlayerMenuOpen(false);
+      }
+
+      selectedPlayersBar.innerHTML = "";
+      if (selList.length > 0) {
+        const lbl = document.createElement("span");
+        lbl.className = "filter-group-label";
+        lbl.textContent = "配信者";
+        selectedPlayersBar.appendChild(lbl);
+        selList.forEach(p => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "selected-tank-chip";
+          chip.innerHTML = `<span>${escapeHtml(p.display)}</span><span class="chip-x" aria-hidden="true">×</span>`;
+          chip.setAttribute("aria-label", `${p.display} の選択を解除`);
+          chip.addEventListener("click", () => {
+            selectedPlayers.delete(p.name);
+            syncPlayerFilterState();
+            syncTankFilterState();
+            render();
+          });
+          selectedPlayersBar.appendChild(chip);
+        });
+        selectedPlayersBar.hidden = false;
+      } else {
+        selectedPlayersBar.hidden = true;
+      }
+
+      if (playerMenuOpen) {
+        if (rebuildList) {
+          renderPlayerOptions(available);
+        } else {
+          playerMenuMeta.textContent = selectedPlayers.size > 0
+            ? `対象: ${available.length}名 / 選択中: ${selectedPlayers.size}名`
+            : `対象: ${available.length}名`;
+          playerClearBtn.disabled = selectedPlayers.size === 0;
+        }
+      }
+    }
+
+    function renderPlayerOptions(availableOpt) {
+      const available = availableOpt || getAvailablePlayers();
+      const q = playerSearchInput.value.trim().toLowerCase();
+      const shown = q
+        ? available.filter(p => p.display.toLowerCase().includes(q) || p.name.toLowerCase().includes(q))
+        : available;
+
+      playerMenuMeta.textContent = selectedPlayers.size > 0
+        ? `対象: ${available.length}名 / 選択中: ${selectedPlayers.size}名`
+        : `対象: ${available.length}名`;
+      playerClearBtn.disabled = selectedPlayers.size === 0;
+
+      const prevScrollTop = playerOptionList.scrollTop;
+      playerOptionList.innerHTML = "";
+      if (shown.length === 0) {
+        playerOptionList.innerHTML = '<div class="tank-menu-empty">該当する配信者がいません</div>';
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      shown.forEach(p => {
+        const label = document.createElement("label");
+        label.className = "tank-option";
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.value = p.name;
+        cb.checked = selectedPlayers.has(p.name);
+        cb.addEventListener("change", () => {
+          if (cb.checked) selectedPlayers.add(p.name);
+          else selectedPlayers.delete(p.name);
+          syncPlayerFilterState(false);
+          syncTankFilterState();
+          render();
+        });
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "tank-option-name";
+        nameSpan.textContent = p.display;
+
+        const metaSpan = document.createElement("span");
+        metaSpan.className = "tank-option-meta";
+        metaSpan.textContent = `(${p.count})`;
+
+        label.appendChild(cb);
+        label.appendChild(nameSpan);
+        label.appendChild(metaSpan);
+        frag.appendChild(label);
+      });
+      playerOptionList.appendChild(frag);
+      playerOptionList.scrollTop = prevScrollTop;
+    }
+
+    function setPlayerMenuOpen(open) {
+      playerMenuOpen = open;
+      playerDropdown.classList.toggle("open", open);
+      playerFilterBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      playerFilterMenu.hidden = !open;
+      if (open) {
+        if (tankMenuOpen) setTankMenuOpen(false);
+        renderPlayerOptions();
+        playerSearchInput.focus();
+      }
+    }
+
     function getAvailableTanks() {
-      const player = playerSelect.value;
       const byTank = new Map();
       for (const r of RECORDS) {
         if (!r.tank) continue;
-        if (player && r.player !== player) continue;
+        if (selectedPlayers.size > 0 && !selectedPlayers.has(r.player)) continue;
         if (selectedTiers.size > 0 && (r.tier === null || r.tier === undefined || !selectedTiers.has(String(r.tier)))) continue;
         if (selectedTypes.size > 0 && (!r.tank_type || !selectedTypes.has(r.tank_type))) continue;
         let info = byTank.get(r.tank);
@@ -1567,7 +1734,7 @@
       });
       const hasAnyFilter = Boolean(
         searchInput.value.trim() ||
-        playerSelect.value ||
+        selectedPlayers.size > 0 ||
         selectedTiers.size > 0 ||
         selectedTypes.size > 0 ||
         selectedTanks.size > 0
@@ -1576,13 +1743,7 @@
     }
 
     function populateFilters() {
-      const players = [...new Set(RECORDS.map(r => r.player).filter(Boolean))].sort();
-      players.forEach(p => {
-        const opt = document.createElement("option");
-        opt.value = p;
-        opt.textContent = p;
-        playerSelect.appendChild(opt);
-      });
+      syncPlayerFilterState();
 
       const tierSet = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
       RECORDS.forEach(r => {
@@ -1900,11 +2061,10 @@
     function render() {
       updateFilterButtonsState();
       const q = searchInput.value.trim().toLowerCase();
-      const player = playerSelect.value;
       const order = sortSelect.value;
 
       const filtered = RECORDS.filter(r => {
-        if (player && r.player !== player) return false;
+        if (selectedPlayers.size > 0 && !selectedPlayers.has(r.player)) return false;
         if (selectedTiers.size > 0 && (r.tier === null || r.tier === undefined || !selectedTiers.has(String(r.tier)))) return false;
         if (selectedTypes.size > 0 && (!r.tank_type || !selectedTypes.has(r.tank_type))) return false;
         if (selectedTanks.size > 0 && (!r.tank || !selectedTanks.has(r.tank))) return false;
@@ -2145,7 +2305,20 @@
       document.querySelectorAll("details.map-card").forEach(d => d.open = false);
     });
 
+    playerFilterBtn.addEventListener("click", () => {
+      setPlayerMenuOpen(!playerMenuOpen);
+    });
+    playerSearchInput.addEventListener("input", () => {
+      if (playerMenuOpen) renderPlayerOptions();
+    });
+    playerClearBtn.addEventListener("click", () => {
+      selectedPlayers.clear();
+      syncPlayerFilterState();
+      syncTankFilterState();
+      render();
+    });
     tankFilterBtn.addEventListener("click", () => {
+      if (!tankMenuOpen && playerMenuOpen) setPlayerMenuOpen(false);
       setTankMenuOpen(!tankMenuOpen);
     });
     tankSearchInput.addEventListener("input", () => {
@@ -2157,34 +2330,42 @@
       render();
     });
     document.addEventListener("click", ev => {
+      if (playerMenuOpen && !playerDropdown.contains(ev.target)) {
+        setPlayerMenuOpen(false);
+      }
       if (tankMenuOpen && !tankDropdown.contains(ev.target)) {
         setTankMenuOpen(false);
       }
     });
     document.addEventListener("keydown", ev => {
-      if (ev.key === "Escape" && tankMenuOpen) {
-        setTankMenuOpen(false);
-        tankFilterBtn.focus();
+      if (ev.key === "Escape") {
+        if (playerMenuOpen) {
+          setPlayerMenuOpen(false);
+          playerFilterBtn.focus();
+        }
+        if (tankMenuOpen) {
+          setTankMenuOpen(false);
+          tankFilterBtn.focus();
+        }
       }
     });
     resetFiltersBtn.addEventListener("click", () => {
       searchInput.value = "";
-      playerSelect.value = "";
+      selectedPlayers.clear();
+      playerSearchInput.value = "";
+      if (playerMenuOpen) setPlayerMenuOpen(false);
       selectedTiers.clear();
       selectedTypes.clear();
       selectedTanks.clear();
       tankSearchInput.value = "";
       if (tankMenuOpen) setTankMenuOpen(false);
+      syncPlayerFilterState();
       syncTankFilterState();
       render();
     });
 
     searchInput.addEventListener("input", render);
     searchInput.addEventListener("change", render);
-    playerSelect.addEventListener("change", () => {
-      syncTankFilterState();
-      render();
-    });
     sortSelect.addEventListener("change", render);
 
     populateFilters();
