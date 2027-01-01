@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>車両一覧 | WoT マップ別 試合リンク集</title>
+  <style>
+    :root {
+      --bg: #0f1218; --surface: #171c26; --surface-2: #1f2633;
+      --border: #2c3547; --text: #e6ebf5; --muted: #93a1b8;
+      --accent: #4ea1ff; --accent-hover: #79b8ff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px 64px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
+    h1 { margin: 0; font-size: 1.45rem; }
+    .header-sub { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+    .breadcrumb { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+    .page-nav { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.84rem; }
+    .page-nav a { color: var(--accent); text-decoration: none; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); font-weight: 600; }
+    .page-nav a:hover { border-color: var(--accent); color: var(--accent-hover); }
+    .search-input { width: 100%; max-width: 420px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 0.92rem; margin-bottom: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+    .dir-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 13px; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; color: var(--text); text-decoration: none; transition: border-color 0.14s, background 0.14s; }
+    .dir-card:hover { border-color: var(--accent); background: var(--surface-2); }
+    .dir-card-title { font-weight: 700; font-size: 0.94rem; }
+    .dir-card-sub { color: var(--muted); font-size: 0.78rem; }
+    .count-badge { background: #263246; color: #c7d6ec; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <nav class="breadcrumb"><a href="../">トップ</a> / <span>車両一覧</span></nav>
+        <h1>車両一覧</h1>
+        <div class="header-sub">最終更新: 2027-01-01 15:33:55 / 115 車両</div>
+      </div>
+      <nav class="page-nav"><a href="../">全体検索</a><a href="../maps/">マップ一覧</a></nav>
+    </header>
+    <input id="dirSearch" class="search-input" type="search" placeholder="名前で絞り込み..." oninput="filterCards(this.value)">
+    <div id="dirGrid" class="grid">
+      <a class="dir-card" href="./kr-1/" data-search="KR-1 Tier XI / HT"><div><div class="dir-card-title">KR-1</div><div class="dir-card-sub">Tier XI / HT</div></div><span class="count-badge">2</span></a>
+<a class="dir-card" href="./pz-kpfw-neu/" data-search="Pz.Kpfw. Neu Tier XI / HT"><div><div class="dir-card-title">Pz.Kpfw. Neu</div><div class="dir-card-sub">Tier XI / HT</div></div><span class="count-badge">10</span></a>
+<a class="dir-card" href="./stk-2/" data-search="STK-2 Tier XI / HT"><div><div class="dir-card-title">STK-2</div><div class="dir-card-sub">Tier XI / HT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./wz-219/" data-search="WZ-219 Tier XI / LT"><div><div class="dir-card-title">WZ-219</div><div class="dir-card-sub">Tier XI / LT</div></div><span class="count-badge">9</span></a>
+<a class="dir-card" href="./leopard-120-verbessert/" data-search="Leopard 120 Verbessert Tier XI / MT"><div><div class="dir-card-title">Leopard 120 Verbessert</div><div class="dir-card-sub">Tier XI / MT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./60tp-lewandowskiego/" data-search="60TP Lewandowskiego Tier X / HT"><div><div class="dir-card-title">60TP Lewandowskiego</div><div class="dir-card-sub">Tier X / HT</div></div><span class="count-badge">6</span></a>
+<a class="dir-card" href="./amx-50-b/" data-search="AMX 50 B Tier X / HT"><div><div class="dir-card-title">AMX 50 B</div><div class="dir-card-sub">Tier X / HT</div></div><span class="count-badge">3</span></a>
+<a class="dir-card" href="./e-100/" data-search="E 100 Tier X / HT"><div><div class="dir-card-title">E 100</div><div class="dir-card-sub">Tier X / HT</div></div><span class="count-badge">5</span></a>
+<a class="dir-card" href="./fv230-canopener/" data-search="FV230 Canopener Tier X / HT"><div><div class="dir-card-title">FV230 Canopener</div><div class="dir-card-sub">Tier X / HT</div></div><span class="count-badge">44</span></a>
+<a class="dir-card" href="./fv4602-victorious/" data-search="FV4602 Victorious Tier X / HT"><div><div class="dir-card-title">FV4602 Victorious</div><div class="dir-card-sub">Tier X / HT</div></div><span class="count-badge">26</span></a>
+<a class="dir-card" href="./is-4/" data-search="IS-4 Tier X / HT"><div><div class="dir-card-title">IS-4</div><div class="dir-card-sub">Tier X / HT</div></div><span class="count-badge">7</span></a>
+<a class="dir-card" href="./is-7/" data-search="IS-7 Tier X / HT"><div><div class="dir-card-title">IS-7</div><div class="dir-card-sub">Tier X / HT</div></div><span class="count-badge">4</span></a>
+<a class="dir-card" href="./kampfpanzer-67/" data-search="Kampfpanzer 67 Tier X / HT"><div><div class="dir-card-title">Kampfpanzer 67</div><div class="dir-card-sub">Tier X / HT</div></div><span class="count-badge">17</span></a>
+<a class="dir-card" href="./maus/" data-search="Maus Tier X / HT"><div><div class="dir-card-title">Maus</div><div class="dir-card-sub">Tier X / HT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./t110e5/" data-search="T110E5 Tier X / HT"><div><div class="dir-card-title">T110E5</div><div class="dir-card-sub">Tier X / HT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./type-5-heavy/" data-search="Type 5 Heavy Tier X / HT"><div><div class="dir-card-title">Type 5 Heavy</div><div class="dir-card-sub">Tier X / HT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./type-71/" data-search="Type 71 Tier X / HT"><div><div class="dir-card-title">Type 71</div><div class="dir-card-sub">Tier X / HT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./vz-60s-dravec/" data-search="Vz. 60S Dravec Tier X / HT"><div><div class="dir-card-title">Vz. 60S Dravec</div><div class="dir-card-sub">Tier X / HT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./amx-13-105/" data-search="AMX 13 105 Tier X / LT"><div><div class="dir-card-title">AMX 13 105</div><div class="dir-card-sub">Tier X / LT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./t-100-lt/" data-search="T-100 LT Tier X / LT"><div><div class="dir-card-title">T-100 LT</div><div class="dir-card-sub">Tier X / LT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./vz-71-tesak/" data-search="Vz. 71 Tesák Tier X / LT"><div><div class="dir-card-title">Vz. 71 Tesák</div><div class="dir-card-sub">Tier X / LT</div></div><span class="count-badge">5</span></a>
+<a class="dir-card" href="./xm551-sheridan/" data-search="XM551 Sheridan Tier X / LT"><div><div class="dir-card-title">XM551 Sheridan</div><div class="dir-card-sub">Tier X / LT</div></div><span class="count-badge">3</span></a>
+<a class="dir-card" href="./121/" data-search="121 Tier X / MT"><div><div class="dir-card-title">121</div><div class="dir-card-sub">Tier X / MT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./amx-29-belier/" data-search="AMX 29 Bélier Tier X / MT"><div><div class="dir-card-title">AMX 29 Bélier</div><div class="dir-card-sub">Tier X / MT</div></div><span class="count-badge">66</span></a>
+<a class="dir-card" href="./ares-90/" data-search="Ares 90 Tier X / MT"><div><div class="dir-card-title">Ares 90</div><div class="dir-card-sub">Tier X / MT</div></div><span class="count-badge">37</span></a>
+<a class="dir-card" href="./coccodrillo/" data-search="Coccodrillo Tier X / MT"><div><div class="dir-card-title">Coccodrillo</div><div class="dir-card-sub">Tier X / MT</div></div><span class="count-badge">2</span></a>
+<a class="dir-card" href="./e-50-ausf-m/" data-search="E 50 Ausf. M Tier X / MT"><div><div class="dir-card-title">E 50 Ausf. M</div><div class="dir-card-sub">Tier X / MT</div></div><span class="count-badge">5</span></a>
+<a class="dir-card" href="./k-91/" data-search="K-91 Tier X / MT"><div><div class="dir-card-title">K-91</div><div class="dir-card-sub">Tier X / MT</div></div><span class="count-badge">2</span></a>
+<a class="dir-card" href="./object-140/" data-search="Object 140 Tier X / MT"><div><div class="dir-card-title">Object 140</div><div class="dir-card-sub">Tier X / MT</div></div><span class="count-badge">3</span></a>
+<a class="dir-card" href="./stb-1/" data-search="STB-1 Tier X / MT"><div><div class="dir-card-title">STB-1</div><div class="dir-card-sub">Tier X / MT</div></div><span class="count-badge">12</span></a>
+<a class="dir-card" href="./t92-hmc/" data-search="T92 HMC Tier X / SPG"><div><div class="dir-card-title">T92 HMC</div><div class="dir-card-sub">Tier X / SPG</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./aht-7/" data-search="AHT-7 Tier X / TD"><div><div class="dir-card-title">AHT-7</div><div class="dir-card-sub">Tier X / TD</div></div><span class="count-badge">15</span></a>
+<a class="dir-card" href="./amx-50-foch-b/" data-search="AMX 50 Foch B Tier X / TD"><div><div class="dir-card-title">AMX 50 Foch B</div><div class="dir-card-sub">Tier X / TD</div></div><span class="count-badge">10</span></a>
+<a class="dir-card" href="./dbv-152/" data-search="DBV-152 Tier X / TD"><div><div class="dir-card-title">DBV-152</div><div class="dir-card-sub">Tier X / TD</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./fv215b-183/" data-search="FV215b (183) Tier X / TD"><div><div class="dir-card-title">FV215b (183)</div><div class="dir-card-sub">Tier X / TD</div></div><span class="count-badge">2</span></a>
+<a class="dir-card" href="./fv4005-stage-ii/" data-search="FV4005 Stage II Tier X / TD"><div><div class="dir-card-title">FV4005 Stage II</div><div class="dir-card-sub">Tier X / TD</div></div><span class="count-badge">3</span></a>
+<a class="dir-card" href="./jagdpanzer-e-100/" data-search="Jagdpanzer E 100 Tier X / TD"><div><div class="dir-card-title">Jagdpanzer E 100</div><div class="dir-card-sub">Tier X / TD</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./nc-70-b-yskawica/" data-search="NC 70 Błyskawica Tier X / TD"><div><div class="dir-card-title">NC 70 Błyskawica</div><div class="dir-card-sub">Tier X / TD</div></div><span class="count-badge">2</span></a>
+<a class="dir-card" href="./63tp-rycerski/" data-search="63TP Rycerski Tier IX / HT"><div><div class="dir-card-title">63TP Rycerski</div><div class="dir-card-sub">Tier IX / HT</div></div><span class="count-badge">39</span></a>
+<a class="dir-card" href="./buryan/" data-search="Buryan Tier IX / HT"><div><div class="dir-card-title">Buryan</div><div class="dir-card-sub">Tier IX / HT</div></div><span class="count-badge">2</span></a>
+<a class="dir-card" href="./conqueror/" data-search="Conqueror Tier IX / HT"><div><div class="dir-card-title">Conqueror</div><div class="dir-card-sub">Tier IX / HT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./e-75/" data-search="E 75 Tier IX / HT"><div><div class="dir-card-title">E 75</div><div class="dir-card-sub">Tier IX / HT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./eclipse/" data-search="Eclipse Tier IX / HT"><div><div class="dir-card-title">Eclipse</div><div class="dir-card-sub">Tier IX / HT</div></div><span class="count-badge">6</span></a>
+<a class="dir-card" href="./fv225-collector/" data-search="FV225 Collector Tier IX / HT"><div><div class="dir-card-title">FV225 Collector</div><div class="dir-card-sub">Tier IX / HT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./hwk-40/" data-search="HWK 40 Tier IX / HT"><div><div class="dir-card-title">HWK 40</div><div class="dir-card-sub">Tier IX / HT</div></div><span class="count-badge">34</span></a>
+<a class="dir-card" href="./spht/" data-search="SPHT Tier IX / HT"><div><div class="dir-card-title">SPHT</div><div class="dir-card-sub">Tier IX / HT</div></div><span class="count-badge">4</span></a>
+<a class="dir-card" href="./amx-13-90/" data-search="AMX 13 90 Tier IX / LT"><div><div class="dir-card-title">AMX 13 90</div><div class="dir-card-sub">Tier IX / LT</div></div><span class="count-badge">5</span></a>
+<a class="dir-card" href="./donnola/" data-search="Donnola Tier IX / LT"><div><div class="dir-card-title">Donnola</div><div class="dir-card-sub">Tier IX / LT</div></div><span class="count-badge">42</span></a>
+<a class="dir-card" href="./lpt-67-selma/" data-search="LPT-67 Šelma Tier IX / LT"><div><div class="dir-card-title">LPT-67 Šelma</div><div class="dir-card-sub">Tier IX / LT</div></div><span class="count-badge">33</span></a>
+<a class="dir-card" href="./t-54-ltwt/" data-search="T-54 ltwt. Tier IX / LT"><div><div class="dir-card-title">T-54 ltwt.</div><div class="dir-card-sub">Tier IX / LT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./jezevec/" data-search="Jezevec Tier IX / MT"><div><div class="dir-card-title">Jezevec</div><div class="dir-card-sub">Tier IX / MT</div></div><span class="count-badge">79</span></a>
+<a class="dir-card" href="./kpz-erich-konzept-i/" data-search="Kpz. Erich Konzept I Tier IX / MT"><div><div class="dir-card-title">Kpz. Erich Konzept I</div><div class="dir-card-sub">Tier IX / MT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./leopard-prototyp-a/" data-search="Leopard Prototyp A Tier IX / MT"><div><div class="dir-card-title">Leopard Prototyp A</div><div class="dir-card-sub">Tier IX / MT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./m47-chevalier/" data-search="M47 Chevalier Tier IX / MT"><div><div class="dir-card-title">M47 Chevalier</div><div class="dir-card-sub">Tier IX / MT</div></div><span class="count-badge">3</span></a>
+<a class="dir-card" href="./sdt-58-vlkodav/" data-search="SDT-58 Vlkodav Tier IX / MT"><div><div class="dir-card-title">SDT-58 Vlkodav</div><div class="dir-card-sub">Tier IX / MT</div></div><span class="count-badge">3</span></a>
+<a class="dir-card" href="./serpente/" data-search="Serpente Tier IX / MT"><div><div class="dir-card-title">Serpente</div><div class="dir-card-sub">Tier IX / MT</div></div><span class="count-badge">29</span></a>
+<a class="dir-card" href="./tornrigg/" data-search="Tornrigg Tier IX / MT"><div><div class="dir-card-title">Tornrigg</div><div class="dir-card-sub">Tier IX / MT</div></div><span class="count-badge">19</span></a>
+<a class="dir-card" href="./vz-62-jasan/" data-search="Vz. 62 Jasan Tier IX / MT"><div><div class="dir-card-title">Vz. 62 Jasan</div><div class="dir-card-sub">Tier IX / MT</div></div><span class="count-badge">13</span></a>
+<a class="dir-card" href="./wz-120/" data-search="WZ-120 Tier IX / MT"><div><div class="dir-card-title">WZ-120</div><div class="dir-card-sub">Tier IX / MT</div></div><span class="count-badge">2</span></a>
+<a class="dir-card" href="./ziqiang/" data-search="Ziqiang Tier IX / MT"><div><div class="dir-card-title">Ziqiang</div><div class="dir-card-sub">Tier IX / MT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./headshaker/" data-search="Headshaker Tier IX / TD"><div><div class="dir-card-title">Headshaker</div><div class="dir-card-sub">Tier IX / TD</div></div><span class="count-badge">2</span></a>
+<a class="dir-card" href="./kolczatka/" data-search="Kolczatka Tier IX / TD"><div><div class="dir-card-title">Kolczatka</div><div class="dir-card-sub">Tier IX / TD</div></div><span class="count-badge">109</span></a>
+<a class="dir-card" href="./saryuda/" data-search="Saryuda Tier IX / TD"><div><div class="dir-card-title">Saryuda</div><div class="dir-card-sub">Tier IX / TD</div></div><span class="count-badge">5</span></a>
+<a class="dir-card" href="./su-122v/" data-search="SU-122V Tier IX / TD"><div><div class="dir-card-title">SU-122V</div><div class="dir-card-sub">Tier IX / TD</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./t30/" data-search="T30 Tier IX / TD"><div><div class="dir-card-title">T30</div><div class="dir-card-sub">Tier IX / TD</div></div><span class="count-badge">5</span></a>
+<a class="dir-card" href="./tl-7/" data-search="TL-7 Tier IX / TD"><div><div class="dir-card-title">TL-7</div><div class="dir-card-sub">Tier IX / TD</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./wz-111g-ft/" data-search="WZ-111G FT Tier IX / TD"><div><div class="dir-card-title">WZ-111G FT</div><div class="dir-card-sub">Tier IX / TD</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./56tp/" data-search="56TP Tier VIII / HT"><div><div class="dir-card-title">56TP</div><div class="dir-card-sub">Tier VIII / HT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./e-75-ts/" data-search="E 75 TS Tier VIII / HT"><div><div class="dir-card-title">E 75 TS</div><div class="dir-card-sub">Tier VIII / HT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./k-2/" data-search="K-2 Tier VIII / HT"><div><div class="dir-card-title">K-2</div><div class="dir-card-sub">Tier VIII / HT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./krazownik/" data-search="Krazownik Tier VIII / HT"><div><div class="dir-card-title">Krazownik</div><div class="dir-card-sub">Tier VIII / HT</div></div><span class="count-badge">3</span></a>
+<a class="dir-card" href="./projekt-ion/" data-search="Projekt ION Tier VIII / HT"><div><div class="dir-card-title">Projekt ION</div><div class="dir-card-sub">Tier VIII / HT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./pz-kpfw-55/" data-search="Pz.Kpfw. 55 Tier VIII / HT"><div><div class="dir-card-title">Pz.Kpfw. 55</div><div class="dir-card-sub">Tier VIII / HT</div></div><span class="count-badge">27</span></a>
+<a class="dir-card" href="./elc-even-90/" data-search="ELC EVEN 90 Tier VIII / LT"><div><div class="dir-card-title">ELC EVEN 90</div><div class="dir-card-sub">Tier VIII / LT</div></div><span class="count-badge">2</span></a>
+<a class="dir-card" href="./m41-walker-bulldog/" data-search="M41 Walker Bulldog Tier VIII / LT"><div><div class="dir-card-title">M41 Walker Bulldog</div><div class="dir-card-sub">Tier VIII / LT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./panhard-ebr-75-fl-10/" data-search="Panhard EBR 75 (FL 10) Tier VIII / LT"><div><div class="dir-card-title">Panhard EBR 75 (FL 10)</div><div class="dir-card-sub">Tier VIII / LT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./t92/" data-search="T92 Tier VIII / LT"><div><div class="dir-card-title">T92</div><div class="dir-card-sub">Tier VIII / LT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./vz-64-blesk/" data-search="Vz. 64 Blesk Tier VIII / LT"><div><div class="dir-card-title">Vz. 64 Blesk</div><div class="dir-card-sub">Tier VIII / LT</div></div><span class="count-badge">8</span></a>
+<a class="dir-card" href="./vz-68-squall/" data-search="Vz. 68 Squall Tier VIII / LT"><div><div class="dir-card-title">Vz. 68 Squall</div><div class="dir-card-sub">Tier VIII / LT</div></div><span class="count-badge">3</span></a>
+<a class="dir-card" href="./wz-132/" data-search="WZ-132 Tier VIII / LT"><div><div class="dir-card-title">WZ-132</div><div class="dir-card-sub">Tier VIII / LT</div></div><span class="count-badge">4</span></a>
+<a class="dir-card" href="./bat-chatillon-bourrasque/" data-search="Bat.-Châtillon Bourrasque Tier VIII / MT"><div><div class="dir-card-title">Bat.-Châtillon Bourrasque</div><div class="dir-card-sub">Tier VIII / MT</div></div><span class="count-badge">30</span></a>
+<a class="dir-card" href="./imt/" data-search="IMT Tier VIII / MT"><div><div class="dir-card-title">IMT</div><div class="dir-card-sub">Tier VIII / MT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./miel/" data-search="Miel Tier VIII / MT"><div><div class="dir-card-title">Miel</div><div class="dir-card-sub">Tier VIII / MT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./progetto-m35-mod-46/" data-search="Progetto M35 mod. 46 Tier VIII / MT"><div><div class="dir-card-title">Progetto M35 mod. 46</div><div class="dir-card-sub">Tier VIII / MT</div></div><span class="count-badge">4</span></a>
+<a class="dir-card" href="./t23/" data-search="T23 Tier VIII / MT"><div><div class="dir-card-title">T23</div><div class="dir-card-sub">Tier VIII / MT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./xm94-shadow/" data-search="XM94 Shadow Tier VIII / MT"><div><div class="dir-card-title">XM94 Shadow</div><div class="dir-card-sub">Tier VIII / MT</div></div><span class="count-badge">20</span></a>
+<a class="dir-card" href="./fv207/" data-search="FV207 Tier VIII / SPG"><div><div class="dir-card-title">FV207</div><div class="dir-card-sub">Tier VIII / SPG</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./dream-chaser/" data-search="Dream Chaser Tier VIII / TD"><div><div class="dir-card-title">Dream Chaser</div><div class="dir-card-sub">Tier VIII / TD</div></div><span class="count-badge">37</span></a>
+<a class="dir-card" href="./ho-ri-2/" data-search="Ho-Ri 2 Tier VIII / TD"><div><div class="dir-card-title">Ho-Ri 2</div><div class="dir-card-sub">Tier VIII / TD</div></div><span class="count-badge">3</span></a>
+<a class="dir-card" href="./isu-122-2/" data-search="ISU-122-2 Tier VIII / TD"><div><div class="dir-card-title">ISU-122-2</div><div class="dir-card-sub">Tier VIII / TD</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./kanonenjagdpanzer-2/" data-search="Kanonenjagdpanzer 2 Tier VIII / TD"><div><div class="dir-card-title">Kanonenjagdpanzer 2</div><div class="dir-card-sub">Tier VIII / TD</div></div><span class="count-badge">12</span></a>
+<a class="dir-card" href="./rheinmetall-skorpion/" data-search="Rheinmetall Skorpion Tier VIII / TD"><div><div class="dir-card-title">Rheinmetall Skorpion</div><div class="dir-card-sub">Tier VIII / TD</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./rheinmetall-skorpion-g/" data-search="Rheinmetall Skorpion G Tier VIII / TD"><div><div class="dir-card-title">Rheinmetall Skorpion G</div><div class="dir-card-sub">Tier VIII / TD</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./sfac-105/" data-search="SFAC 105 Tier VIII / TD"><div><div class="dir-card-title">SFAC 105</div><div class="dir-card-sub">Tier VIII / TD</div></div><span class="count-badge">3</span></a>
+<a class="dir-card" href="./t28/" data-search="T28 Tier VIII / TD"><div><div class="dir-card-title">T28</div><div class="dir-card-sub">Tier VIII / TD</div></div><span class="count-badge">3</span></a>
+<a class="dir-card" href="./type-5-ka-ri/" data-search="Type 5 Ka-Ri Tier VIII / TD"><div><div class="dir-card-title">Type 5 Ka-Ri</div><div class="dir-card-sub">Tier VIII / TD</div></div><span class="count-badge">2</span></a>
+<a class="dir-card" href="./is/" data-search="IS Tier VII / HT"><div><div class="dir-card-title">IS</div><div class="dir-card-sub">Tier VII / HT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./skoda-t-17/" data-search="Škoda T 17 Tier VII / LT"><div><div class="dir-card-title">Škoda T 17</div><div class="dir-card-sub">Tier VII / LT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./m12/" data-search="M12 Tier VII / SPG"><div><div class="dir-card-title">M12</div><div class="dir-card-sub">Tier VII / SPG</div></div><span class="count-badge">3</span></a>
+<a class="dir-card" href="./ikv-90-typ-b/" data-search="Ikv 90 Typ B Tier VII / TD"><div><div class="dir-card-title">Ikv 90 Typ B</div><div class="dir-card-sub">Tier VII / TD</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./jagdpanther/" data-search="Jagdpanther Tier VII / TD"><div><div class="dir-card-title">Jagdpanther</div><div class="dir-card-sub">Tier VII / TD</div></div><span class="count-badge">7</span></a>
+<a class="dir-card" href="./jagdpanzer-7-pfanne/" data-search="Jagdpanzer 7 Pfanne Tier VII / TD"><div><div class="dir-card-title">Jagdpanzer 7 Pfanne</div><div class="dir-card-sub">Tier VII / TD</div></div><span class="count-badge">10</span></a>
+<a class="dir-card" href="./sturer-emil/" data-search="Sturer Emil Tier VII / TD"><div><div class="dir-card-title">Sturer Emil</div><div class="dir-card-sub">Tier VII / TD</div></div><span class="count-badge">16</span></a>
+<a class="dir-card" href="./su-152/" data-search="SU-152 Tier VII / TD"><div><div class="dir-card-title">SU-152</div><div class="dir-card-sub">Tier VII / TD</div></div><span class="count-badge">17</span></a>
+<a class="dir-card" href="./super-hellcat/" data-search="Super Hellcat Tier VII / TD"><div><div class="dir-card-title">Super Hellcat</div><div class="dir-card-sub">Tier VII / TD</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./pawlack-tank/" data-search="Pawlack Tank Tier VI / HT"><div><div class="dir-card-title">Pawlack Tank</div><div class="dir-card-sub">Tier VI / HT</div></div><span class="count-badge">3</span></a>
+<a class="dir-card" href="./t-150/" data-search="T-150 Tier VI / HT"><div><div class="dir-card-title">T-150</div><div class="dir-card-sub">Tier VI / HT</div></div><span class="count-badge">53</span></a>
+<a class="dir-card" href="./vk-36-01-h/" data-search="VK 36.01 (H) Tier VI / HT"><div><div class="dir-card-title">VK 36.01 (H)</div><div class="dir-card-sub">Tier VI / HT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./t-34-85m/" data-search="T-34-85M Tier VI / MT"><div><div class="dir-card-title">T-34-85M</div><div class="dir-card-sub">Tier VI / MT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./achilles/" data-search="Achilles Tier VI / TD"><div><div class="dir-card-title">Achilles</div><div class="dir-card-sub">Tier VI / TD</div></div><span class="count-badge">20</span></a>
+<a class="dir-card" href="./m36-jackson/" data-search="M36 Jackson Tier VI / TD"><div><div class="dir-card-title">M36 Jackson</div><div class="dir-card-sub">Tier VI / TD</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./t78/" data-search="T78 Tier VI / TD"><div><div class="dir-card-title">T78</div><div class="dir-card-sub">Tier VI / TD</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./type-95-ji-ro/" data-search="Type 95 Ji-Ro Tier VI / TD"><div><div class="dir-card-title">Type 95 Ji-Ro</div><div class="dir-card-sub">Tier VI / TD</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./pz-kpfw-t-34-747-r/" data-search="Pz.Kpfw. T 34 747 (r) Tier V / MT"><div><div class="dir-card-title">Pz.Kpfw. T 34 747 (r)</div><div class="dir-card-sub">Tier V / MT</div></div><span class="count-badge">1</span></a>
+<a class="dir-card" href="./pz-jag-i-7-5-cm/" data-search="Pz.Jäg. I 7,5 cm Tier III / TD"><div><div class="dir-card-title">Pz.Jäg. I 7,5 cm</div><div class="dir-card-sub">Tier III / TD</div></div><span class="count-badge">1</span></a>
+    </div>
+  </div>
+  <script>
+    function filterCards(q) {
+      const s = (q || "").trim().toLowerCase();
+      document.querySelectorAll("#dirGrid .dir-card").forEach(el => {
+        const hay = (el.dataset.search || "").toLowerCase();
+        el.style.display = !s || hay.includes(s) ? "" : "none";
+      });
+    }
+  </script>
+</body>
+</html>

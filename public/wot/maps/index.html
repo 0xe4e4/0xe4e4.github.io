@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>マップ一覧 | WoT マップ別 試合リンク集</title>
+  <style>
+    :root {
+      --bg: #0f1218; --surface: #171c26; --surface-2: #1f2633;
+      --border: #2c3547; --text: #e6ebf5; --muted: #93a1b8;
+      --accent: #4ea1ff; --accent-hover: #79b8ff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px 64px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
+    h1 { margin: 0; font-size: 1.45rem; }
+    .header-sub { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+    .breadcrumb { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+    .page-nav { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.84rem; }
+    .page-nav a { color: var(--accent); text-decoration: none; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); font-weight: 600; }
+    .page-nav a:hover { border-color: var(--accent); color: var(--accent-hover); }
+    .search-input { width: 100%; max-width: 420px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 0.92rem; margin-bottom: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+    .dir-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 13px; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; color: var(--text); text-decoration: none; transition: border-color 0.14s, background 0.14s; }
+    .dir-card:hover { border-color: var(--accent); background: var(--surface-2); }
+    .dir-card-title { font-weight: 700; font-size: 0.94rem; }
+    .dir-card-sub { color: var(--muted); font-size: 0.78rem; }
+    .count-badge { background: #263246; color: #c7d6ec; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <nav class="breadcrumb"><a href="../">トップ</a> / <span>マップ一覧</span></nav>
+        <h1>マップ一覧</h1>
+        <div class="header-sub">最終更新: 2027-01-01 15:33:55 / 45 マップ</div>
+      </div>
+      <nav class="page-nav"><a href="../">全体検索</a><a href="../tanks/">車両一覧</a></nav>
+    </header>
+    <input id="dirSearch" class="search-input" type="search" placeholder="名前で絞り込み..." oninput="filterCards(this.value)">
+    <div id="dirGrid" class="grid">
+      <a class="dir-card" href="./westfield/" data-search="ウェストフィールド Westfield"><div><div class="dir-card-title">ウェストフィールド</div><div class="dir-card-sub">Westfield</div></div><span class="count-badge">21</span></a>
+<a class="dir-card" href="./el-halluf/" data-search="エル・ハルフ El Halluf"><div><div class="dir-card-title">エル・ハルフ</div><div class="dir-card-sub">El Halluf</div></div><span class="count-badge">35</span></a>
+<a class="dir-card" href="./ensk/" data-search="エンスク Ensk"><div><div class="dir-card-title">エンスク</div><div class="dir-card-sub">Ensk</div></div><span class="count-badge">15</span></a>
+<a class="dir-card" href="./ensk-region/" data-search="エンスク地域 Ensk Region"><div><div class="dir-card-title">エンスク地域</div><div class="dir-card-sub">Ensk Region</div></div><span class="count-badge">25</span></a>
+<a class="dir-card" href="./erlenberg/" data-search="エーレンベルク Erlenberg"><div><div class="dir-card-title">エーレンベルク</div><div class="dir-card-sub">Erlenberg</div></div><span class="count-badge">29</span></a>
+<a class="dir-card" href="./oyster-bay/" data-search="オイスターベイ Oyster Bay"><div><div class="dir-card-title">オイスターベイ</div><div class="dir-card-sub">Oyster Bay</div></div><span class="count-badge">28</span></a>
+<a class="dir-card" href="./overlord/" data-search="オーバーロード Overlord"><div><div class="dir-card-title">オーバーロード</div><div class="dir-card-sub">Overlord</div></div><span class="count-badge">27</span></a>
+<a class="dir-card" href="./karelia/" data-search="カレリア Karelia"><div><div class="dir-card-title">カレリア</div><div class="dir-card-sub">Karelia</div></div><span class="count-badge">31</span></a>
+<a class="dir-card" href="./klondike/" data-search="クロンダイク Klondike"><div><div class="dir-card-title">クロンダイク</div><div class="dir-card-sub">Klondike</div></div><span class="count-badge">22</span></a>
+<a class="dir-card" href="./ghost-town/" data-search="ゴーストタウン Ghost Town"><div><div class="dir-card-title">ゴーストタウン</div><div class="dir-card-sub">Ghost Town</div></div><span class="count-badge">40</span></a>
+<a class="dir-card" href="./siegfried-line/" data-search="ジークフリート線 Siegfried Line"><div><div class="dir-card-title">ジークフリート線</div><div class="dir-card-sub">Siegfried Line</div></div><span class="count-badge">30</span></a>
+<a class="dir-card" href="./steppes/" data-search="ステップ Steppes"><div><div class="dir-card-title">ステップ</div><div class="dir-card-sub">Steppes</div></div><span class="count-badge">27</span></a>
+<a class="dir-card" href="./studzianki/" data-search="ストゥジャンキ Studzianki"><div><div class="dir-card-title">ストゥジャンキ</div><div class="dir-card-sub">Studzianki</div></div><span class="count-badge">30</span></a>
+<a class="dir-card" href="./tundra/" data-search="ツンドラ Tundra"><div><div class="dir-card-title">ツンドラ</div><div class="dir-card-sub">Tundra</div></div><span class="count-badge">29</span></a>
+<a class="dir-card" href="./nebelburg/" data-search="ネーベルブルク Nebelburg"><div><div class="dir-card-title">ネーベルブルク</div><div class="dir-card-sub">Nebelburg</div></div><span class="count-badge">20</span></a>
+<a class="dir-card" href="./nordskar/" data-search="ノールスカー Nordskar"><div><div class="dir-card-title">ノールスカー</div><div class="dir-card-sub">Nordskar</div></div><span class="count-badge">25</span></a>
+<a class="dir-card" href="./paris/" data-search="パリ Paris"><div><div class="dir-card-title">パリ</div><div class="dir-card-sub">Paris</div></div><span class="count-badge">28</span></a>
+<a class="dir-card" href="./himmelsdorf/" data-search="ヒメルズドルフ Himmelsdorf"><div><div class="dir-card-title">ヒメルズドルフ</div><div class="dir-card-sub">Himmelsdorf</div></div><span class="count-badge">20</span></a>
+<a class="dir-card" href="./pilsen/" data-search="ピルゼン Pilsen"><div><div class="dir-card-title">ピルゼン</div><div class="dir-card-sub">Pilsen</div></div><span class="count-badge">34</span></a>
+<a class="dir-card" href="./fjords/" data-search="フィヨルド Fjords"><div><div class="dir-card-title">フィヨルド</div><div class="dir-card-sub">Fjords</div></div><span class="count-badge">29</span></a>
+<a class="dir-card" href="./prokhorovka/" data-search="プロホロフカ Prokhorovka"><div><div class="dir-card-title">プロホロフカ</div><div class="dir-card-sub">Prokhorovka</div></div><span class="count-badge">18</span></a>
+<a class="dir-card" href="./province/" data-search="プロヴィンス Province"><div><div class="dir-card-title">プロヴィンス</div><div class="dir-card-sub">Province</div></div><span class="count-badge">7</span></a>
+<a class="dir-card" href="./berlin/" data-search="ベルリン Berlin"><div><div class="dir-card-title">ベルリン</div><div class="dir-card-sub">Berlin</div></div><span class="count-badge">19</span></a>
+<a class="dir-card" href="./malinovka/" data-search="マリノフカ Malinovka"><div><div class="dir-card-title">マリノフカ</div><div class="dir-card-sub">Malinovka</div></div><span class="count-badge">28</span></a>
+<a class="dir-card" href="./mannerheim-line/" data-search="マンネルハイム線 Mannerheim Line"><div><div class="dir-card-title">マンネルハイム線</div><div class="dir-card-sub">Mannerheim Line</div></div><span class="count-badge">23</span></a>
+<a class="dir-card" href="./murovanka/" data-search="ムロヴァンカ Murovanka"><div><div class="dir-card-title">ムロヴァンカ</div><div class="dir-card-sub">Murovanka</div></div><span class="count-badge">24</span></a>
+<a class="dir-card" href="./live-oaks/" data-search="ライブオーク Live Oaks"><div><div class="dir-card-title">ライブオーク</div><div class="dir-card-sub">Live Oaks</div></div><span class="count-badge">21</span></a>
+<a class="dir-card" href="./ruinberg/" data-search="ルインベルク Ruinberg"><div><div class="dir-card-title">ルインベルク</div><div class="dir-card-sub">Ruinberg</div></div><span class="count-badge">32</span></a>
+<a class="dir-card" href="./redshire/" data-search="レッドシャイア Redshire"><div><div class="dir-card-title">レッドシャイア</div><div class="dir-card-sub">Redshire</div></div><span class="count-badge">20</span></a>
+<a class="dir-card" href="./widepark/" data-search="ワイドパーク Widepark"><div><div class="dir-card-title">ワイドパーク</div><div class="dir-card-sub">Widepark</div></div><span class="count-badge">2</span></a>
+<a class="dir-card" href="./abbey/" data-search="修道院 Abbey"><div><div class="dir-card-title">修道院</div><div class="dir-card-sub">Abbey</div></div><span class="count-badge">25</span></a>
+<a class="dir-card" href="./outpost/" data-search="前哨基地 Outpost"><div><div class="dir-card-title">前哨基地</div><div class="dir-card-sub">Outpost</div></div><span class="count-badge">11</span></a>
+<a class="dir-card" href="./mountain-pass/" data-search="山岳路 Mountain Pass"><div><div class="dir-card-title">山岳路</div><div class="dir-card-sub">Mountain Pass</div></div><span class="count-badge">25</span></a>
+<a class="dir-card" href="./safe-haven/" data-search="山間の港湾 Safe Haven"><div><div class="dir-card-title">山間の港湾</div><div class="dir-card-sub">Safe Haven</div></div><span class="count-badge">27</span></a>
+<a class="dir-card" href="./cliff/" data-search="崖 Cliff"><div><div class="dir-card-title">崖</div><div class="dir-card-sub">Cliff</div></div><span class="count-badge">12</span></a>
+<a class="dir-card" href="./empire-s-border/" data-search="帝国境界線 Empire&#x27;s Border"><div><div class="dir-card-title">帝国境界線</div><div class="dir-card-sub">Empire&#x27;s Border</div></div><span class="count-badge">25</span></a>
+<a class="dir-card" href="./glacier/" data-search="氷河 Glacier"><div><div class="dir-card-title">氷河</div><div class="dir-card-sub">Glacier</div></div><span class="count-badge">28</span></a>
+<a class="dir-card" href="./lakeville/" data-search="湖の村 Lakeville"><div><div class="dir-card-title">湖の村</div><div class="dir-card-sub">Lakeville</div></div><span class="count-badge">18</span></a>
+<a class="dir-card" href="./fisherman-s-bay/" data-search="漁師の港 Fisherman&#x27;s Bay"><div><div class="dir-card-title">漁師の港</div><div class="dir-card-sub">Fisherman&#x27;s Bay</div></div><span class="count-badge">26</span></a>
+<a class="dir-card" href="./pearl-river/" data-search="珠江 Pearl River"><div><div class="dir-card-title">珠江</div><div class="dir-card-sub">Pearl River</div></div><span class="count-badge">23</span></a>
+<a class="dir-card" href="./sand-river/" data-search="砂の川 Sand River"><div><div class="dir-card-title">砂の川</div><div class="dir-card-sub">Sand River</div></div><span class="count-badge">23</span></a>
+<a class="dir-card" href="./mines/" data-search="鉱山 Mines"><div><div class="dir-card-title">鉱山</div><div class="dir-card-sub">Mines</div></div><span class="count-badge">21</span></a>
+<a class="dir-card" href="./serene-coast/" data-search="静かな海岸 Serene Coast"><div><div class="dir-card-title">静かな海岸</div><div class="dir-card-sub">Serene Coast</div></div><span class="count-badge">14</span></a>
+<a class="dir-card" href="./airfield/" data-search="飛行場 Airfield"><div><div class="dir-card-title">飛行場</div><div class="dir-card-sub">Airfield</div></div><span class="count-badge">21</span></a>
+<a class="dir-card" href="./highway/" data-search="高速道路 Highway"><div><div class="dir-card-title">高速道路</div><div class="dir-card-sub">Highway</div></div><span class="count-badge">34</span></a>
+    </div>
+  </div>
+  <script>
+    function filterCards(q) {
+      const s = (q || "").trim().toLowerCase();
+      document.querySelectorAll("#dirGrid .dir-card").forEach(el => {
+        const hay = (el.dataset.search || "").toLowerCase();
+        el.style.display = !s || hay.includes(s) ? "" : "none";
+      });
+    }
+  </script>
+</body>
+</html>

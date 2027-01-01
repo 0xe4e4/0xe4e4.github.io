@@ -1,0 +1,2194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ライブオーク（Live Oaks） | WoT マップ別 試合リンク集</title>
+  <style>
+    :root {
+      --bg: #0f1218;
+      --surface: #171c26;
+      --surface-2: #1f2633;
+      --border: #2c3547;
+      --text: #e6ebf5;
+      --muted: #93a1b8;
+      --accent: #4ea1ff;
+      --accent-hover: #79b8ff;
+      --badge-bg: #263246;
+      --tier-bg: #3b2d18;
+      --tier-fg: #f7c66c;
+      --type-bg: #1e332a;
+      --type-fg: #7ce2b3;
+      --dir-1: #58d5a8;
+      --dir-1-bg: rgba(88, 213, 168, 0.12);
+      --dir-2: #6eb5ff;
+      --dir-2-bg: rgba(110, 181, 255, 0.12);
+      --route-fg: #ffbe76;
+      --repo-fg: #c5cedd;
+      --repo-bg: rgba(147, 161, 184, 0.12);
+      --repo-border: rgba(147, 161, 184, 0.30);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-tap-highlight-color: rgba(78, 161, 255, 0.18);
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.45rem;
+    }
+    .header-sub {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 2px;
+    }
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+    .page-nav a {
+      color: var(--accent);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 600;
+    }
+    .page-nav a:hover {
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+    .map-head-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .map-page-link {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(78, 161, 255, 0.35);
+      background: rgba(78, 161, 255, 0.08);
+      white-space: nowrap;
+    }
+    .map-page-link:hover {
+      background: rgba(78, 161, 255, 0.18);
+      color: var(--accent-hover);
+    }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+      background: var(--surface);
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .controls-top {
+      display: grid;
+      grid-template-columns: 2fr minmax(130px, 1fr) minmax(170px, 1.25fr) minmax(115px, 0.85fr);
+      gap: 10px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .controls-top { grid-template-columns: 1fr 1fr; }
+      .controls-top .search-wrap,
+      .controls-top .tank-dropdown { grid-column: 1 / -1; }
+    }
+    .filter-rows {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .filter-group-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 32px;
+      white-space: nowrap;
+    }
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .filter-pill:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .filter-pill.active-tier {
+      background: var(--tier-bg);
+      border-color: var(--tier-fg);
+      color: var(--tier-fg);
+    }
+    .filter-pill.active-type {
+      background: var(--type-bg);
+      border-color: var(--type-fg);
+      color: var(--type-fg);
+    }
+    .filter-reset-btn {
+      margin-left: auto;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .filter-reset-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+    .filter-reset-btn[hidden] {
+      display: none;
+    }
+    .selected-tanks-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .selected-tanks-bar[hidden] {
+      display: none;
+    }
+    .selected-tank-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      border: 1px solid rgba(78, 161, 255, 0.45);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .selected-tank-chip:hover {
+      border-color: var(--accent-hover);
+      color: var(--accent-hover);
+    }
+    .selected-tank-chip .chip-x {
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+    .selected-tank-chip:hover .chip-x {
+      color: var(--accent-hover);
+    }
+    .tank-dropdown {
+      position: relative;
+      min-width: 0;
+    }
+    .tank-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      line-height: 1.25;
+    }
+    .tank-trigger:hover {
+      border-color: var(--accent);
+    }
+    .tank-trigger.has-selection {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(78, 161, 255, 0.2);
+    }
+    .tank-trigger-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .tank-trigger-caret {
+      color: var(--muted);
+      font-size: 0.72rem;
+      flex-shrink: 0;
+      transition: transform 0.14s ease;
+    }
+    .tank-dropdown.open .tank-trigger-caret {
+      transform: rotate(180deg);
+    }
+    .tank-menu {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      min-width: 240px;
+      z-index: 35;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tank-menu[hidden] {
+      display: none;
+    }
+    .tank-menu-search {
+      width: 100%;
+      padding: 6px 9px;
+      font-size: 0.84rem;
+    }
+    .tank-menu-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      padding: 0 2px;
+    }
+    .tank-menu-clear {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 2px 4px;
+      cursor: pointer;
+    }
+    .tank-menu-clear:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+    .tank-menu-clear:disabled {
+      color: var(--muted);
+      opacity: 0.5;
+      cursor: default;
+      text-decoration: none;
+    }
+    .tank-menu-list {
+      max-height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-right: 2px;
+    }
+    .tank-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      color: var(--text);
+      user-select: none;
+    }
+    .tank-option:hover {
+      background: var(--surface-2);
+    }
+    .tank-option input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+      padding: 0;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+    .tank-option-name {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .tank-option-meta {
+      color: var(--muted);
+      font-size: 0.74rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tank-menu-empty {
+      padding: 12px 6px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    input, select, button {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+    }
+    .controls-top input, .controls-top select {
+      width: 100%;
+      min-width: 0;
+    }
+    input:focus, select:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .toolbar-btns { display: flex; gap: 6px; }
+    .btn {
+      cursor: pointer;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+    .toc-details {
+      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .toc-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      user-select: none;
+    }
+    .toc-summary::-webkit-details-marker { display: none; }
+    .toc-summary:hover { color: var(--text); }
+    .toc-summary-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toc-chevron {
+      display: inline-block;
+      font-size: 0.75rem;
+      transition: transform 0.16s ease;
+    }
+    .toc-details[open] > .toc-summary .toc-chevron {
+      transform: rotate(90deg);
+    }
+    .toc-summary-hint {
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 12px 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 10px;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.82rem;
+    }
+    .toc a:hover {
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+    .count-badge {
+      background: var(--badge-bg);
+      color: var(--accent-hover);
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    details.map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      scroll-margin-top: 8px;
+    }
+    details.map-card > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      background: var(--surface);
+      border-radius: 9px;
+      user-select: none;
+    }
+    details.map-card > summary::-webkit-details-marker { display: none; }
+    details.map-card > summary:hover { background: var(--surface-2); }
+    details.map-card[open] > summary {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(23, 28, 38, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      border-radius: 9px 9px 0 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    details.map-card[open] > summary:hover {
+      background: rgba(31, 38, 51, 0.98);
+    }
+    .map-head-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+    .map-head-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 6px;
+    }
+    .map-chevron {
+      display: inline-block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-right: 4px;
+      transition: transform 0.16s ease, color 0.16s ease;
+    }
+    details.map-card[open] > summary .map-chevron {
+      transform: rotate(90deg);
+      color: var(--accent);
+    }
+    .map-en {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 0.86rem;
+    }
+    .map-dir-summary {
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      align-items: center;
+      padding-left: 16px;
+    }
+    .dir-1 { color: var(--dir-1); }
+    .dir-2 { color: var(--dir-2); }
+    .dir-u { color: var(--muted); font-weight: 400; }
+    .map-body {
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-radius: 0 0 9px 9px;
+    }
+    .dir-section {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.015);
+    }
+    .dir-section-head {
+      position: sticky;
+      top: var(--map-summary-h, 58px);
+      z-index: 15;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      border-radius: 7px 7px 0 0;
+      background: rgba(31, 38, 51, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+    .tab-panel {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.015);
+    }
+    .tab-bar {
+      position: sticky;
+      top: var(--map-summary-h, 58px);
+      z-index: 15;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 4px;
+      padding: 8px 10px 0;
+      background: rgba(31, 38, 51, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      border-radius: 7px 7px 0 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 7px 13px;
+      border-radius: 7px 7px 0 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-bottom: none;
+      margin-bottom: -1px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .tab-btn:hover:not(.active) {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow: inset 0 2px 0 var(--accent);
+    }
+    .tab-btn.active.tab-dir-1 {
+      color: var(--dir-1);
+      box-shadow: inset 0 2px 0 var(--dir-1);
+    }
+    .tab-btn.active.tab-dir-2 {
+      color: var(--dir-2);
+      box-shadow: inset 0 2px 0 var(--dir-2);
+    }
+    .tab-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .tab-dot-all { background: var(--accent); }
+    .tab-dot-1 { background: var(--dir-1); }
+    .tab-dot-2 { background: var(--dir-2); }
+    .tab-dot-u { background: var(--muted); }
+    .tab-count {
+      background: rgba(255, 255, 255, 0.08);
+      color: inherit;
+      border-radius: 999px;
+      padding: 0 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .tab-btn.active .tab-count {
+      background: rgba(78, 161, 255, 0.18);
+    }
+    .tab-btn.active.tab-dir-1 .tab-count {
+      background: var(--dir-1-bg);
+    }
+    .tab-btn.active.tab-dir-2 .tab-count {
+      background: var(--dir-2-bg);
+    }
+    .badge-route {
+      background: rgba(255, 190, 118, 0.13);
+      color: var(--route-fg);
+      border: 1px solid rgba(255, 190, 118, 0.38);
+      font-weight: 600;
+    }
+    .match-list {
+      padding: 2px 12px 6px;
+    }
+    .route-tree {
+      padding: 8px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .route-group {
+      border-left: 3px solid var(--route-fg);
+      background: rgba(255, 190, 118, 0.03);
+      border-radius: 0 6px 6px 0;
+      padding: 6px 10px 4px;
+    }
+    .route-group-head {
+      position: sticky;
+      top: calc(var(--map-summary-h, 58px) + var(--subhead-h, 36px));
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--route-fg);
+      margin: -6px -10px 4px;
+      padding: 5px 10px;
+      background: rgba(25, 31, 42, 0.96);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(255, 190, 118, 0.22);
+      border-radius: 0 5px 0 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+    }
+    .route-group-count {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.76rem;
+    }
+    .badge-repo {
+      background: var(--repo-bg);
+      color: var(--repo-fg);
+      border: 1px solid var(--repo-border);
+      font-weight: 500;
+      font-size: 0.74rem;
+    }
+    .match-item {
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 9px 2px;
+    }
+    .match-item:last-child { border-bottom: none; }
+    .match-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .time-link {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      background: rgba(78,161,255,0.12);
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 0.86rem;
+    }
+    .time-link:hover {
+      background: rgba(78,161,255,0.24);
+      color: var(--accent-hover);
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .badge-dir-1 { background: var(--dir-1-bg); color: var(--dir-1); border: 1px solid rgba(88,213,168,0.45); }
+    .badge-dir-2 { background: var(--dir-2-bg); color: var(--dir-2); border: 1px solid rgba(110,181,255,0.45); }
+    .badge-dir-u { background: #262b38; color: var(--muted); border: 1px solid var(--border); }
+    .badge-tier { background: var(--tier-bg); color: var(--tier-fg); }
+    .badge-type { background: var(--type-bg); color: var(--type-fg); }
+    .badge-tank { background: var(--badge-bg); color: var(--text); }
+    .badge-player { background: #262b38; color: #c5d0e6; }
+    .badge-twitch { background: #3b2852; color: #d3b3ff; }
+    .btn-twitch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #3b2852;
+      color: #e2ccff;
+      border: 1px solid rgba(169, 112, 255, 0.45);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      line-height: 1.2;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-twitch:hover {
+      background: #533678;
+      border-color: #a970ff;
+      color: #ffffff;
+    }
+    .btn-youtube {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: rgba(255, 76, 96, 0.15);
+      color: #ff8c98;
+      border: 1px solid rgba(255, 76, 96, 0.48);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      line-height: 1.2;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-youtube:hover {
+      background: rgba(255, 76, 96, 0.28);
+      border-color: #ff6b7a;
+      color: #ffffff;
+    }
+    .btn-embed {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: rgba(78, 161, 255, 0.14);
+      border-color: rgba(78, 161, 255, 0.45);
+      color: #9ac9ff;
+      font-weight: 600;
+    }
+    .btn-embed:hover {
+      background: rgba(78, 161, 255, 0.26);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-embed.is-open {
+      background: #2f7ae5;
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .match-actions {
+      margin-left: auto;
+      display: grid;
+      grid-template-columns: 100px 98px;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .match-actions > .btn,
+    .match-actions > .btn-youtube,
+    .match-actions > .btn-twitch {
+      width: 100%;
+      justify-content: center;
+      padding: 5px 8px;
+      white-space: nowrap;
+      font-size: 0.8rem;
+    }
+    .match-actions > .btn-twitch {
+      grid-column: 2;
+    }
+    .tab-detail-toggle {
+      margin-left: auto;
+      align-self: center;
+      margin-bottom: 4px;
+      flex-shrink: 0;
+    }
+    .detail-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .detail-toggle-label:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .detail-toggle-label:has(input:checked) {
+      background: rgba(78, 161, 255, 0.14);
+      border-color: rgba(78, 161, 255, 0.5);
+      color: #9ac9ff;
+    }
+    .detail-toggle-label input {
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .match-detail {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.035);
+      border-left: 2px solid var(--accent);
+      font-size: 0.8rem;
+      color: #c4d0e0;
+    }
+    details.map-card.show-details .match-detail {
+      display: flex;
+    }
+    .match-detail-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 1px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .match-detail-title {
+      flex: 1 1 200px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .embed-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+    .embed-meta-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(78, 161, 255, 0.12);
+      padding: 1px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .match-date {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .match-title {
+      color: var(--text);
+      font-size: 0.9rem;
+      flex: 1 1 220px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .embed-box { margin-top: 10px; }
+    .embed-frame-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .embed-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(23, 28, 38, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.18s ease, transform 0.18s ease, background 0.15s ease;
+    }
+    .scroll-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .scroll-top-btn:hover {
+      background: var(--surface-2);
+      color: var(--accent-hover);
+    }
+    @media (max-width: 640px) {
+      .container {
+        padding: 12px 10px 76px;
+      }
+      header {
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+      }
+      h1 {
+        font-size: 1.18rem;
+      }
+      .header-sub {
+        font-size: 0.78rem;
+      }
+      .controls {
+        padding: 10px;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .controls-top {
+        gap: 8px;
+      }
+      .controls-top input, .controls-top select, .tank-trigger {
+        font-size: 16px;
+        min-height: 42px;
+        padding: 8px 10px;
+      }
+      .tank-menu {
+        min-width: 0;
+      }
+      .tank-menu-search {
+        font-size: 16px;
+        min-height: 38px;
+      }
+      .filter-pill {
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      .filter-reset-btn {
+        margin-left: 0;
+      }
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 10px;
+        margin-bottom: 10px;
+        font-size: 0.82rem;
+      }
+      .toolbar-right {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .toolbar-btns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .toolbar-btns .btn {
+        min-height: 38px;
+        text-align: center;
+      }
+      .toc-details {
+        margin-bottom: 12px;
+      }
+      .toc {
+        padding: 8px 10px 10px;
+        gap: 6px;
+      }
+      .toc a {
+        padding: 6px 10px;
+        font-size: 0.82rem;
+      }
+      details.map-card {
+        margin-bottom: 10px;
+      }
+      details.map-card > summary {
+        padding: 10px 12px;
+        flex-wrap: nowrap;
+        gap: 8px;
+      }
+      .map-head-title {
+        font-size: 0.95rem;
+      }
+      .map-en {
+        font-size: 0.76rem;
+      }
+      .map-dir-summary {
+        font-size: 0.74rem;
+        gap: 2px 6px;
+      }
+      .map-body {
+        padding: 8px;
+        gap: 8px;
+      }
+      .dir-section-head {
+        padding: 6px 10px;
+        font-size: 0.78rem;
+      }
+      .tab-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 6px 8px 0;
+        gap: 4px;
+      }
+      .tab-bar::-webkit-scrollbar {
+        display: none;
+      }
+      .tab-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 7px 10px;
+        min-height: 36px;
+        font-size: 0.78rem;
+      }
+      .match-list {
+        padding: 2px 8px 6px;
+      }
+      .route-tree {
+        padding: 6px 8px 8px;
+        gap: 6px;
+      }
+      .route-group {
+        padding: 6px 8px 4px;
+      }
+      .route-group-head {
+        margin: -6px -8px 4px;
+        padding: 5px 8px;
+        font-size: 0.76rem;
+      }
+      .match-item {
+        padding: 10px 2px;
+      }
+      .match-row {
+        gap: 6px;
+      }
+      .time-link {
+        padding: 4px 8px;
+        font-size: 0.84rem;
+      }
+      .badge {
+        font-size: 0.74rem;
+        padding: 2px 6px;
+      }
+      .match-title {
+        flex: 1 0 100%;
+        font-size: 0.86rem;
+        line-height: 1.45;
+        margin-top: 2px;
+      }
+      .match-action {
+        margin-left: auto;
+        min-height: 34px;
+        padding: 6px 12px;
+        font-size: 0.8rem;
+      }
+      .match-actions {
+        width: 100%;
+        margin-left: 0;
+        grid-template-columns: 1fr 1fr;
+        margin-top: 2px;
+      }
+      .match-actions > .btn,
+      .match-actions > .btn-youtube,
+      .match-actions > .btn-twitch {
+        min-height: 36px;
+        padding: 6px 10px;
+        font-size: 0.82rem;
+      }
+      .match-actions > .btn-twitch {
+        grid-column: 1 / -1;
+      }
+      .scroll-top-btn {
+        right: 12px;
+        bottom: 14px;
+        padding: 9px 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <nav class="breadcrumb"><a href="../../">トップ</a> / <a href="../">マップ一覧</a> / <span>ライブオーク</span></nav>
+        <h1>ライブオーク（Live Oaks） | WoT マップ別 試合リンク集</h1>
+        <div class="header-sub">最終更新: 2027-01-01 15:33:55</div>
+      </div>
+      <nav class="page-nav"><a href="../../">全体検索</a><a href="../">マップ一覧</a><a href="../../tanks/">車両一覧</a></nav>
+    </header>
+
+    <section class="controls" aria-label="検索・フィルタ">
+      <div class="controls-top">
+        <input id="searchInput" class="search-wrap" type="search" placeholder="マップ名（日/英）・方角（北/東/北西など）・車両名・タイトル・配信者で検索...">
+        <select id="playerSelect" aria-label="配信者フィルタ">
+          <option value="">全配信者</option>
+        </select>
+        <div id="tankDropdown" class="tank-dropdown">
+          <button id="tankFilterBtn" class="tank-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="tankFilterMenu">
+            <span id="tankFilterLabel" class="tank-trigger-label">全車両</span>
+            <span class="tank-trigger-caret" aria-hidden="true">▼</span>
+          </button>
+          <div id="tankFilterMenu" class="tank-menu" role="region" aria-label="車両フィルタ" hidden>
+            <input id="tankSearchInput" class="tank-menu-search" type="search" placeholder="車両名で絞り込み..." aria-label="車両名で絞り込み">
+            <div class="tank-menu-head">
+              <span id="tankMenuMeta">対象: 0両</span>
+              <button id="tankClearBtn" class="tank-menu-clear" type="button">選択解除</button>
+            </div>
+            <div id="tankOptionList" class="tank-menu-list" role="listbox" aria-multiselectable="true"></div>
+          </div>
+        </div>
+        <select id="sortSelect" aria-label="並び順">
+          <option value="desc">新しい順</option>
+          <option value="asc">古い順</option>
+        </select>
+      </div>
+      <div class="filter-rows">
+        <div class="filter-group" aria-label="Tierフィルタ（複数選択可）">
+          <span class="filter-group-label">Tier</span>
+          <div id="tierFilters" class="pill-list" role="group" aria-label="Tierフィルタ"></div>
+        </div>
+        <div class="filter-group" aria-label="車種フィルタ（複数選択可）">
+          <span class="filter-group-label">車種</span>
+          <div id="typeFilters" class="pill-list" role="group" aria-label="車種フィルタ"></div>
+        </div>
+        <button id="resetFiltersBtn" class="filter-reset-btn" type="button" hidden>条件リセット</button>
+      </div>
+      <div id="selectedTanksBar" class="selected-tanks-bar" hidden></div>
+    </section>
+
+    <div class="toolbar">
+      <div id="summaryText"></div>
+      <div class="toolbar-right">
+        <div class="toolbar-btns">
+          <button id="expandAllBtn" class="btn" type="button">すべて開く</button>
+          <button id="collapseAllBtn" class="btn" type="button">すべて閉じる</button>
+        </div>
+      </div>
+    </div>
+
+    <details id="tocDetails" class="toc-details">
+      <summary class="toc-summary">
+        <span class="toc-summary-left">
+          <span class="toc-chevron" aria-hidden="true">▸</span>
+          <span>マップ目次</span>
+          <span id="tocCount" class="count-badge">0</span>
+        </span>
+        <span class="toc-summary-hint">タップで開閉</span>
+      </summary>
+      <nav id="toc" class="toc" aria-label="マップ目次"></nav>
+    </details>
+    <main id="content"></main>
+  </div>
+  <button id="scrollTopBtn" class="scroll-top-btn" type="button" aria-label="ページ上部へ戻る">↑ 上へ</button>
+
+  <script>
+    const DIRECTION_ORDER = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+    const TYPE_ORDER = ["LT", "MT", "HT", "TD", "SPG"];
+    const TANK_TYPE_ORDER = ["HT", "MT", "LT", "TD", "SPG"];
+    const TIER_ROMAN = {
+      1: "I", 2: "II", 3: "III", 4: "IV", 5: "V",
+      6: "VI", 7: "VII", 8: "VIII", 9: "IX", 10: "X", 11: "XI",
+    };
+    const MAP_META = {"Live Oaks": {"ja": "ライブオーク", "size": "1000x1000", "spawns": {"A": {"direction": "SW", "label": "南西スタート"}, "B": {"direction": "NE", "label": "北東スタート"}}}};
+    const RECORDS = [{"game_id": "wot", "vod_id": "2949653063", "video_id": "MwEq9ufrDqE", "title": "youhey_k 【JP/ASIA】ランダム戦 (2026-12-05)", "player": "youhey_k", "player_display": "youhey_k", "player_url": "", "player_badge": "", "stream_date": "2026-12-05", "map": "Live Oaks", "map_slug": "live-oaks", "map_ja": "ライブオーク", "map_label": "ライブオーク（Live Oaks）", "tank": "Kolczatka", "tank_slug": "kolczatka", "tier": 9, "tier_roman": "IX", "tank_type": "TD", "start_sec": 9360, "start_hms": "02:36:00", "jump_url": "https://www.youtube.com/watch?v=MwEq9ufrDqE&t=9360", "source": "youtube", "yt_source": "archive", "spawn": "A", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "中央", "route_reposition": "", "uploaded_at": "2026-12-29T22:11:45"}, {"game_id": "wot", "vod_id": "2955986509", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】おはようございます【全LT3優等達成まで79/82】 (2026-12-12)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-12", "map": "Live Oaks", "map_slug": "live-oaks", "map_ja": "ライブオーク", "map_label": "ライブオーク（Live Oaks）", "tank": "Kolczatka", "tank_slug": "kolczatka", "tier": 9, "tier_roman": "IX", "tank_type": "TD", "start_sec": 2289, "start_hms": "00:38:09", "jump_url": "https://www.twitch.tv/videos/2955986509?t=0h38m09s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "南東", "route_reposition": "", "uploaded_at": "2026-12-31T00:19:56"}, {"game_id": "wot", "vod_id": "2955986509", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】おはようございます【全LT3優等達成まで79/82】 (2026-12-12)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-12", "map": "Live Oaks", "map_slug": "live-oaks", "map_ja": "ライブオーク", "map_label": "ライブオーク（Live Oaks）", "tank": "Kolczatka", "tank_slug": "kolczatka", "tier": 9, "tier_roman": "IX", "tank_type": "TD", "start_sec": 9146, "start_hms": "02:32:26", "jump_url": "https://www.twitch.tv/videos/2955986509?t=2h32m26s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "南東", "route_reposition": "", "uploaded_at": "2026-12-31T00:19:56"}, {"game_id": "wot", "vod_id": "2956513405", "video_id": "", "title": "ぽんすきー ウィンターレイド ランダム戦 ちる (2026-12-12)", "player": "ぽんすきー", "player_display": "ぽんすきー", "player_url": "", "player_badge": "", "stream_date": "2026-12-12", "map": "Live Oaks", "map_slug": "live-oaks", "map_ja": "ライブオーク", "map_label": "ライブオーク（Live Oaks）", "tank": "Dream Chaser", "tank_slug": "dream-chaser", "tier": 8, "tier_roman": "VIII", "tank_type": "TD", "start_sec": 7898, "start_hms": "02:11:38", "jump_url": "https://www.twitch.tv/videos/2956513405?t=2h11m38s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北西", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:05"}, {"game_id": "wot", "vod_id": "2951937488", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】Kolczatka が面白すぎる【全LT3優等達成まで79/82】 (2026-12-07)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-07", "map": "Live Oaks", "map_slug": "live-oaks", "map_ja": "ライブオーク", "map_label": "ライブオーク（Live Oaks）", "tank": "Kolczatka", "tank_slug": "kolczatka", "tier": 9, "tier_roman": "IX", "tank_type": "TD", "start_sec": 7721, "start_hms": "02:08:41", "jump_url": "https://www.twitch.tv/videos/2951937488?t=2h08m41s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北西", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2950530530", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】少しだけBOX車両を楽しむ 【全LT3優等達成まで79/82】 (2026-12-06)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-06", "map": "Live Oaks", "map_slug": "live-oaks", "map_ja": "ライブオーク", "map_label": "ライブオーク（Live Oaks）", "tank": "AMX 29 Bélier", "tank_slug": "amx-29-belier", "tier": 10, "tier_roman": "X", "tank_type": "MT", "start_sec": 306, "start_hms": "00:05:06", "jump_url": "https://www.twitch.tv/videos/2950530530?t=0h05m06s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北西", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2950717547", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】気ままに戦車 【全LT3優等達成まで79/82】 @teppei_game (2026-12-06)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-06", "map": "Live Oaks", "map_slug": "live-oaks", "map_ja": "ライブオーク", "map_label": "ライブオーク（Live Oaks）", "tank": "Kolczatka", "tank_slug": "kolczatka", "tier": 9, "tier_roman": "IX", "tank_type": "TD", "start_sec": 4524, "start_hms": "01:15:24", "jump_url": "https://www.twitch.tv/videos/2950717547?t=1h15m24s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北西", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2949617063", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】気ままに戦車🟣🟢🐰 【全LT3優等達成まで79/82】 @yomogi_00 @usg_00 (2026-12-05)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-05", "map": "Live Oaks", "map_slug": "live-oaks", "map_ja": "ライブオーク", "map_label": "ライブオーク（Live Oaks）", "tank": "AMX 29 Bélier", "tank_slug": "amx-29-belier", "tier": 10, "tier_roman": "X", "tank_type": "MT", "start_sec": 3395, "start_hms": "00:56:35", "jump_url": "https://www.twitch.tv/videos/2949617063?t=0h56m35s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北西", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2949811619", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】気ままに夜の部 【全LT3優等達成まで79/82】 (2026-12-05)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-05", "map": "Live Oaks", "map_slug": "live-oaks", "map_ja": "ライブオーク", "map_label": "ライブオーク（Live Oaks）", "tank": "HWK 40", "tank_slug": "hwk-40", "tier": 9, "tier_roman": "IX", "tank_type": "HT", "start_sec": 10059, "start_hms": "02:47:39", "jump_url": "https://www.twitch.tv/videos/2949811619?t=2h47m39s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "南東", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2948054012", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】BOX車両に乗ってみよう (2026-12-04)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-04", "map": "Live Oaks", "map_slug": "live-oaks", "map_ja": "ライブオーク", "map_label": "ライブオーク（Live Oaks）", "tank": "AMX 29 Bélier", "tank_slug": "amx-29-belier", "tier": 10, "tier_roman": "X", "tank_type": "MT", "start_sec": 11990, "start_hms": "03:19:50", "jump_url": "https://www.twitch.tv/videos/2948054012?t=3h19m50s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "南東", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2947126116", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】１２月がやってきた (2026-12-03)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-12-03", "map": "Live Oaks", "map_slug": "live-oaks", "map_ja": "ライブオーク", "map_label": "ライブオーク（Live Oaks）", "tank": "AHT-7", "tank_slug": "aht-7", "tier": 10, "tier_roman": "X", "tank_type": "TD", "start_sec": 1464, "start_hms": "00:24:24", "jump_url": "https://www.twitch.tv/videos/2947126116?t=0h24m24s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "南東", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2944159665", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】お久しぶり戦車 (2026-11-29)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-11-29", "map": "Live Oaks", "map_slug": "live-oaks", "map_ja": "ライブオーク", "map_label": "ライブオーク（Live Oaks）", "tank": "Object 140", "tank_slug": "object-140", "tier": 10, "tier_roman": "X", "tank_type": "MT", "start_sec": 2557, "start_hms": "00:42:37", "jump_url": "https://www.twitch.tv/videos/2944159665?t=0h42m37s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北西", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2935490190", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】うまく立ち回りたい日々 (2026-11-21)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-11-21", "map": "Live Oaks", "map_slug": "live-oaks", "map_ja": "ライブオーク", "map_label": "ライブオーク（Live Oaks）", "tank": "Pz.Kpfw. 55", "tank_slug": "pz-kpfw-55", "tier": 8, "tier_roman": "VIII", "tank_type": "HT", "start_sec": 3308, "start_hms": "00:55:08", "jump_url": "https://www.twitch.tv/videos/2935490190?t=0h55m08s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北西", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2935490190", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】うまく立ち回りたい日々 (2026-11-21)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-11-21", "map": "Live Oaks", "map_slug": "live-oaks", "map_ja": "ライブオーク", "map_label": "ライブオーク（Live Oaks）", "tank": "63TP Rycerski", "tank_slug": "63tp-rycerski", "tier": 9, "tier_roman": "IX", "tank_type": "HT", "start_sec": 10798, "start_hms": "02:59:58", "jump_url": "https://www.twitch.tv/videos/2935490190?t=2h59m58s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "南東", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2933013764", "video_id": "", "title": "ゆきぶね 𓂐𓂑𓂒𓂓𓂔𓂕𓂖𓂗𓂘𓂙𓂚𓂛 (2026-11-19)", "player": "ゆきぶね", "player_display": "ゆきぶね", "player_url": "", "player_badge": "", "stream_date": "2026-11-19", "map": "Live Oaks", "map_slug": "live-oaks", "map_ja": "ライブオーク", "map_label": "ライブオーク（Live Oaks）", "tank": "Sturer Emil", "tank_slug": "sturer-emil", "tier": 7, "tier_roman": "VII", "tank_type": "TD", "start_sec": 1087, "start_hms": "00:18:07", "jump_url": "https://www.twitch.tv/videos/2933013764?t=0h18m07s", "source": "twitch", "yt_source": "", "spawn": "B", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "北西", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2929356530", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】まったり戦車 @usg_00 (2026-11-15)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-11-15", "map": "Live Oaks", "map_slug": "live-oaks", "map_ja": "ライブオーク", "map_label": "ライブオーク（Live Oaks）", "tank": "Jezevec", "tank_slug": "jezevec", "tier": 9, "tier_roman": "IX", "tank_type": "MT", "start_sec": 5866, "start_hms": "01:37:46", "jump_url": "https://www.twitch.tv/videos/2929356530?t=1h37m46s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "南東", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2928277225", "video_id": "", "title": "purple67a Drops🚩【WG公認CC】まったり戦車 @manafromhell (2026-11-14)", "player": "purple67a", "player_display": "purple67a", "player_url": "", "player_badge": "", "stream_date": "2026-11-14", "map": "Live Oaks", "map_slug": "live-oaks", "map_ja": "ライブオーク", "map_label": "ライブオーク（Live Oaks）", "tank": "Vz. 62 Jasan", "tank_slug": "vz-62-jasan", "tier": 9, "tier_roman": "IX", "tank_type": "MT", "start_sec": 13283, "start_hms": "03:41:23", "jump_url": "https://www.twitch.tv/videos/2928277225?t=3h41m23s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "南東", "route_reposition": "", "uploaded_at": "2026-12-31T12:52:06"}, {"game_id": "wot", "vod_id": "2962002788", "video_id": "syrvAN82bcY", "title": "ゆきぶね 無料配布戦車Troningg乗ってみる (2026-12-18)", "player": "ゆきぶね", "player_display": "ゆきぶね", "player_url": "", "player_badge": "", "stream_date": "2026-12-18", "map": "Live Oaks", "map_slug": "live-oaks", "map_ja": "ライブオーク", "map_label": "ライブオーク（Live Oaks）", "tank": "Tornrigg", "tank_slug": "tornrigg", "tier": 9, "tier_roman": "IX", "tank_type": "MT", "start_sec": 2308, "start_hms": "00:38:28", "jump_url": "https://www.youtube.com/watch?v=syrvAN82bcY&t=2308", "source": "youtube", "yt_source": "archive", "spawn": "A", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "北西", "route_reposition": "", "uploaded_at": "2026-12-31T13:03:02"}, {"game_id": "wot", "vod_id": "2948741548", "video_id": "p0uoRg5FObE", "title": "ゆきぶね WoTホリデー作戦2027！しばらくやったらガチャ！ (2026-12-04)", "player": "ゆきぶね", "player_display": "ゆきぶね", "player_url": "", "player_badge": "", "stream_date": "2026-12-04", "map": "Live Oaks", "map_slug": "live-oaks", "map_ja": "ライブオーク", "map_label": "ライブオーク（Live Oaks）", "tank": "FV4602 Victorious", "tank_slug": "fv4602-victorious", "tier": 10, "tier_roman": "X", "tank_type": "HT", "start_sec": 12931, "start_hms": "03:35:31", "jump_url": "https://www.youtube.com/watch?v=p0uoRg5FObE&t=12931", "source": "youtube", "yt_source": "archive", "spawn": "B", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "南東", "route_reposition": "", "uploaded_at": "2026-12-31T13:22:12"}, {"game_id": "wot", "vod_id": "2944207163", "video_id": "6Fp4TwOw_qs", "title": "ゆきぶね 激レアお絵描き配信 (2026-11-29)", "player": "ゆきぶね", "player_display": "ゆきぶね", "player_url": "", "player_badge": "", "stream_date": "2026-11-29", "map": "Live Oaks", "map_slug": "live-oaks", "map_ja": "ライブオーク", "map_label": "ライブオーク（Live Oaks）", "tank": "IS-4", "tank_slug": "is-4", "tier": 10, "tier_roman": "X", "tank_type": "HT", "start_sec": 7762, "start_hms": "02:09:22", "jump_url": "https://www.youtube.com/watch?v=6Fp4TwOw_qs&t=7762", "source": "youtube", "yt_source": "archive", "spawn": "B", "spawn_direction": "NE", "spawn_dir": "NE", "spawn_label": "北東スタート", "route": "南東", "route_reposition": "", "uploaded_at": "2026-12-31T16:41:36"}, {"game_id": "wot", "vod_id": "2956496136", "video_id": "", "title": "sambar_nori 炊かないキレない怒らないホリデー作戦配信 (2026-12-12)", "player": "sambar_nori", "player_display": "sambar_nori", "player_url": "", "player_badge": "", "stream_date": "2026-12-12", "map": "Live Oaks", "map_slug": "live-oaks", "map_ja": "ライブオーク", "map_label": "ライブオーク（Live Oaks）", "tank": "Donnola", "tank_slug": "donnola", "tier": 9, "tier_roman": "IX", "tank_type": "LT", "start_sec": 128, "start_hms": "00:02:08", "jump_url": "https://www.twitch.tv/videos/2956496136?t=0h02m08s", "source": "twitch", "yt_source": "", "spawn": "A", "spawn_direction": "SW", "spawn_dir": "SW", "spawn_label": "南西スタート", "route": "南東", "route_reposition": "", "uploaded_at": "2026-12-31T16:57:13"}];
+    const PAGE_MODE = {"mode": "map", "autoExpand": true, "splitPages": true, "basePath": "../../"};
+
+    const activeTabByMap = {};
+    const openMapKeys = new Set();
+    const showDetailsMapKeys = new Set();
+    const selectedTiers = new Set();
+    const selectedTypes = new Set();
+    const selectedTanks = new Set();
+    let tankMenuOpen = false;
+
+    const searchInput = document.getElementById("searchInput");
+    const playerSelect = document.getElementById("playerSelect");
+    const tierFiltersEl = document.getElementById("tierFilters");
+    const typeFiltersEl = document.getElementById("typeFilters");
+    const tankDropdown = document.getElementById("tankDropdown");
+    const tankFilterBtn = document.getElementById("tankFilterBtn");
+    const tankFilterLabel = document.getElementById("tankFilterLabel");
+    const tankFilterMenu = document.getElementById("tankFilterMenu");
+    const tankSearchInput = document.getElementById("tankSearchInput");
+    const tankMenuMeta = document.getElementById("tankMenuMeta");
+    const tankClearBtn = document.getElementById("tankClearBtn");
+    const tankOptionList = document.getElementById("tankOptionList");
+    const selectedTanksBar = document.getElementById("selectedTanksBar");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+    const sortSelect = document.getElementById("sortSelect");
+    const summaryText = document.getElementById("summaryText");
+    const tocDetails = document.getElementById("tocDetails");
+    const tocCount = document.getElementById("tocCount");
+    const tocEl = document.getElementById("toc");
+    const contentEl = document.getElementById("content");
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+    if (window.innerWidth > 640) {
+      tocDetails.open = true;
+    }
+
+    function syncStickyHeights(detailsEl) {
+      const sum = detailsEl.querySelector(":scope > summary");
+      if (sum) {
+        const h = Math.floor(sum.getBoundingClientRect().height);
+        if (h > 0) detailsEl.style.setProperty("--map-summary-h", `${h}px`);
+      }
+      detailsEl.querySelectorAll(".tab-panel").forEach(panel => {
+        const bar = panel.querySelector(":scope > .tab-bar");
+        if (!bar) return;
+        const h = Math.floor(bar.getBoundingClientRect().height);
+        if (h > 0) panel.style.setProperty("--subhead-h", `${h}px`);
+      });
+    }
+
+    const stickyResizeObserver = typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(entries => {
+          for (const entry of entries) {
+            const detailsEl = entry.target.closest("details.map-card");
+            if (detailsEl) syncStickyHeights(detailsEl);
+          }
+        })
+      : null;
+
+    window.addEventListener("resize", () => {
+      document.querySelectorAll("details.map-card[open]").forEach(syncStickyHeights);
+    }, { passive: true });
+
+    function updateScrollTopBtn() {
+      scrollTopBtn.classList.toggle("visible", window.scrollY > 360);
+    }
+    window.addEventListener("scroll", updateScrollTopBtn, { passive: true });
+    scrollTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    function getOrderedSpawns(mapName) {
+      const meta = MAP_META[mapName];
+      if (!meta || !meta.spawns) return [];
+      return [meta.spawns.A, meta.spawns.B].sort(
+        (a, b) => DIRECTION_ORDER.indexOf(a.direction) - DIRECTION_ORDER.indexOf(b.direction)
+      );
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getAvailableTanks() {
+      const player = playerSelect.value;
+      const byTank = new Map();
+      for (const r of RECORDS) {
+        if (!r.tank) continue;
+        if (player && r.player !== player) continue;
+        if (selectedTiers.size > 0 && (r.tier === null || r.tier === undefined || !selectedTiers.has(String(r.tier)))) continue;
+        if (selectedTypes.size > 0 && (!r.tank_type || !selectedTypes.has(r.tank_type))) continue;
+        let info = byTank.get(r.tank);
+        if (!info) {
+          info = {
+            name: r.tank,
+            tier: r.tier,
+            tier_roman: r.tier_roman || (r.tier != null ? String(r.tier) : ""),
+            tank_type: r.tank_type || "",
+            count: 0,
+          };
+          byTank.set(r.tank, info);
+        } else {
+          if (info.tier == null && r.tier != null) {
+            info.tier = r.tier;
+            info.tier_roman = r.tier_roman || String(r.tier);
+          }
+          if (!info.tank_type && r.tank_type) {
+            info.tank_type = r.tank_type;
+          }
+        }
+        info.count += 1;
+      }
+      return [...byTank.values()].sort((a, b) => {
+        const tierA = a.tier != null ? Number(a.tier) : -1;
+        const tierB = b.tier != null ? Number(b.tier) : -1;
+        if (tierA !== tierB) return tierB - tierA;
+        const typeA = TANK_TYPE_ORDER.indexOf(a.tank_type);
+        const typeB = TANK_TYPE_ORDER.indexOf(b.tank_type);
+        const ordA = typeA >= 0 ? typeA : 99;
+        const ordB = typeB >= 0 ? typeB : 99;
+        if (ordA !== ordB) return ordA - ordB;
+        return a.name.localeCompare(b.name, "en", { sensitivity: "base" });
+      });
+    }
+
+    function syncTankFilterState(rebuildList = true) {
+      const available = getAvailableTanks();
+      const validNames = new Set(available.map(t => t.name));
+      for (const name of [...selectedTanks]) {
+        if (!validNames.has(name)) selectedTanks.delete(name);
+      }
+
+      const selList = available.filter(t => selectedTanks.has(t.name)).map(t => t.name);
+      if (selList.length === 0) {
+        tankFilterLabel.textContent = available.length > 0 ? `全車両 (${available.length})` : "車両なし";
+      } else if (selList.length === 1) {
+        tankFilterLabel.textContent = selList[0];
+      } else if (selList.length === 2) {
+        tankFilterLabel.textContent = `${selList[0]}, ${selList[1]}`;
+      } else {
+        tankFilterLabel.textContent = `車両: ${selList.length}両選択`;
+      }
+      tankFilterBtn.classList.toggle("has-selection", selList.length > 0);
+      tankFilterBtn.disabled = available.length === 0;
+      if (available.length === 0 && tankMenuOpen) {
+        setTankMenuOpen(false);
+      }
+
+      selectedTanksBar.innerHTML = "";
+      if (selList.length > 0) {
+        const lbl = document.createElement("span");
+        lbl.className = "filter-group-label";
+        lbl.textContent = "車両";
+        selectedTanksBar.appendChild(lbl);
+        selList.forEach(name => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "selected-tank-chip";
+          chip.innerHTML = `<span>${escapeHtml(name)}</span><span class="chip-x" aria-hidden="true">×</span>`;
+          chip.setAttribute("aria-label", `${name} の選択を解除`);
+          chip.addEventListener("click", () => {
+            selectedTanks.delete(name);
+            syncTankFilterState();
+            render();
+          });
+          selectedTanksBar.appendChild(chip);
+        });
+        selectedTanksBar.hidden = false;
+      } else {
+        selectedTanksBar.hidden = true;
+      }
+
+      if (tankMenuOpen) {
+        if (rebuildList) {
+          renderTankOptions(available);
+        } else {
+          tankMenuMeta.textContent = selectedTanks.size > 0
+            ? `対象: ${available.length}両 / 選択中: ${selectedTanks.size}両`
+            : `対象: ${available.length}両`;
+          tankClearBtn.disabled = selectedTanks.size === 0;
+        }
+      }
+    }
+
+    function renderTankOptions(availableOpt) {
+      const available = availableOpt || getAvailableTanks();
+      const q = tankSearchInput.value.trim().toLowerCase();
+      const shown = q
+        ? available.filter(t => t.name.toLowerCase().includes(q))
+        : available;
+
+      tankMenuMeta.textContent = selectedTanks.size > 0
+        ? `対象: ${available.length}両 / 選択中: ${selectedTanks.size}両`
+        : `対象: ${available.length}両`;
+      tankClearBtn.disabled = selectedTanks.size === 0;
+
+      const prevScrollTop = tankOptionList.scrollTop;
+      tankOptionList.innerHTML = "";
+      if (shown.length === 0) {
+        tankOptionList.innerHTML = '<div class="tank-menu-empty">該当する車両がありません</div>';
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      shown.forEach(t => {
+        const label = document.createElement("label");
+        label.className = "tank-option";
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.value = t.name;
+        cb.checked = selectedTanks.has(t.name);
+        cb.addEventListener("change", () => {
+          if (cb.checked) selectedTanks.add(t.name);
+          else selectedTanks.delete(t.name);
+          syncTankFilterState(false);
+          render();
+        });
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "tank-option-name";
+        nameSpan.textContent = t.name;
+
+        const metaBits = [];
+        if (t.tier_roman) metaBits.push(t.tier_roman);
+        if (t.tank_type) metaBits.push(t.tank_type);
+        const metaSpan = document.createElement("span");
+        metaSpan.className = "tank-option-meta";
+        metaSpan.textContent = metaBits.length > 0 ? `${metaBits.join(" · ")} (${t.count})` : `(${t.count})`;
+
+        label.appendChild(cb);
+        label.appendChild(nameSpan);
+        label.appendChild(metaSpan);
+        frag.appendChild(label);
+      });
+      tankOptionList.appendChild(frag);
+      tankOptionList.scrollTop = prevScrollTop;
+    }
+
+    function setTankMenuOpen(open) {
+      tankMenuOpen = open;
+      tankDropdown.classList.toggle("open", open);
+      tankFilterBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      tankFilterMenu.hidden = !open;
+      if (open) {
+        renderTankOptions();
+        tankSearchInput.focus();
+      }
+    }
+
+    function updateFilterButtonsState() {
+      tierFiltersEl.querySelectorAll(".filter-pill").forEach(btn => {
+        const active = selectedTiers.has(btn.dataset.value);
+        btn.classList.toggle("active-tier", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      typeFiltersEl.querySelectorAll(".filter-pill").forEach(btn => {
+        const active = selectedTypes.has(btn.dataset.value);
+        btn.classList.toggle("active-type", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      const hasAnyFilter = Boolean(
+        searchInput.value.trim() ||
+        playerSelect.value ||
+        selectedTiers.size > 0 ||
+        selectedTypes.size > 0 ||
+        selectedTanks.size > 0
+      );
+      resetFiltersBtn.hidden = !hasAnyFilter;
+    }
+
+    function populateFilters() {
+      const players = [...new Set(RECORDS.map(r => r.player).filter(Boolean))].sort();
+      players.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p;
+        opt.textContent = p;
+        playerSelect.appendChild(opt);
+      });
+
+      const tierSet = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+      RECORDS.forEach(r => {
+        if (r.tier !== null && r.tier !== undefined) {
+          const n = Number(r.tier);
+          if (Number.isFinite(n) && n > 10) tierSet.add(n);
+        }
+      });
+      const tiers = [...tierSet].sort((a, b) => a - b);
+      tiers.forEach(t => {
+        const sample = RECORDS.find(r => r.tier === t);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-pill";
+        btn.dataset.value = String(t);
+        btn.setAttribute("aria-pressed", "false");
+        btn.textContent = (sample && sample.tier_roman) || TIER_ROMAN[t] || String(t);
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.value;
+          if (selectedTiers.has(val)) selectedTiers.delete(val);
+          else selectedTiers.add(val);
+          syncTankFilterState();
+          render();
+        });
+        tierFiltersEl.appendChild(btn);
+      });
+
+      const types = [...new Set(RECORDS.map(r => r.tank_type).filter(Boolean))]
+        .sort((a, b) => (TYPE_ORDER.indexOf(a) + 1 || 99) - (TYPE_ORDER.indexOf(b) + 1 || 99));
+      types.forEach(tp => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-pill";
+        btn.dataset.value = tp;
+        btn.setAttribute("aria-pressed", "false");
+        btn.textContent = tp;
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.value;
+          if (selectedTypes.has(val)) selectedTypes.delete(val);
+          else selectedTypes.add(val);
+          syncTankFilterState();
+          render();
+        });
+        typeFiltersEl.appendChild(btn);
+      });
+
+      syncTankFilterState();
+    }
+
+    let ytApiPromise = null;
+    let ytPlayerSeq = 0;
+
+    function loadYouTubeIframeApi() {
+      if (window.YT && typeof window.YT.Player === "function") {
+        return Promise.resolve(window.YT);
+      }
+      if (ytApiPromise) return ytApiPromise;
+      ytApiPromise = new Promise((resolve, reject) => {
+        const prevReady = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => {
+          if (typeof prevReady === "function") prevReady();
+          resolve(window.YT);
+        };
+        const script = document.createElement("script");
+        script.src = "https://www.youtube.com/iframe_api";
+        script.async = true;
+        script.onerror = () => {
+          ytApiPromise = null;
+          reject(new Error("YouTube IFrame API failed to load"));
+        };
+        document.head.appendChild(script);
+      });
+      return ytApiPromise;
+    }
+
+    function applyInitialPlaybackPrefs(player) {
+      try {
+        if (typeof player.getAvailablePlaybackRates === "function") {
+          const rates = player.getAvailablePlaybackRates();
+          if (Array.isArray(rates) && rates.includes(2)) {
+            player.setPlaybackRate(2);
+          } else if (typeof player.setPlaybackRate === "function") {
+            player.setPlaybackRate(2);
+          }
+        } else if (typeof player.setPlaybackRate === "function") {
+          player.setPlaybackRate(2);
+        }
+      } catch (_) {}
+
+      // Best-effort quality hint: YouTube may ignore this depending on player policy.
+      try {
+        const levels = typeof player.getAvailableQualityLevels === "function"
+          ? player.getAvailableQualityLevels()
+          : [];
+        const preferred = Array.isArray(levels) && levels.length > 0
+          ? (levels.includes("large") ? "large" : (levels.includes("hd720") ? "hd720" : null))
+          : "large";
+        if (preferred && typeof player.setPlaybackQuality === "function") {
+          player.setPlaybackQuality(preferred);
+        }
+        if (typeof player.setPlaybackQualityRange === "function") {
+          player.setPlaybackQualityRange(preferred || "large", "hd720");
+        }
+      } catch (_) {}
+    }
+
+    function toggleEmbed(btn, videoId, startSec, startHms = "", title = "") {
+      const item = btn.closest(".match-item");
+      const existing = item.querySelector(".embed-box");
+      if (existing) {
+        if (existing._ytPlayer && typeof existing._ytPlayer.destroy === "function") {
+          try { existing._ytPlayer.destroy(); } catch (_) {}
+        }
+        existing.remove();
+        btn.textContent = "▶ ここで再生";
+        btn.classList.remove("is-open");
+        return;
+      }
+      const box = document.createElement("div");
+      box.className = "embed-box";
+      if (startHms || title) {
+        const meta = document.createElement("div");
+        meta.className = "embed-meta";
+        if (startHms) {
+          const ts = document.createElement("span");
+          ts.className = "embed-meta-time";
+          ts.textContent = startHms;
+          meta.appendChild(ts);
+        }
+        if (title) {
+          const tt = document.createElement("span");
+          tt.textContent = title;
+          meta.appendChild(tt);
+        }
+        box.appendChild(meta);
+      }
+      const wrap = document.createElement("div");
+      wrap.className = "embed-frame-wrap";
+      const iframe = document.createElement("iframe");
+      const iframeId = `yt-player-${++ytPlayerSeq}`;
+      iframe.id = iframeId;
+      const params = new URLSearchParams({
+        start: String(Number(startSec) || 0),
+        autoplay: "1",
+        enablejsapi: "1",
+      });
+      if (location.protocol === "http:" || location.protocol === "https:") {
+        params.set("origin", location.origin);
+      }
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?${params.toString()}`;
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      iframe.loading = "lazy";
+      wrap.appendChild(iframe);
+      box.appendChild(wrap);
+      item.appendChild(box);
+      btn.textContent = "✕ 閉じる";
+      btn.classList.add("is-open");
+
+      loadYouTubeIframeApi()
+        .then(YT => {
+          if (!box.isConnected) return;
+          let applied = false;
+          const player = new YT.Player(iframe, {
+            events: {
+              onReady: ev => {
+                applyInitialPlaybackPrefs(ev.target);
+              },
+              onStateChange: ev => {
+                if (!applied && ev.data === YT.PlayerState.PLAYING) {
+                  applied = true;
+                  applyInitialPlaybackPrefs(ev.target);
+                }
+              },
+            },
+          });
+          box._ytPlayer = player;
+        })
+        .catch(() => {});
+    }
+
+    function isDesktopBrowser() {
+      const coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+      const mobileUa = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
+      return !coarse && !mobileUa && window.innerWidth > 640;
+    }
+
+    function openExternalVideoWindow(ev, url) {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+      if (!isDesktopBrowser()) return;
+      ev.preventDefault();
+      const availW = (window.screen && window.screen.availWidth) || 1280;
+      const availH = (window.screen && window.screen.availHeight) || 800;
+      const w = Math.min(1280, Math.max(800, Math.round(availW * 0.72)));
+      const h = Math.min(820, Math.max(540, Math.round(availH * 0.78)));
+      const left = Math.max(0, Math.round((availW - w) / 2));
+      const top = Math.max(0, Math.round((availH - h) / 2));
+      const features = `popup=yes,width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes`;
+      const win = window.open(url, "_blank", features);
+      if (win) {
+        try { win.opener = null; } catch (_) {}
+        try { win.focus(); } catch (_) {}
+      } else {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function buildMatchItem(m, showDirBadge, dirClass, showRouteBadge = false) {
+      const rowWrap = document.createElement("div");
+      rowWrap.className = "match-item";
+      rowWrap.title = [m.start_hms, m.title].filter(Boolean).join(" | ");
+
+      const row = document.createElement("div");
+      row.className = "match-row";
+
+      if (showDirBadge) {
+        const bDir = document.createElement("span");
+        bDir.className = `badge ${dirClass}`;
+        bDir.textContent = m.spawn_label || "未判定";
+        row.appendChild(bDir);
+      }
+
+      if (showRouteBadge && m.route) {
+        const bRoute = document.createElement("span");
+        bRoute.className = "badge badge-route";
+        bRoute.textContent = `↳ ${m.route}`;
+        row.appendChild(bRoute);
+      }
+
+      if (m.tier_roman) {
+        const bTier = document.createElement("span");
+        bTier.className = "badge badge-tier";
+        bTier.textContent = `Tier ${m.tier_roman}`;
+        row.appendChild(bTier);
+      }
+      if (m.tank_type) {
+        const bType = document.createElement("span");
+        bType.className = "badge badge-type";
+        bType.textContent = m.tank_type;
+        row.appendChild(bType);
+      }
+      if (m.tank) {
+        const bTank = document.createElement("span");
+        bTank.className = "badge badge-tank";
+        bTank.textContent = m.tank;
+        row.appendChild(bTank);
+      }
+      if (m.route_reposition) {
+        const bRepo = document.createElement("span");
+        bRepo.className = "badge badge-repo";
+        bRepo.textContent = `→ ${m.route_reposition}`;
+        row.appendChild(bRepo);
+      }
+
+      const bPlayer = document.createElement("span");
+      bPlayer.className = "badge badge-player";
+      bPlayer.textContent = m.player;
+      row.appendChild(bPlayer);
+
+      if (m.stream_date) {
+        const dSpan = document.createElement("span");
+        dSpan.className = "match-date";
+        dSpan.textContent = m.stream_date;
+        row.appendChild(dSpan);
+      }
+
+      const actions = document.createElement("div");
+      actions.className = "match-actions";
+      if (m.source === "twitch" || !m.video_id) {
+        const twitchBtn = document.createElement("a");
+        twitchBtn.className = "btn-twitch";
+        twitchBtn.href = m.jump_url;
+        twitchBtn.target = "_blank";
+        twitchBtn.rel = "noopener noreferrer";
+        twitchBtn.textContent = "Twitch ↗";
+        twitchBtn.addEventListener("click", ev => openExternalVideoWindow(ev, m.jump_url));
+        actions.appendChild(twitchBtn);
+      } else {
+        const embedBtn = document.createElement("button");
+        embedBtn.className = "btn btn-embed";
+        embedBtn.type = "button";
+        embedBtn.textContent = "▶ ここで再生";
+        embedBtn.addEventListener("click", () => toggleEmbed(embedBtn, m.video_id, m.start_sec, m.start_hms, m.title));
+        actions.appendChild(embedBtn);
+
+        const ytBtn = document.createElement("a");
+        ytBtn.className = "btn-youtube";
+        ytBtn.href = m.jump_url;
+        ytBtn.target = "_blank";
+        ytBtn.rel = "noopener noreferrer";
+        ytBtn.textContent = "YouTube ↗";
+        ytBtn.addEventListener("click", ev => openExternalVideoWindow(ev, m.jump_url));
+        actions.appendChild(ytBtn);
+      }
+      row.appendChild(actions);
+
+      rowWrap.appendChild(row);
+
+      const detail = document.createElement("div");
+      detail.className = "match-detail";
+      const timeSpan = document.createElement("span");
+      timeSpan.className = "match-detail-time";
+      timeSpan.textContent = m.start_hms;
+      detail.appendChild(timeSpan);
+
+      const titleSpan = document.createElement("span");
+      titleSpan.className = "match-detail-title";
+      titleSpan.textContent = m.title;
+      detail.appendChild(titleSpan);
+      rowWrap.appendChild(detail);
+
+      return rowWrap;
+    }
+
+    function render() {
+      updateFilterButtonsState();
+      const q = searchInput.value.trim().toLowerCase();
+      const player = playerSelect.value;
+      const order = sortSelect.value;
+
+      const filtered = RECORDS.filter(r => {
+        if (player && r.player !== player) return false;
+        if (selectedTiers.size > 0 && (r.tier === null || r.tier === undefined || !selectedTiers.has(String(r.tier)))) return false;
+        if (selectedTypes.size > 0 && (!r.tank_type || !selectedTypes.has(r.tank_type))) return false;
+        if (selectedTanks.size > 0 && (!r.tank || !selectedTanks.has(r.tank))) return false;
+        if (q) {
+          const hay = [r.map, r.map_ja, r.spawn_label, r.route, r.route_reposition, r.tank, r.tier_roman, r.tank_type, r.title, r.player, r.stream_date]
+            .join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        const ka = `${a.stream_date || ""}_${String(a.start_sec).padStart(6, "0")}`;
+        const kb = `${b.stream_date || ""}_${String(b.start_sec).padStart(6, "0")}`;
+        return order === "asc" ? ka.localeCompare(kb) : kb.localeCompare(ka);
+      });
+
+      const grouped = new Map();
+      for (const r of filtered) {
+        if (!grouped.has(r.map)) grouped.set(r.map, []);
+        grouped.get(r.map).push(r);
+      }
+
+      const mapKeys = [...grouped.keys()].sort((a, b) => {
+        const jaA = grouped.get(a)[0].map_ja || a;
+        const jaB = grouped.get(b)[0].map_ja || b;
+        return jaA.localeCompare(jaB, "ja");
+      });
+
+      const cntU = filtered.filter(r => !r.spawn_dir || r.spawn_dir === "unknown").length;
+      summaryText.textContent = `表示中: ${filtered.length} 試合${cntU ? `（うちスタート未判定: ${cntU}）` : ""} / ${mapKeys.length} マップ（全 ${RECORDS.length} 試合）`;
+      tocCount.textContent = String(mapKeys.length);
+      tocDetails.hidden = mapKeys.length === 0;
+      if (stickyResizeObserver) stickyResizeObserver.disconnect();
+      tocEl.innerHTML = "";
+      contentEl.innerHTML = "";
+
+      if (mapKeys.length === 0) {
+        contentEl.innerHTML = '<div class="empty">条件に一致する試合がありません。</div>';
+        return;
+      }
+
+      mapKeys.forEach((mapKey, idx) => {
+        const items = grouped.get(mapKey);
+        const first = items[0];
+        const anchorId = `map-${idx}`;
+        const [sp1, sp2] = getOrderedSpawns(mapKey);
+        const list1 = sp1 ? items.filter(m => m.spawn_dir === sp1.direction) : [];
+        const list2 = sp2 ? items.filter(m => m.spawn_dir === sp2.direction) : [];
+        const listU = items.filter(
+          m => (!sp1 || m.spawn_dir !== sp1.direction) && (!sp2 || m.spawn_dir !== sp2.direction)
+        );
+
+        const tocLink = document.createElement("a");
+        tocLink.href = `#${anchorId}`;
+        tocLink.innerHTML = `<span>${escapeHtml(first.map_ja)}</span><span class="count-badge">${items.length}</span>`;
+        tocLink.addEventListener("click", () => {
+          openMapKeys.add(mapKey);
+          const targetDetails = document.getElementById(anchorId);
+          if (targetDetails) targetDetails.open = true;
+        });
+        tocEl.appendChild(tocLink);
+
+        const details = document.createElement("details");
+        details.className = "map-card";
+        if (showDetailsMapKeys.has(mapKey)) details.classList.add("show-details");
+        details.id = anchorId;
+        details.dataset.mapKey = mapKey;
+        details.open = openMapKeys.has(mapKey) || Boolean(PAGE_MODE && PAGE_MODE.autoExpand) || mapKeys.length <= 5 || Boolean(q);
+        details.addEventListener("toggle", () => {
+          if (details.open) {
+            openMapKeys.add(mapKey);
+            syncStickyHeights(details);
+          } else {
+            openMapKeys.delete(mapKey);
+            if (details.getBoundingClientRect().top < 0) {
+              details.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
+        });
+
+        const summary = document.createElement("summary");
+        const dirParts = [];
+        if (sp1) dirParts.push(`<span class="dir-1">${escapeHtml(sp1.label)} (${list1.length})</span>`);
+        if (sp2) dirParts.push(`<span class="dir-2">${escapeHtml(sp2.label)} (${list2.length})</span>`);
+        if (listU.length) dirParts.push(`<span class="dir-u">スタート未判定 (${listU.length})</span>`);
+
+        const mapPageHref = (PAGE_MODE && PAGE_MODE.splitPages && PAGE_MODE.mode !== "map" && first.map_slug)
+          ? `${PAGE_MODE.basePath || "./"}maps/${encodeURIComponent(first.map_slug)}/`
+          : "";
+        summary.innerHTML = `
+          <div class="map-head-left">
+            <div class="map-head-title"><span class="map-chevron" aria-hidden="true">▸</span><span>${escapeHtml(first.map_ja)}</span><span class="map-en">${escapeHtml(first.map)}</span></div>
+            <div class="map-dir-summary">${dirParts.join('<span class="dir-u">/</span>')}</div>
+          </div>
+          <div class="map-head-right">
+            ${mapPageHref ? `<a class="map-page-link" href="${mapPageHref}" onclick="event.stopPropagation()">個別ページ ↗</a>` : ""}
+            <span class="count-badge">${items.length}</span>
+          </div>
+        `;
+        details.appendChild(summary);
+        if (stickyResizeObserver) stickyResizeObserver.observe(summary);
+
+        const body = document.createElement("div");
+        body.className = "map-body";
+
+        function appendRouteTreeOrList(container, list, badgeCls) {
+          const hasRoutes = list.some(m => Boolean(m.route));
+          if (hasRoutes) {
+            const routeOrder = [...new Set(list.map(m => m.route || "その他"))].sort((a, b) => {
+              if (a === "その他" && b !== "その他") return 1;
+              if (b === "その他" && a !== "その他") return -1;
+              return 0;
+            });
+            const tree = document.createElement("div");
+            tree.className = "route-tree";
+            routeOrder.forEach(rt => {
+              const rMatches = list.filter(m => (m.route || "その他") === rt);
+              const grp = document.createElement("div");
+              grp.className = "route-group";
+              grp.innerHTML = `<div class="route-group-head"><span>↳ ${escapeHtml(rt)}</span><span class="route-group-count">(${rMatches.length})</span></div>`;
+              rMatches.forEach(m => grp.appendChild(buildMatchItem(m, false, badgeCls, false)));
+              tree.appendChild(grp);
+            });
+            container.appendChild(tree);
+            return routeOrder.length;
+          }
+          const listEl = document.createElement("div");
+          listEl.className = "match-list";
+          list.forEach(m => listEl.appendChild(buildMatchItem(m, false, badgeCls, false)));
+          container.appendChild(listEl);
+          return 0;
+        }
+
+        const tabs = [];
+        if (sp1) tabs.push({ key: sp1.direction, label: sp1.label, count: list1.length, dotCls: "tab-dot-1", activeCls: "tab-dir-1" });
+        if (sp2) tabs.push({ key: sp2.direction, label: sp2.label, count: list2.length, dotCls: "tab-dot-2", activeCls: "tab-dir-2" });
+        if (listU.length || tabs.length === 0) {
+          tabs.push({ key: "unknown", label: "スタート未判定", count: listU.length, dotCls: "tab-dot-u", activeCls: "" });
+        }
+
+        const validKeys = tabs.map(t => t.key);
+        const defaultTab = (tabs.find(t => t.count > 0) || tabs[0]).key;
+        const savedTab = activeTabByMap[mapKey];
+        const savedTabObj = tabs.find(t => t.key === savedTab);
+        if (!savedTabObj || (savedTabObj.count === 0 && defaultTab !== savedTab)) {
+          activeTabByMap[mapKey] = defaultTab;
+        }
+
+        const panel = document.createElement("div");
+        panel.className = "tab-panel";
+
+        function renderTabPanel() {
+          const currentTab = validKeys.includes(activeTabByMap[mapKey]) ? activeTabByMap[mapKey] : defaultTab;
+          panel.innerHTML = "";
+
+          const tabBar = document.createElement("div");
+          tabBar.className = "tab-bar";
+          tabBar.setAttribute("role", "tablist");
+
+          tabs.forEach(tb => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.setAttribute("role", "tab");
+            btn.setAttribute("aria-selected", currentTab === tb.key ? "true" : "false");
+            btn.className = "tab-btn" + (currentTab === tb.key ? ` active ${tb.activeCls}` : "");
+            btn.innerHTML = `<span class="tab-dot ${tb.dotCls}"></span><span>${escapeHtml(tb.label)}</span><span class="tab-count">${tb.count}</span>`;
+            btn.addEventListener("click", () => {
+              if (activeTabByMap[mapKey] === tb.key) return;
+              activeTabByMap[mapKey] = tb.key;
+              renderTabPanel();
+              if (details.getBoundingClientRect().top < 0) {
+                details.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            });
+            tabBar.appendChild(btn);
+          });
+
+          const detailLabel = document.createElement("label");
+          detailLabel.className = "detail-toggle-label tab-detail-toggle";
+          detailLabel.title = "このマップの各試合の動画開始時刻と配信タイトルを表示します";
+          const detailChk = document.createElement("input");
+          detailChk.type = "checkbox";
+          detailChk.checked = showDetailsMapKeys.has(mapKey);
+          detailChk.addEventListener("change", () => {
+            if (detailChk.checked) {
+              showDetailsMapKeys.add(mapKey);
+              details.classList.add("show-details");
+            } else {
+              showDetailsMapKeys.delete(mapKey);
+              details.classList.remove("show-details");
+            }
+          });
+          const detailText = document.createElement("span");
+          detailText.textContent = "詳細表示";
+          detailLabel.appendChild(detailChk);
+          detailLabel.appendChild(detailText);
+          tabBar.appendChild(detailLabel);
+
+          panel.appendChild(tabBar);
+          if (stickyResizeObserver) stickyResizeObserver.observe(tabBar);
+
+          const visible = currentTab === "unknown"
+            ? listU
+            : (sp1 && currentTab === sp1.direction ? list1 : list2);
+
+          if (visible.length === 0) {
+            const emptyWrap = document.createElement("div");
+            emptyWrap.className = "match-list";
+            emptyWrap.innerHTML = '<div class="empty">このスタート方角の試合はまだありません。</div>';
+            panel.appendChild(emptyWrap);
+          } else {
+            let bCls = "badge-dir-u";
+            if (sp1 && currentTab === sp1.direction) bCls = "badge-dir-1";
+            else if (sp2 && currentTab === sp2.direction) bCls = "badge-dir-2";
+            appendRouteTreeOrList(panel, visible, bCls);
+          }
+          if (details.open) syncStickyHeights(details);
+        }
+
+        renderTabPanel();
+        body.appendChild(panel);
+
+        details.appendChild(body);
+        contentEl.appendChild(details);
+        if (details.open) syncStickyHeights(details);
+      });
+    }
+
+    document.getElementById("expandAllBtn").addEventListener("click", () => {
+      document.querySelectorAll("details.map-card").forEach(d => {
+        d.open = true;
+        if (d.dataset.mapKey) openMapKeys.add(d.dataset.mapKey);
+      });
+    });
+    document.getElementById("collapseAllBtn").addEventListener("click", () => {
+      openMapKeys.clear();
+      document.querySelectorAll("details.map-card").forEach(d => d.open = false);
+    });
+
+    tankFilterBtn.addEventListener("click", () => {
+      setTankMenuOpen(!tankMenuOpen);
+    });
+    tankSearchInput.addEventListener("input", () => {
+      if (tankMenuOpen) renderTankOptions();
+    });
+    tankClearBtn.addEventListener("click", () => {
+      selectedTanks.clear();
+      syncTankFilterState();
+      render();
+    });
+    document.addEventListener("click", ev => {
+      if (tankMenuOpen && !tankDropdown.contains(ev.target)) {
+        setTankMenuOpen(false);
+      }
+    });
+    document.addEventListener("keydown", ev => {
+      if (ev.key === "Escape" && tankMenuOpen) {
+        setTankMenuOpen(false);
+        tankFilterBtn.focus();
+      }
+    });
+    resetFiltersBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      playerSelect.value = "";
+      selectedTiers.clear();
+      selectedTypes.clear();
+      selectedTanks.clear();
+      tankSearchInput.value = "";
+      if (tankMenuOpen) setTankMenuOpen(false);
+      syncTankFilterState();
+      render();
+    });
+
+    searchInput.addEventListener("input", render);
+    searchInput.addEventListener("change", render);
+    playerSelect.addEventListener("change", () => {
+      syncTankFilterState();
+      render();
+    });
+    sortSelect.addEventListener("change", render);
+
+    populateFilters();
+    render();
+  </script>
+</body>
+</html>
