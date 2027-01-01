@@ -43,9 +43,10 @@ jobs:
         uses: actions/checkout@v5
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 20
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -57,7 +58,7 @@ jobs:
         env:
           PAGES: ${{ github.event.inputs.pages || '2' }}
           DELAY: ${{ github.event.inputs.delay || '1800' }}
-          SOURCES: ${{ github.event.inputs.sources || 'suumo,yahoo,athome' }}
+          SOURCES: ${{ github.event.inputs.sources || 'suumo,yahoo' }}
           ENRICH_ONLY: ${{ github.event.inputs.enrich_only || 'false' }}
         run: |
           if [ "$ENRICH_ONLY" = "true" ]; then
@@ -81,4 +82,12 @@ jobs:
             exit 0
           fi
           git commit -m "chore: refresh rentals snapshot ($(date -u +%Y-%m-%d))"
-          git push
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "git push failed (attempt $attempt), retrying..."
+            sleep 5
+          done
+          exit 1
